@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <radialGradient id="bgLip" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#fffaf8"/>
+      <stop offset="100%" stop-color="#f7e8e5"/>
+    </radialGradient>
+    <linearGradient id="jarBody" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f2b8c0"/>
+      <stop offset="40%" stop-color="#fbd5da"/>
+      <stop offset="75%" stop-color="#eca4ae"/>
+      <stop offset="100%" stop-color="#df8c98"/>
+    </linearGradient>
+    <linearGradient id="jarLid" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f6e6e8"/>
+      <stop offset="50%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#ebd2d6"/>
+    </linearGradient>
+    <filter id="lipShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="14"/>
+      <feOffset dx="0" dy="16"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.16"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bgLip)"/>
+  <ellipse cx="290" cy="462" rx="140" ry="20" fill="#d4b5b2" opacity="0.45"/>
+  <g filter="url(#lipShadow)">
+    <!-- Jar Base -->
+    <path d="M168 292 L412 292 L404 410 Q400 448 360 448 L220 448 Q180 448 176 410 Z" fill="url(#jarBody)" stroke="#e49da7" stroke-width="2"/>
+    <!-- Minimalist Berry Accent Band -->
+    <rect x="218" y="340" width="144" height="64" rx="12" fill="#ffffff" opacity="0.88"/>
+    <circle cx="290" cy="364" r="10" fill="#e27488"/>
+    <rect x="255" y="382" width="70" height="5" rx="2.5" fill="#9c4c5b" opacity="0.75"/>
+    <!-- Lid -->
+    <rect x="160" y="232" width="260" height="64" rx="22" fill="url(#jarLid)" stroke="#ebd4d7" stroke-width="2"/>
+    <rect x="182" y="244" width="60" height="10" rx="5" fill="#ffffff" opacity="0.8"/>
+    <!-- Mini Spatula beside jar -->
+    <path d="M442 442 L462 320 Q466 300 478 302 Q488 306 482 326 L458 446 Z" fill="#f9d8dc" stroke="#e4a9b1" stroke-width="1.5"/>
+  </g>
+</svg>

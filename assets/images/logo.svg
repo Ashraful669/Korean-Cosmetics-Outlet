@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c96b63"/>
+      <stop offset="55%" stop-color="#df8c84"/>
+      <stop offset="100%" stop-color="#e8b49a"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="112" height="112" rx="30" fill="url(#logoGrad)"/>
+  <circle cx="60" cy="60" r="44" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
+  <path d="M60 24 C68 35 76 44 76 56 A16 16 0 1 1 44 56 C44 44 52 35 60 24 Z" fill="rgba(255,255,255,0.22)"/>
+  <text x="60" y="69" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="34" letter-spacing="-1">KCO</text>
+  <circle cx="88" cy="30" r="5" fill="#fff4d6"/>
+</svg>
