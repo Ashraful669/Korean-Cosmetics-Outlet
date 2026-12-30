@@ -256,7 +256,7 @@
 
   function buildWhatsAppUrl(messageText) {
     const cleanNum = String(window.STORE_CONFIG.whatsappNumber).replace(/[^\d]/g, '');
-    return `https://wa.me/${cleanNum}?text=${encodeURIComponent(messageText)}`;
+    return cleanNum ? `https://wa.me/${cleanNum}?text=${encodeURIComponent(messageText)}` : window.STORE_CONFIG.facebookUrl;
   }
 
   function updateWhatsAppLinks() {
@@ -789,7 +789,7 @@
             <img src="${p.image}" alt="${p.brand} ${p.nameEn} Korean Cosmetics" loading="lazy" decoding="async" />
             <div class="product-badges">
               <span class="badge-discount">-${offPct}%</span>
-              <span class="badge-origin">${p.volume} • &#9733; ${p.rating}</span>
+              <span class="badge-origin">${p.volume}</span>
             </div>
           </div>
           <div class="product-body">
@@ -801,7 +801,7 @@
               <span class="price-old">${formatBDT(p.originalPrice)}</span>
             </div>
             <span class="stock-pill ${p.stock <= 0 ? 'stock-out' : p.stock <= 10 ? 'stock-low' : 'stock-in'}">
-              ${p.stock <= 0 ? (isBn ? 'স্টক শেষ' : 'Out of Stock') : p.stock <= 10 ? (isBn ? `মাত্র ${p.stock}টি বাকি` : `Low Stock (${p.stock})`) : (isBn ? `ইন স্টক (${p.stock})` : `In Stock (${p.stock})`)}
+              ${p.stock <= 0 ? (isBn ? 'স্টক শেষ' : 'Out of Stock') : (isBn ? 'ইন স্টক' : 'In Stock')}
             </span>
             <div class="product-card-actions">
               <button type="button" class="btn btn-primary btn-sm" data-add-cart="${p.id}" ${p.stock <= 0 ? 'disabled' : ''}>${dict.addToCart}</button>
@@ -840,7 +840,7 @@
           <div class="product-price-row" style="margin-bottom:0.75rem;">
             <span class="price-now">${formatBDT(p.price)}</span>
             <span class="price-old">${formatBDT(p.originalPrice)}</span>
-            <span class="promo-badge" style="background:var(--sage-soft);color:var(--sage);">&#9733; ${p.rating} (${p.reviews})</span>
+            
           </div>
           <p style="margin:0;color:var(--text-muted);">${isBn ? p.summaryBn : p.summaryEn}</p>
           <div class="detail-list">
@@ -1150,7 +1150,7 @@
         applyOfferPromo(found);
         $('promoFeedback').textContent = `${found.code}: -${found.discountPercent}%`;
       } else {
-        $('promoFeedback').textContent = state.lang === 'bn' ? 'সঠিক কোড নয় (চেষ্টা করুন: EID20, GLOW15)' : 'Invalid code (try EID20, GLOW15, KCO10)';
+        $('promoFeedback').textContent = state.lang === 'bn' ? 'সঠিক কোড নয় (চেষ্টা করুন: NEWYEAR10)' : 'Invalid code (try NEWYEAR10)';
       }
     });
 
