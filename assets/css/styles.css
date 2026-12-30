@@ -1864,3 +1864,30 @@ a {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* ---------- Mobile/Desktop + accessibility hardening (2026-12-30) ---------- */
+html,body{overflow-x:clip;max-width:100%}
+img,video,iframe{height:auto}
+button,a.btn,.lang-btn,.ai-cue-pill,.pay-tab{min-height:44px}
+input,select,textarea{font-size:16px} /* prevents iOS zoom on focus */
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hero-title{font-size:clamp(1.7rem,5vw,3rem);line-height:1.15;overflow-wrap:break-word}
+h2{font-size:clamp(1.35rem,3.5vw,2rem);line-height:1.25}
+.product-card img{aspect-ratio:4/5;object-fit:cover;width:100%}
+@media (max-width:768px){
+  .container{width:min(100% - 1.25rem,var(--container))}
+  .social-pill-group{display:none} /* keep header uncluttered; links remain in footer */
+  .header-inner{gap:.5rem}
+  .brand-text strong{font-size:.95rem}
+  .promo-ribbon-inner{justify-content:center;text-align:center}
+  .promo-nav-btn{width:36px;height:36px}
+  .hero-actions .btn{flex:1 1 100%;text-align:center}
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .payments-grid{grid-template-columns:1fr}
+  .cart-drawer{width:min(100vw,420px)}
+}
+@media (max-width:380px){
+  .product-grid{grid-template-columns:1fr}
+  .brand-text span{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
