@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://koreancosmeticsoutlet.com/sitemap.xml
+Sitemap: https://ashraful669.github.io/Korean-Cosmetics-Outlet/sitemap.xml
