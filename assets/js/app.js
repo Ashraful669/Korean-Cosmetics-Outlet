@@ -129,6 +129,26 @@ const I18N_EN = { "পেমেন্ট মাধ্যম":"Payment Methods","
  "আউটলেট": "Outlet",
  "স্টকে আছে": "In Stock",
  "পরিচিতি": "About",
+ "কোরিয়ান কসমেটিকস আউটলেট": "Korean Cosmetics Outlet",
+ "কোরিয়ান কসমেটিকস আউটলেটে 100% অরিজিনাল কোরিয়ান স্কিনকেয়ার পাবেন, সরাসরি কোরিয়া থেকে আমদানি করা। আপনার স্কিন টাইপ অনুযায়ী সহজ রুটিন সাজাতে ইনবক্সে পরামর্শ দেওয়া হয়।": "Korean Cosmetics Outlet offers 100% original Korean skincare, directly imported from Korea. Message us in inbox for a simple routine suggestion based on your skin type.",
+ "কেন আমাদের থেকে কিনবেন": "Why Buy From Us",
+ "100% অরিজিনাল": "100% Original",
+ "সরাসরি কোরিয়া থেকে আমদানি করা অরিজিনাল কোরিয়ান স্কিনকেয়ার।": "Original Korean skincare, directly imported from Korea.",
+ "রুটিন পরামর্শ": "Routine Advice",
+ "আপনার স্কিন টাইপ ও সমস্যা অনুযায়ী সহজ রুটিনের পরামর্শ।": "Simple routine advice based on your skin type and concern.",
+ "সাশ্রয়ী দাম": "Affordable Prices",
+ "অরিজিনাল কোরিয়ান প্রোডাক্ট সাশ্রয়ী দামে পৌঁছে দেওয়াই আমাদের লক্ষ্য।": "Our goal is to bring original Korean products to you at affordable prices.",
+ "ধানমন্ডি, ঢাকা": "Dhanmondi, Dhaka",
+ "ধানমন্ডি, ঢাকা থেকে সারা দেশে ডেলিভারি দেওয়া হয়।": "Nationwide delivery from Dhanmondi, Dhaka.",
+ "আমাদের ব্র্যান্ডসমূহ": "Our Brands",
+ "আমাদের কাছে পাবেন জনপ্রিয় কোরিয়ান ব্র্যান্ডের ক্লিনজার, সিরাম, ময়েশ্চারাইজার ও সানস্ক্রিন।": "Shop cleansers, serums, moisturizers and sunscreens from popular Korean brands.",
+ "অর্ডার ও ডেলিভারি": "Orders & Delivery",
+ "ওয়েবসাইটের কার্ট থেকে অথবা সরাসরি মেসেঞ্জার / হোয়াটসঅ্যাপে অর্ডার করা যাবে; অর্ডার ইনবক্সে নিশ্চিত করা হবে।": "Order from the website cart or directly via Messenger / WhatsApp; orders are confirmed in inbox.",
+ "ডেলিভারি ও পেমেন্ট": "Delivery & Payment",
+ "ঢাকার ভেতরে ডেলিভারি চার্জ ৳80, ঢাকার বাইরে ৳150 — ডেলিভারি চার্জ অগ্রিম দিতে হয়। পেমেন্ট বিকাশ অথবা ডাচ-বাংলা ব্যাংক ট্রান্সফারে করা যাবে; তথ্য অর্ডারের সময় দেওয়া হবে।": "Delivery charge is ৳80 inside Dhaka and ৳150 outside Dhaka, paid in advance. Payment is available via bKash or Dutch-Bangla Bank transfer; details are given at order time.",
+ "যোগাযোগ করুন": "Contact Us",
+ "অর্ডার, দাম বা স্কিন রুটিনের পরামর্শের জন্য মেসেঞ্জার ইনবক্স অথবা হোয়াটসঅ্যাপে মেসেজ করুন।": "For orders, prices or skincare routine advice, message us on Messenger or WhatsApp.",
+ "← হোমে ফিরুন": "← Back to Home",
  "সহায়তা": "Help",
  "শর্তাবলি": "Terms & Condition",
  "গোপনীয়তা নীতি": "Privacy Policy",
@@ -219,6 +239,7 @@ function applyLang(lang){
   const floatInboxLabel=document.querySelector('.float-inbox-label');
   if(floatInboxLabel) floatInboxLabel.textContent = SITE_LANG==='en' ? 'Messenger Inbox' : 'মেসেঞ্জার ইনবক্স';
   updateOfferCountBadge();
+  if(document.body.classList.contains('about-view')) document.title=SITE_LANG==='bn'?'আমাদের সম্পর্কে | কোরিয়ান কসমেটিকস আউটলেট':'About Us | Korean Cosmetics Outlet';
   if(_cartReady && typeof renderCart==='function') renderCart();
   if(window.__renderBrandFilter) window.__renderBrandFilter();
 }
@@ -306,7 +327,7 @@ $('#copyOrder').onclick=async()=>{
   catch(e){$('#copyOrder').textContent=T('কপি হয়নি — ইনবক্সে প্রোডাক্টের নাম লিখুন');}
 };
 /* ===== Brand filter (nav dropdown + brand row) combined with search ===== */
-let activeBrand='', activeBrandName='', activeCat='', offerOnly=false, allOnly=false; /* allOnly: All Products view (18 products, no banner/popular); default view is Home */
+let activeBrand='', activeBrandName='', activeCat='', offerOnly=false, allOnly=false; let aboutView=false; /* About full-page view replaces main content */ /* allOnly: All Products view (18 products, no banner/popular); default view is Home */
 const CAT_LABEL={cleanser:'ক্লিনজার',serum:'সিরাম',moisturizer:'ময়েশ্চারাইজার',sunscreen:'সানস্ক্রিন'};
 const brandSlug=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 $$('.card').forEach(c=>{const b=c.querySelector('.brand');c.dataset.brand=b?brandSlug(b.textContent.trim()):'';c.dataset.offer=c.querySelector('.price del')?'1':'';});
@@ -322,7 +343,8 @@ function updateNavActive(){
   const items=[...document.querySelectorAll('.nav-row>a,.nav-row>.nav-dropdown>.nav-drop-btn')];
   items.forEach(el=>{el.classList.remove('nav-active');el.removeAttribute('aria-current');});
   let target=null;
-  if(allOnly) target=document.querySelector('#productsDropBtn');
+  if(aboutView) target=document.querySelector('.nav-row>a[data-about-page]');
+  else if(allOnly) target=document.querySelector('#productsDropBtn');
   else if(offerOnly) target=document.querySelector('.nav-row>a[data-offer-view]');
   else if(activeBrand) target=document.querySelector('#brandDropdown .nav-drop-btn');
   else if(activeCat) target=document.querySelector('.nav-row>a[data-cat-nav="'+activeCat+'"]');
@@ -339,6 +361,7 @@ function applyProductFilter(){
   updateNavActive();
 }
 function setBrandFilter(slug,name,scroll=true,cat=''){
+  exitAboutView();
   activeBrand=slug||''; activeBrandName=name||''; activeCat=activeBrand?(cat||''):''; offerOnly=false; allOnly=false;
   applyProductFilter();
   if(scroll){
@@ -381,6 +404,7 @@ $$('.brand-sub-toggle').forEach(btn=>{
 });
 const _bfc=$('#brandFilterClear'); if(_bfc)_bfc.addEventListener('click',()=>{setBrandFilter('','',true);});
 function setCategoryFilter(cat){
+  exitAboutView();
   activeBrand='';activeBrandName='';activeCat=cat||'';offerOnly=false;allOnly=false;
   applyProductFilter();
   const first=$$('.card').find(c=>c.style.display!=='none');
@@ -395,8 +419,37 @@ $$('[data-cat-nav]').forEach(a=>a.addEventListener('click',e=>{
   const dd=a.closest('.nav-dropdown');if(dd){dd.classList.remove('open');dd.querySelector('.nav-drop-btn')?.setAttribute('aria-expanded','false');}
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
 }));
-function showHome(){activeBrand='';activeBrandName='';activeCat='';offerOnly=false;allOnly=false;const s=$('#search');if(s)s.value='';applyProductFilter();window.scrollTo({top:0,behavior:'smooth'});}
-function showAllProducts(){activeBrand='';activeBrandName='';activeCat='';offerOnly=false;allOnly=true;const s=$('#search');if(s)s.value='';applyProductFilter();const target=document.getElementById('products');if(target)setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'start'}),30);}
+/* ===== About full-page view: replaces main content, header/nav/footer remain ===== */
+const _aboutPage=document.getElementById('aboutPage');
+const _homeTitle=document.title;
+function exitAboutView(){
+  if(!aboutView) return;
+  aboutView=false;
+  document.body.classList.remove('about-view');
+  if(_aboutPage) _aboutPage.hidden=true;
+  document.title=_homeTitle;
+  if(location.hash==='#about'){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
+}
+function showAboutPage(){
+  aboutView=true;
+  activeBrand='';activeBrandName='';activeCat='';offerOnly=false;allOnly=false;
+  document.body.classList.remove('filtered-view');
+  document.body.classList.add('about-view');
+  if(_aboutPage) _aboutPage.hidden=false;
+  document.title=(typeof SITE_LANG!=='undefined'&&SITE_LANG==='bn')?'আমাদের সম্পর্কে | কোরিয়ান কসমেটিকস আউটলেট':'About Us | Korean Cosmetics Outlet';
+  if(location.hash!=='#about'){try{history.pushState(null,'','#about');}catch(e){}}
+  updateNavActive();
+  window.scrollTo({top:0,behavior:'smooth'});
+  const h=document.getElementById('aboutTitle'); if(h) h.focus({preventScroll:true});
+}
+window.__showAboutPage=showAboutPage;
+$$('[data-about-page]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showAboutPage();}));
+window.addEventListener('hashchange',()=>{
+  if(location.hash==='#about'){ if(!aboutView) showAboutPage(); }
+  else if(aboutView){ showHome(); }
+});
+function showHome(){exitAboutView();activeBrand='';activeBrandName='';activeCat='';offerOnly=false;allOnly=false;const s=$('#search');if(s)s.value='';applyProductFilter();window.scrollTo({top:0,behavior:'smooth'});}
+function showAllProducts(){exitAboutView();activeBrand='';activeBrandName='';activeCat='';offerOnly=false;allOnly=true;const s=$('#search');if(s)s.value='';applyProductFilter();const target=document.getElementById('products');if(target)setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'start'}),30);}
 window.__showAllProducts=showAllProducts;
 $$('[data-home]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showHome();}));
 $$('[data-all-products]').forEach(a=>a.addEventListener('click',e=>{
@@ -404,16 +457,18 @@ $$('[data-all-products]').forEach(a=>a.addEventListener('click',e=>{
   const dd=a.closest('.nav-dropdown');if(dd){dd.classList.remove('open');dd.querySelector('.nav-drop-btn')?.setAttribute('aria-expanded','false');}
 }));
 $$('[data-offer-view]').forEach(a=>a.addEventListener('click',e=>{
-  e.preventDefault();activeBrand='';activeBrandName='';activeCat='';offerOnly=true;allOnly=false;applyProductFilter();
+  e.preventDefault();exitAboutView();activeBrand='';activeBrandName='';activeCat='';offerOnly=true;allOnly=false;applyProductFilter();
   const first=$$('.card').find(c=>c.style.display!=='none');
   const target=first||document.getElementById('products');
   setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'start'}),30);
 }));
 $('#search').addEventListener('input',e=>{
+  if(e.target.value.trim()&&aboutView){exitAboutView();updateNavActive();}
   applyProductFilter();
   if(e.target.value.trim())document.getElementById('products').scrollIntoView({behavior:'smooth'});
 });
 applyProductFilter(); /* default view: Home */
+if(location.hash==='#about') showAboutPage();
 renderCart();
 
 /* ===== 3D tilt, parallax, reveal (31 Dec 2026) ===== */
@@ -512,8 +567,6 @@ $$('[data-slider]').forEach(box=>{
   const P={
     contact:{bn:['যোগাযোগ','<p>অর্ডার, দাম বা স্কিন রুটিনের পরামর্শের জন্য মেসেঞ্জার ইনবক্স অথবা হোয়াটসঅ্যাপে মেসেজ করুন।</p><p>অবস্থান: ধানমন্ডি, ঢাকা, বাংলাদেশ।</p>'+actionsBn],
              en:['Contact','<p>For orders, prices or skincare routine advice, message us on Messenger or WhatsApp.</p><p>Location: Dhanmondi, Dhaka, Bangladesh.</p>'+actions]},
-    about:{bn:['আমাদের সম্পর্কে','<p>কোরিয়ান কসমেটিকস আউটলেটে 100% অরিজিনাল কোরিয়ান স্কিনকেয়ার পাবেন, সরাসরি কোরিয়া থেকে আমদানি করা।</p><ul><li>🇰🇷 <b>100% অরিজিনাল</b> — সরাসরি কোরিয়া থেকে আমদানি</li><li>🧴 <b>রুটিন পরামর্শ</b> — স্কিন টাইপ অনুযায়ী</li><li>💰 <b>সাশ্রয়ী দাম</b></li><li>📍 <b>ধানমন্ডি, ঢাকা</b> — সারা দেশে ডেলিভারি</li></ul><p>আপনার স্কিন টাইপ অনুযায়ী সহজ রুটিন সাজাতে ইনবক্সে পরামর্শ দেওয়া হয়।</p>'],
-           en:['About Us','<p>Korean Cosmetics Outlet offers 100% original Korean skincare, directly imported from Korea.</p><ul><li>🇰🇷 <b>100% Original</b> — directly imported from Korea</li><li>🧴 <b>Routine Advice</b> — based on your skin type</li><li>💰 <b>Affordable Prices</b></li><li>📍 <b>Dhanmondi, Dhaka</b> — nationwide delivery</li></ul><p>Message us in inbox for a simple routine suggestion based on your skin type.</p>']},
     terms:{bn:['শর্তাবলি','<ul><li>ওয়েবসাইটের কার্ট থেকে অথবা সরাসরি মেসেঞ্জার / হোয়াটসঅ্যাপ-এ অর্ডার করা যাবে; অর্ডার ইনবক্সে নিশ্চিত করা হবে।</li><li>ডেলিভারি চার্জ অগ্রিম দিতে হয় — ঢাকার ভেতরে ৳80, বাইরে ৳150। প্রোডাক্টের দাম ডেলিভারির সময় / ইনবক্সে নিশ্চিত করা হবে।</li><li>পেমেন্ট বিকাশ অথবা ডাচ-বাংলা ব্যাংক ট্রান্সফারে করা যাবে; তথ্য অর্ডারের সময় দেওয়া হবে।</li><li>স্কিন পরামর্শ সাধারণ তথ্যের জন্য, চিকিৎসার বিকল্প নয়। নতুন প্রোডাক্টে আগে প্যাচ টেস্ট করুন।</li></ul>'],
            en:['Terms & Condition','<ul><li>Order from the website cart or directly via Messenger / WhatsApp; orders are confirmed in inbox.</li><li>Delivery charge is paid in advance — ৳80 inside Dhaka, ৳150 outside Dhaka. Product price is confirmed on delivery / in inbox.</li><li>Payment is available via bKash or Dutch-Bangla Bank transfer; details are given at order time.</li><li>Skincare advice is general information, not a substitute for medical treatment. Patch test new products first.</li></ul>']},
     privacy:{bn:['গোপনীয়তা নীতি','<p>অর্ডারের জন্য দেওয়া নাম, ঠিকানা ও ফোন নম্বর শুধু অর্ডার নিশ্চিত করা ও ডেলিভারির কাজে ব্যবহার করা হয়।</p><p>আপনার তথ্য বিক্রি করা হয় না। ডেলিভারি ও পেমেন্টের প্রয়োজনে যতটুকু দরকার, শুধু ততটুকুই শেয়ার করা হতে পারে।</p>'],
