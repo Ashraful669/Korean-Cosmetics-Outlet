@@ -306,3 +306,14 @@ body{overflow-x:hidden}
 .brand-ico.fb-ico{background:transparent;border-radius:50%;padding:0;object-fit:contain}
 @media(max-width:640px){.head-actions{flex-wrap:wrap;justify-content:flex-end}.social-ico-btn{width:38px;height:38px}.social-ico-btn img{width:23px;height:23px}.float-fb{right:12px;bottom:128px;padding:11px 16px}}
 @media(prefers-reduced-motion:reduce){.social-ico-btn{transition:none}.social-ico-btn:hover{transform:none}}
+
+/* Direct category links in main nav (after Brand, before Offer) */
+.nav-direct{font-weight:700}
+.nav a:focus-visible,.nav-drop-btn:focus-visible{outline:3px solid #ffd7de;outline-offset:-3px}
+.cat-section{scroll-margin-top:110px}
+@media(max-width:640px){
+  .nav-row{flex-wrap:wrap;gap:2px;overflow:visible}
+  .nav a,.nav-drop-btn{padding:10px 9px;font-size:14.5px}
+  .nav-dropdown{max-width:100%}
+  .cat-section{scroll-margin-top:150px}
+}
