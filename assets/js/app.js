@@ -24,6 +24,7 @@ const I18N_EN = {
  "ইনবক্সে অর্ডার": "Order via Inbox",
  "স্কিন টাইপ অনুযায়ী পরামর্শসহ": "With advice for your skin type",
  "bKash পেমেন্ট": "bKash Payment",
+ "পেমেন্ট": "Payment",
  "ডেলিভারি চার্জ অগ্রিম": "Delivery charge in advance",
  "ক্যাটাগরি অনুযায়ী কিনুন": "Shop by Category",
  "সিরাম / অ্যাম্পুল": "Serum / Ampoule",

@@ -14,7 +14,7 @@ a{color:#a4133c;text-decoration:none}img{max-width:100%;display:block}.wrap{max-
 .nav{background:#7a1f2b}.nav-row{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.nav-row::-webkit-scrollbar{display:none}
 .nav a{color:#fff;padding:11px 14px;font-weight:600;white-space:nowrap}.nav a:hover{background:rgba(255,255,255,.14)}
 .hero{margin-top:18px;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(122,31,43,.18);background:#fff}
-.hero img{width:100%;height:auto}
+.hero>img{width:100%;height:auto}
 .hero-cta{display:flex;gap:10px;justify-content:center;padding:14px;background:#fff;flex-wrap:wrap}
 .cta-main,.cta-alt{font-weight:700;font-size:17px;padding:13px 26px;border-radius:999px}
 .cta-main{background:#c9184a;color:#fff}.cta-alt{background:#fff;color:#a4133c;border:2px solid #c9184a}
@@ -115,7 +115,7 @@ body{background:linear-gradient(180deg,#fff8f6,#fff 420px)}
 body{overflow-x:hidden}
 .hero,.tiles,.grid,.offer-strip,.trust,.why-grid,.brand-row{perspective:1100px}
 .hero{transform-style:preserve-3d;transition:transform .35s ease,box-shadow .35s ease;will-change:transform}
-.hero img{transform:scale(1.06) translateY(var(--parallax,0px));transition:transform .2s linear}
+.hero>img{transform:scale(1.06) translateY(var(--parallax,0px));transition:transform .2s linear}
 .hero-cta{transform:translateZ(34px)}
 .cta-main,.cta-alt{transition:transform .18s ease,box-shadow .18s ease}
 .cta-main:hover,.cta-alt:hover{transform:translateY(-3px) translateZ(10px)}
@@ -165,12 +165,12 @@ body{overflow-x:hidden}
 @media(max-width:640px){
  .feat{flex-basis:168px}
  .card-img{transform:translateZ(14px)}.badge{animation:none}
- .hero img{transform:scale(1.03) translateY(var(--parallax,0px))}
+ .hero>img{transform:scale(1.03) translateY(var(--parallax,0px))}
 }
 @media(prefers-reduced-motion:reduce){
  .badge,.float-inbox{animation:none!important}
  .reveal{opacity:1;transform:none}
- .hero img{transform:none}
+ .hero>img{transform:none}
  .card,.tile,.offer-card,.hero{transition:none!important}
 }
 
@@ -204,3 +204,10 @@ body{overflow-x:hidden}
 .lang-toggle button.active{background:#7a1f2b;color:#fff}
 .lang-toggle span{color:#d8a7b1}
 @media(max-width:640px){.lang-toggle button{padding:6px 8px;font-size:13px}}
+
+/* Logo reduction + hero bug fix 31 Dec 2026: brand icons never inherit hero/banner sizing */
+.hero .brand-ico,.hero-cta .brand-ico{width:1.2em!important;height:1.2em!important;max-width:1.2em;transform:none!important}
+.brand-ico{max-width:1.2em;object-fit:contain}
+.bkash-logo{display:inline-block;width:auto;height:1.6em;max-width:6.5em;vertical-align:-.5em;object-fit:contain}
+.trust .bkash-logo{height:38px;max-width:120px;margin:0 auto 2px;display:block}
+.why-grid h3 .bkash-logo{height:1.6em}
