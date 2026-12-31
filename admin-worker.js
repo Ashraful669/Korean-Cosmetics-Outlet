@@ -1,8 +1,13 @@
 // Korean Cosmetics Outlet — Admin Dashboard (Cloudflare Worker, single file)
 // Project: kco-admin  ->  https://kco-admin.<your-account-subdomain>.workers.dev
-// Secrets (Worker Settings > Variables and Secrets, or `wrangler secret put`):
-//   ADMIN_ID, ADMIN_PASSWORD_HASH (PBKDF2: pbkdf2$iterations$saltHex$hashHex,
-//   generate: node scripts/hash-password-pbkdf2.js "your-password"), SESSION_SECRET
+// Auth (either option):
+//   A) First-run setup (recommended): bind KV as `DB_KV`, open the Worker URL,
+//      create Unique ID + password once at /setup. PBKDF2 hash + generated
+//      session secret are stored in KV key `admin_auth`; setup then disables.
+//   B) Secrets (Worker Settings > Variables and Secrets, or `wrangler secret put`):
+//      ADMIN_ID, ADMIN_PASSWORD_HASH (PBKDF2: pbkdf2$iterations$saltHex$hashHex,
+//      generate: node scripts/hash-password-pbkdf2.js "your-password"), SESSION_SECRET
+//      Env secrets, when all three are present, take precedence over KV auth.
 // Optional publish secrets: GITHUB_TOKEN, GITHUB_REPO (owner/repo), GITHUB_BRANCH, CONFIG_PATH
 // Storage: D1 binding `DB` if present, else KV binding `DB_KV`, else in-memory seed
 //   (in-memory resets on isolate restart — bind KV/D1 for persistence, see DEPLOY.md).
@@ -33,30 +38,74 @@ async function saveDB(env,db){
     else if(env.DB_KV){ await env.DB_KV.put('db',JSON.stringify(db)); }
   }catch(e){ /* memory copy already kept */ }
 }
-async function verifyPassword(env,pw){
-  const h = env.ADMIN_PASSWORD_HASH||'';
-  const m = h.match(/^pbkdf2\$(\d+)\$([0-9a-fA-F]+)\$([0-9a-fA-F]+)$/);
+async function getAuth(env){
+  if(env.ADMIN_ID&&env.ADMIN_PASSWORD_HASH&&env.SESSION_SECRET)
+    return {id:env.ADMIN_ID,passwordHash:env.ADMIN_PASSWORD_HASH,sessionSecret:env.SESSION_SECRET,source:'env'};
+  if(env.DB_KV){
+    try{ const v=await env.DB_KV.get('admin_auth');
+      if(v){ const a=JSON.parse(v);
+        if(a&&a.id&&a.passwordHash&&a.sessionSecret) return {id:a.id,passwordHash:a.passwordHash,sessionSecret:a.sessionSecret,source:'kv'}; }
+    }catch(e){ /* treated as not configured; setup re-checks KV and fails closed on KV errors */ }
+  }
+  return null;
+}
+async function hashPassword(pw){
+  const salt=crypto.getRandomValues(new Uint8Array(16)), iterations=100000;
+  const key=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']);
+  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations},key,256);
+  return `pbkdf2$${iterations}$${hex(salt)}$${hex(bits)}`;
+}
+async function verifyPassword(hash,pw){
+  const m=(hash||'').match(/^pbkdf2\$(\d+)\$([0-9a-fA-F]+)\$([0-9a-fA-F]+)$/);
   if(!m) return false;
-  const key = await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']);
-  const bits = await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:unhex(m[2]),iterations:+m[1]},key,256);
-  const calc = hex(bits), want = m[3].toLowerCase();
+  const key=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']);
+  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:unhex(m[2]),iterations:+m[1]},key,256);
+  const calc=hex(bits), want=m[3].toLowerCase();
   if(calc.length!==want.length) return false;
   let diff=0; for(let i=0;i<calc.length;i++) diff|=calc.charCodeAt(i)^want.charCodeAt(i);
   return diff===0;
 }
-async function sign(env,v){
-  const key = await crypto.subtle.importKey('raw',enc.encode(env.SESSION_SECRET||''),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+async function sign(secret,v){
+  const key=await crypto.subtle.importKey('raw',enc.encode(secret||''),{name:'HMAC',hash:'SHA-256'},false,['sign']);
   return hex(await crypto.subtle.sign('HMAC',key,enc.encode(v)));
 }
-async function makeSession(env){ const v = env.ADMIN_ID+'.'+(Date.now()+43200000); return v+'.'+await sign(env,v); }
+const b64url=s=>btoa(String.fromCharCode(...enc.encode(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const unb64url=s=>{ try{ return new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))); }catch(e){ return s; } };
+async function makeSession(auth){ const v=b64url(auth.id)+'.'+(Date.now()+43200000); return v+'.'+await sign(auth.sessionSecret,v); }
+const sessionCookie=async auth=>`kco_admin=${await makeSession(auth)}; HttpOnly; Secure; Path=/; SameSite=Lax; Max-Age=43200`;
 async function authed(env,req){
-  if(!env.ADMIN_ID||!env.ADMIN_PASSWORD_HASH||!env.SESSION_SECRET) return false;
+  const auth=await getAuth(env); if(!auth) return false;
   const c=(req.headers.get('cookie')||'').split(';').map(s=>s.trim()).find(s=>s.startsWith('kco_admin='));
   if(!c) return false;
   const parts=c.slice(10).split('.'); if(parts.length!==3) return false;
   const v=parts[0]+'.'+parts[1];
-  return parts[0]===env.ADMIN_ID && +parts[1]>Date.now() && parts[2]===await sign(env,v);
+  // Accept current base64url-id cookies and legacy raw-id cookies.
+  const idOk=unb64url(parts[0])===auth.id||parts[0]===auth.id;
+  return idOk && +parts[1]>Date.now() && parts[2]===await sign(auth.sessionSecret,v);
 }
+const SETUP_HTML=`<!doctype html><html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>প্রথমবার সেটআপ — Korean Cosmetics Outlet Dashboard</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(135deg,#0b4f42,#12876f);min-height:100vh;display:grid;place-items:center;color:#17352b}
+form{background:#fff;padding:32px;border-radius:16px;width:min(380px,92vw);display:grid;gap:12px}
+label{display:grid;gap:4px;font-size:14px}input{padding:10px;border:1px solid #cbd5d1;border-radius:8px;width:100%}
+button{background:#0b7a5c;color:#fff;border:0;padding:11px 14px;border-radius:9px;cursor:pointer;font-size:16px}
+.err{color:#c0392b;min-height:1em}.note{font-size:13px;color:#52665e}</style></head><body>
+<form id="f"><h1>কোরিয়ান কসমেটিকস আউটলেট</h1><p><b>প্রথমবার সেটআপ (First-time setup)</b></p>
+<p class="note">আপনার Unique ID ও password তৈরি করুন। এটা শুধু একবারই করা যাবে — সেটআপের পর এই পেজ বন্ধ হয়ে যাবে। ID/password মনে রাখুন।</p>
+<label>Unique ID<input id="id" autocomplete="username" required minlength="3" maxlength="100"></label>
+<label>Password<input id="pw" type="password" autocomplete="new-password" required minlength="6"></label>
+<label>Password আবার লিখুন<input id="pw2" type="password" autocomplete="new-password" required minlength="6"></label>
+<button>সেটআপ করুন</button><p id="err" class="err"></p></form>
+<script>
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();
+ const err=document.getElementById('err');err.textContent='';
+ const id=document.getElementById('id').value.trim(),password=document.getElementById('pw').value,confirm=document.getElementById('pw2').value;
+ if(password!==confirm){err.textContent='দুটি password মিলছে না।';return;}
+ try{const r=await fetch('/api/setup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,password,confirm})});
+  const d=await r.json();if(!r.ok)throw new Error(d.error||r.status);location.href='/';}
+ catch(ex){err.textContent=ex.message;}};
+</script></body></html>`;
 function overview(db){ const byDay={};
   for(const o of db.orders){ if(o.status==='cancelled')continue; const d=(o.date||'').slice(0,10);
     byDay[d]=byDay[d]||{sales:0,profit:0,orders:0}; byDay[d].sales+=o.total||0; byDay[d].orders++;
@@ -84,17 +133,42 @@ async function publish(env,db){
 }
 export default { async fetch(req,env){
   const url=new URL(req.url);
-  if(url.pathname==='/health') return json({ok:true,storage:env.DB?'d1':env.DB_KV?'kv':'memory'});
+  if(url.pathname==='/health'){ const auth=await getAuth(env);
+    return json({ok:true,storage:env.DB?'d1':env.DB_KV?'kv':'memory',setupRequired:!auth,authSource:auth?auth.source:null}); }
+  if(url.pathname==='/api/auth-status'){ const auth=await getAuth(env);
+    return json({setupRequired:!auth,kvBound:!!env.DB_KV,authSource:auth?auth.source:null}); }
+  if(url.pathname==='/setup'&&req.method==='GET'){
+    if(await getAuth(env)) return Response.redirect(new URL('/',url),302);
+    return new Response(SETUP_HTML,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}}); }
+  if(url.pathname==='/api/setup'&&req.method==='POST'){
+    if(await getAuth(env)) return json({error:'Setup already complete. Setup is disabled.'},409);
+    if(!env.DB_KV) return json({error:'KV binding DB_KV is not bound. Bind KV namespace as DB_KV first, then reload /setup.'},503);
+    // Fail closed if KV cannot be read (do not overwrite an existing admin).
+    let existing; try{ existing=await env.DB_KV.get('admin_auth'); }
+    catch(e){ return json({error:'KV read failed; setup stopped for safety. Try again.'},503); }
+    if(existing) return json({error:'Setup already complete. Setup is disabled.'},409);
+    const b=await req.json().catch(()=>({}));
+    const id=String(b.id||'').trim(), password=String(b.password||'');
+    if(id.length<3||id.length>100||/\s/.test(id)) return json({error:'Unique ID 3–100 characters হতে হবে, space ছাড়া।'},400);
+    if(password.length<6) return json({error:'Password কমপক্ষে 6 characters হতে হবে।'},400);
+    if(b.confirm!==undefined&&b.confirm!==password) return json({error:'দুটি password মিলছে না।'},400);
+    const auth={id,passwordHash:await hashPassword(password),
+      sessionSecret:hex(crypto.getRandomValues(new Uint8Array(32))),createdAt:new Date().toISOString()};
+    // Re-check immediately before writing to narrow the first-run race.
+    try{ if(await env.DB_KV.get('admin_auth')) return json({error:'Setup already complete. Setup is disabled.'},409); }
+    catch(e){ return json({error:'KV read failed; setup stopped for safety. Try again.'},503); }
+    await env.DB_KV.put('admin_auth',JSON.stringify(auth));
+    return json({ok:true,setupComplete:true},200,{'Set-Cookie':await sessionCookie(auth)}); }
   const db=await loadDB(env);
   if(url.pathname==='/api/track'&&req.method==='POST'){ db.visits.push(new Date().toISOString());
     if(db.visits.length>20000)db.visits=db.visits.slice(-20000); await saveDB(env,db);
     return json({ok:true},200,{'Access-Control-Allow-Origin':'*'}); }
   if(url.pathname==='/api/login'&&req.method==='POST'){
-    if(!env.ADMIN_ID||!env.ADMIN_PASSWORD_HASH||!env.SESSION_SECRET)
-      return json({error:'Server setup incomplete: ADMIN_ID, ADMIN_PASSWORD_HASH, SESSION_SECRET secret set করুন (DEPLOY.md)।'},503);
+    const auth=await getAuth(env);
+    if(!auth) return json({error:'প্রথমবার সেটআপ বাকি। /setup পেজে Unique ID ও password তৈরি করুন।',setupRequired:true,setupUrl:'/setup'},503);
     const b=await req.json().catch(()=>({}));
-    if(b.id===env.ADMIN_ID && await verifyPassword(env,b.password||''))
-      return json({ok:true},200,{'Set-Cookie':`kco_admin=${await makeSession(env)}; HttpOnly; Secure; Path=/; SameSite=Lax; Max-Age=43200`});
+    if(String(b.id||'').trim()===auth.id && await verifyPassword(auth.passwordHash,b.password||''))
+      return json({ok:true},200,{'Set-Cookie':await sessionCookie(auth)});
     return json({error:'ID বা password ভুল।'},401); }
   if(url.pathname.startsWith('/api/')){
     if(!await authed(env,req)) return json({error:'Login required'},401);
@@ -107,5 +181,6 @@ export default { async fetch(req,env){
     if(url.pathname==='/api/publish'&&req.method==='POST') return json(await publish(env,db));
     if(url.pathname==='/api/config') return json({products:db.products.map(p=>({...p,salePrice:salePrice(p)})),banners:db.banners,offer:db.offer,settings:db.settings});
     return json({error:'not found'},404); }
+  if(url.pathname==='/'&&!(await getAuth(env))) return Response.redirect(new URL('/setup',url),302);
   return new Response(HTML,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}});
 }};
