@@ -1,6 +1,6 @@
 
 /* ===== Language: English default | বাংলা toggle (product names always English) ===== */
-const I18N_EN = { "পেমেন্ট মাধ্যম":"Payment Methods","প্রোডাক্ট কার্টে যোগ করুন":"Add products to cart","ডেলিভারি এলাকা বেছে হিসাব দেখুন":"Choose delivery area and see total","WhatsApp অথবা Facebook ইনবক্সে অর্ডার পাঠান":"Send order on WhatsApp or Facebook inbox","ডেলিভারি চার্জ অগ্রিম পরিশোধ করে অর্ডার নিশ্চিত করুন":"Confirm order by paying delivery charge in advance","Facebook ইনবক্স":"Facebook Inbox","Messenger ইনবক্স":"Messenger Inbox","Messenger ইনবক্সে পাঠান":"Send to Messenger Inbox","পেমেন্ট কীভাবে করব?":"How can I pay?","bKash অথবা Dutch-Bangla Bank ট্রান্সফারে পেমেন্ট করা যাবে। নম্বর ও অ্যাকাউন্টের তথ্য অর্ডারের সময় ইনবক্স / WhatsApp-এ দেওয়া হবে।":"Pay via bKash or Dutch-Bangla Bank transfer. Number and account details are given in inbox / WhatsApp when you order.","আমার স্কিনের জন্য কোন প্রোডাক্ট ভালো হবে?":"Which product is right for my skin?","ইনবক্সে আপনার স্কিন টাইপ ও সমস্যা জানালে রুটিন অনুযায়ী পরামর্শ দেওয়া হবে।":"Message us your skin type and concern for routine advice.","কার্টে প্রোডাক্ট যোগ করে WhatsApp অথবা Facebook ইনবক্সে অর্ডার পাঠান। চাইলে সরাসরি প্রোডাক্টের নামও পাঠাতে পারেন।":"Add products to cart and send your order on WhatsApp or Facebook inbox, or simply send the product name.","100% অরিজিনাল":"100% Original","সরাসরি কোরিয়া থেকে":"Directly from Korea","রুটিন পরামর্শ":"Routine Advice","স্কিন টাইপ অনুযায়ী":"By skin type","সাশ্রয়ী দাম":"Affordable Prices","ধানমন্ডি, ঢাকা":"Dhanmondi, Dhaka","সারা দেশে ডেলিভারি":"Nationwide delivery",
+const I18N_EN = { "পেমেন্ট মাধ্যম":"Payment Methods","প্রোডাক্ট কার্টে যোগ করুন":"Add products to cart","ডেলিভারি এলাকা বেছে হিসাব দেখুন":"Choose delivery area and see total","WhatsApp অথবা Facebook ইনবক্সে অর্ডার পাঠান":"Send order on WhatsApp or Facebook inbox","ডেলিভারি চার্জ অগ্রিম পরিশোধ করে অর্ডার নিশ্চিত করুন":"Confirm order by paying delivery charge in advance","Facebook ইনবক্স":"Facebook Inbox","Messenger ইনবক্স":"Messenger Inbox","Messenger ইনবক্সে পাঠান":"Send to Messenger Inbox","পেমেন্ট কীভাবে করব?":"How can I pay?","bKash অথবা Dutch-Bangla Bank ট্রান্সফারে পেমেন্ট করা যাবে। নম্বর ও অ্যাকাউন্টের তথ্য অর্ডারের সময় ইনবক্স / WhatsApp-এ দেওয়া হবে।":"Pay via bKash or Dutch-Bangla Bank transfer. Number and account details are given in inbox / WhatsApp when you order.","আমার স্কিনের জন্য কোন প্রোডাক্ট ভালো হবে?":"Which product is right for my skin?","ইনবক্সে আপনার স্কিন টাইপ ও সমস্যা জানালে রুটিন অনুযায়ী পরামর্শ দেওয়া হবে।":"Message us your skin type and concern for routine advice.","কার্টে প্রোডাক্ট যোগ করে WhatsApp অথবা Facebook ইনবক্সে অর্ডার পাঠান। চাইলে সরাসরি প্রোডাক্টের নামও পাঠাতে পারেন।":"Add products to cart and send your order on WhatsApp or Facebook inbox, or simply send the product name.",
 
  "🎉 নতুন বছর অফার — ১–৩ জানুয়ারি সব প্রোডাক্টে": "🎉 New Year Offer — 1–3 January on all products",
  "|  প্রোমো কোড:": "|  Promo code:",
@@ -43,15 +43,6 @@ const I18N_EN = { "পেমেন্ট মাধ্যম":"Payment Methods","
  "সোয়াইপ করে পোস্টার দেখুন →": "Swipe to see poster →",
  "কোনো প্রোডাক্ট পাওয়া যায়নি। অন্য নামে খুঁজুন অথবা ইনবক্সে জিজ্ঞাসা করুন।": "No product found. Try another name or ask us in inbox.",
  "আমাদের ব্র্যান্ডসমূহ": "Our Brands",
- "কেন Korean Cosmetics Outlet?": "Why Korean Cosmetics Outlet?",
- "🇰🇷 সরাসরি কোরিয়া থেকে": "🇰🇷 Directly from Korea",
- "প্রতিটি প্রোডাক্ট 100% অরিজিনাল ও সরাসরি কোরিয়া থেকে আমদানি করা।": "Every product is 100% original and directly imported from Korea.",
- "🧴 সঠিক রুটিন পরামর্শ": "🧴 Right Routine Advice",
- "আপনার স্কিন টাইপ ও সমস্যা শুনে কোন প্রোডাক্ট মানাবে, ইনবক্সে বুঝিয়ে দেওয়া হয়।": "Tell us your skin type and concern in inbox — we will explain which product suits you.",
- "💰 সাশ্রয়ী দাম": "💰 Affordable Prices",
- "অনলাইন মার্কেটপ্লেসের চেয়ে কম দামে অরিজিনাল প্রোডাক্ট পৌঁছে দেওয়াই আমাদের লক্ষ্য।": "Our goal is original products at lower prices than online marketplaces.",
- "📍 ধানমন্ডি, ঢাকা": "📍 Dhanmondi, Dhaka",
- "ঢাকা থেকে সারা বাংলাদেশে হোম ডেলিভারি।": "Home delivery from Dhaka all over Bangladesh.",
  "🚚 ডেলিভারি চার্জ": "🚚 Delivery Charge",
  "ঢাকার ভেতরে": "Inside Dhaka",
  "• ঢাকার বাইরে": "• Outside Dhaka",
@@ -376,7 +367,7 @@ renderCart();
   const io=new IntersectionObserver(es=>es.forEach(en=>{
     if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
   }),{threshold:0.08,rootMargin:'0px 0px -30px 0px'});
-  $$('.card,.tile,.trust div,.why-grid div,.feat,.sec-head').forEach(el=>{
+  $$('.card,.tile,.trust div,.feat,.sec-head').forEach(el=>{
     el.classList.add('reveal'); io.observe(el);
   });
   // Featured strip: centre card pops in 3D while scrolling
@@ -431,8 +422,8 @@ $$('[data-slider]').forEach(box=>{
   const P={
     contact:{bn:['যোগাযোগ','<p>অর্ডার, দাম বা স্কিন রুটিনের পরামর্শের জন্য Messenger ইনবক্স অথবা WhatsApp-এ মেসেজ করুন।</p><p>অবস্থান: ধানমন্ডি, ঢাকা, বাংলাদেশ।</p>'+actions],
              en:['Contact','<p>For orders, prices or skincare routine advice, message us on Messenger or WhatsApp.</p><p>Location: Dhanmondi, Dhaka, Bangladesh.</p>'+actions]},
-    about:{bn:['আমাদের সম্পর্কে','<p>Korean Cosmetics Outlet-এ 100% অরিজিনাল কোরিয়ান স্কিনকেয়ার পাবেন, সরাসরি কোরিয়া থেকে আমদানি করা।</p><p>আপনার স্কিন টাইপ অনুযায়ী সহজ রুটিন সাজাতে ইনবক্সে পরামর্শ দেওয়া হয়।</p>'],
-           en:['About Us','<p>Korean Cosmetics Outlet offers 100% original Korean skincare, directly imported from Korea.</p><p>Message us in inbox for a simple routine suggestion based on your skin type.</p>']},
+    about:{bn:['আমাদের সম্পর্কে','<p>Korean Cosmetics Outlet-এ 100% অরিজিনাল কোরিয়ান স্কিনকেয়ার পাবেন, সরাসরি কোরিয়া থেকে আমদানি করা।</p><ul><li>🇰🇷 <b>100% অরিজিনাল</b> — সরাসরি কোরিয়া থেকে আমদানি</li><li>🧴 <b>রুটিন পরামর্শ</b> — স্কিন টাইপ অনুযায়ী</li><li>💰 <b>সাশ্রয়ী দাম</b></li><li>📍 <b>ধানমন্ডি, ঢাকা</b> — সারা দেশে ডেলিভারি</li></ul><p>আপনার স্কিন টাইপ অনুযায়ী সহজ রুটিন সাজাতে ইনবক্সে পরামর্শ দেওয়া হয়।</p>'],
+           en:['About Us','<p>Korean Cosmetics Outlet offers 100% original Korean skincare, directly imported from Korea.</p><ul><li>🇰🇷 <b>100% Original</b> — directly imported from Korea</li><li>🧴 <b>Routine Advice</b> — based on your skin type</li><li>💰 <b>Affordable Prices</b></li><li>📍 <b>Dhanmondi, Dhaka</b> — nationwide delivery</li></ul><p>Message us in inbox for a simple routine suggestion based on your skin type.</p>']},
     terms:{bn:['Terms & Condition','<ul><li>ওয়েবসাইটের কার্ট থেকে অথবা সরাসরি Messenger / WhatsApp-এ অর্ডার করা যাবে; অর্ডার ইনবক্সে নিশ্চিত করা হবে।</li><li>ডেলিভারি চার্জ অগ্রিম দিতে হয় — ঢাকার ভেতরে ৳80, বাইরে ৳150। প্রোডাক্টের দাম ডেলিভারির সময় / ইনবক্সে নিশ্চিত করা হবে।</li><li>পেমেন্ট bKash অথবা Dutch-Bangla Bank ট্রান্সফারে করা যাবে; তথ্য অর্ডারের সময় দেওয়া হবে।</li><li>স্কিন পরামর্শ সাধারণ তথ্যের জন্য, চিকিৎসার বিকল্প নয়। নতুন প্রোডাক্টে আগে patch test করুন।</li></ul>'],
            en:['Terms & Condition','<ul><li>Order from the website cart or directly via Messenger / WhatsApp; orders are confirmed in inbox.</li><li>Delivery charge is paid in advance — ৳80 inside Dhaka, ৳150 outside Dhaka. Product price is confirmed on delivery / in inbox.</li><li>Payment is available via bKash or Dutch-Bangla Bank transfer; details are given at order time.</li><li>Skincare advice is general information, not a substitute for medical treatment. Patch test new products first.</li></ul>']},
     privacy:{bn:['Privacy Policy','<p>অর্ডারের জন্য দেওয়া নাম, ঠিকানা ও ফোন নম্বর শুধু অর্ডার নিশ্চিত করা ও ডেলিভারির কাজে ব্যবহার করা হয়।</p><p>আপনার তথ্য বিক্রি করা হয় না। ডেলিভারি ও পেমেন্টের প্রয়োজনে যতটুকু দরকার, শুধু ততটুকুই শেয়ার করা হতে পারে।</p>'],

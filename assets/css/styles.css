@@ -47,10 +47,8 @@ a{color:#a4133c;text-decoration:none}img{max-width:100%;display:block}.wrap{max-
 .btn-order{background:#c9184a;color:#fff}.btn-order:hover{background:#a4133c}
 .btn-inbox{background:#fff;color:#1877f2;border:2px solid #1877f2;display:block}
 .card details{margin-top:10px;font-size:14px;color:#5c444a}.card summary{cursor:pointer;font-weight:700;color:#7a1f2b}
-.brands,.why,.delivery,.faq{margin-top:36px}.brands h2,.why h2,.delivery h2,.faq h2{color:#7a1f2b;font-size:26px}
+.brands,.delivery,.faq{margin-top:36px}.brands h2,.delivery h2,.faq h2{color:#7a1f2b;font-size:26px}
 .brand-row{display:flex;gap:12px;flex-wrap:wrap}.brand-row span{background:#fff;border:2px solid #f3c6cf;color:#7a1f2b;font-weight:800;font-family:"Plus Jakarta Sans",sans-serif;padding:14px 24px;border-radius:12px;font-size:18px}
-.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.why-grid div{background:#fff;border:1px solid #f6dbe1;border-radius:14px;padding:18px}.why-grid h3{margin:0 0 6px;color:#a4133c}.why-grid p{margin:0}
 .faq details{background:#fff;border:1px solid #f6dbe1;border-radius:12px;padding:14px 18px;margin-bottom:10px}
 .faq summary{cursor:pointer;font-weight:700;font-size:17px;color:#7a1f2b}
 footer{margin-top:44px;background:#590d22;color:#ffd7de}footer h3,footer h4{color:#fff}
@@ -98,7 +96,7 @@ body{background:linear-gradient(180deg,#fff8f6,#fff 420px)}
 .btn-order,.btn-inbox{border-radius:12px;padding:12px 6px}
 .btn-order{box-shadow:0 6px 16px rgba(201,24,74,.30)}
 .brand-row span{box-shadow:0 6px 16px rgba(122,31,43,.08)}
-.why-grid div,.faq details{box-shadow:0 6px 18px rgba(122,31,43,.07);border:0}
+.faq details{box-shadow:0 6px 18px rgba(122,31,43,.07);border:0}
 @media(max-width:640px){
  .wrap{padding:0 10px}.hero{margin-top:10px;border-radius:16px}
  .hero-cta{padding:12px}.cta-main,.cta-alt{flex:1;text-align:center;font-size:15px;padding:12px 8px}
@@ -112,14 +110,14 @@ body{background:linear-gradient(180deg,#fff8f6,#fff 420px)}
 /* ===== 3D layer 31 Dec 2026 ===== */
 :root{--tilt-x:0deg;--tilt-y:0deg}
 body{overflow-x:hidden}
-.hero,.tiles,.grid,.trust,.why-grid,.brand-row{perspective:1100px}
+.hero,.tiles,.grid,.trust,.brand-row{perspective:1100px}
 .hero{transform-style:preserve-3d;transition:transform .35s ease,box-shadow .35s ease;will-change:transform}
 .hero>img{transform:scale(1.06) translateY(var(--parallax,0px));transition:transform .2s linear}
 .hero-cta{transform:translateZ(34px)}
 .cta-main,.cta-alt{transition:transform .18s ease,box-shadow .18s ease}
 .cta-main:hover,.cta-alt:hover{transform:translateY(-3px) translateZ(10px)}
 .cta-main:active,.cta-alt:active,.btn-order:active,.btn-inbox:active{transform:translateY(1px) scale(.98)}
-.card,.tile,.trust div,.why-grid div{transform-style:preserve-3d;transition:transform .28s ease,box-shadow .28s ease}
+.card,.tile,.trust div{transform-style:preserve-3d;transition:transform .28s ease,box-shadow .28s ease}
 .card{position:relative}
 .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;
  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.38),rgba(255,255,255,0) 46%)}
@@ -138,7 +136,7 @@ body{overflow-x:hidden}
 .tile span{transform:translateZ(16px)}
 
 
-.trust div:hover,.why-grid div:hover{transform:translateY(-5px) rotateX(4deg);box-shadow:0 16px 30px rgba(122,31,43,.14)}
+.trust div:hover{transform:translateY(-5px) rotateX(4deg);box-shadow:0 16px 30px rgba(122,31,43,.14)}
 .logo img{transition:transform .35s ease;box-shadow:0 6px 16px rgba(122,31,43,.22)}
 .logo:hover img{transform:rotateY(18deg) rotateX(-6deg) scale(1.05)}
 .brand-row span{transition:transform .22s ease,box-shadow .22s ease}
@@ -207,7 +205,6 @@ body{overflow-x:hidden}
 .brand-ico{max-width:1.2em;object-fit:contain}
 .bkash-logo{display:inline-block;width:auto;height:1.6em;max-width:6.5em;vertical-align:-.5em;object-fit:contain}
 .trust .bkash-logo{height:38px;max-width:120px;margin:0 auto 2px;display:block}
-.why-grid h3 .bkash-logo{height:1.6em}
 
 .cart-item{align-items:flex-start}.ci-main{flex:1}.ci-name{font-weight:700;line-height:1.35}.ci-unit{color:#8a6d72;font-size:13px}.ci-unit del{margin-left:6px}
 .qty{display:inline-flex;align-items:center;gap:2px;margin-top:8px;border:1.5px solid #f3c6cf;border-radius:999px;overflow:hidden}
@@ -249,8 +246,6 @@ body{overflow-x:hidden}
 @media(prefers-reduced-motion:reduce){.nav-drop-menu,.nav-caret{transition:none}}
 
 /* reorganized info sections */
-.trust-points{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.trust-points span{background:#fff;border:1px solid var(--border,#f0d9e2);border-radius:999px;padding:10px 16px}
 .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .info-card{background:#fff;border:1px solid var(--border,#f0d9e2);border-radius:16px;padding:20px;scroll-margin-top:120px}
 .steps{padding-left:20px;line-height:1.9}
