@@ -143,7 +143,6 @@ const I18N_EN = { "পেমেন্ট মাধ্যম":"Payment Methods","
  "ঢাকার বাইরে": "Outside Dhaka",
  "ব্যাংক ট্রান্সফারে পেমেন্ট করা যাবে। অ্যাকাউন্টের তথ্য ইনবক্স / WhatsApp-এ জানা যাবে।": "Payment by bank transfer is available. Account details will be given in inbox / WhatsApp.",
  "WhatsApp অর্ডার": "WhatsApp Order",
- "WhatsApp-এ অর্ডার করুন: 01580-504967": "Order on WhatsApp: 01580-504967",
  "WhatsApp-এ অর্ডার পাঠান": "Send Order on WhatsApp",
 };
 let SITE_LANG = 'en';
