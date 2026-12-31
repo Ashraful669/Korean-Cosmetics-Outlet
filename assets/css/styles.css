@@ -395,3 +395,30 @@ body.filtered-view .hero,body.filtered-view .featured3d{display:none!important}
 footer{background:linear-gradient(180deg,#eef7f2 0%,#e3f2ea 100%);border-top:1px solid #cfe6da}
 .foot-col h4{display:block;color:#8a8f98;background:none;border:0;border-radius:0;padding:0;margin:0 0 20px;font-weight:500;box-shadow:none}
 footer .copy{border-top:1px solid #d3e7dc}
+
+/* ===== Footer social: elegant glass pill cards (1 Jan 2027) ===== */
+.foot-social{display:flex;flex-direction:column;gap:10px;align-items:stretch;max-width:250px}
+.foot-social a.foot-social-card{display:flex;align-items:center;gap:12px;padding:9px 14px 9px 10px;border-radius:999px;text-decoration:none;color:#173f3a;background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(255,255,255,.38));border:1px solid rgba(255,255,255,.9);box-shadow:0 6px 18px rgba(6,95,91,.10),inset 0 1px 0 rgba(255,255,255,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.foot-social .fs-ico{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:#fff;box-shadow:0 3px 10px rgba(6,95,91,.14),inset 0 0 0 1px rgba(201,162,39,.35)}
+.foot-social .fs-ico img{width:26px;height:26px;object-fit:contain;display:block}
+.foot-social .fs-name{flex:1;font-size:15.5px;font-weight:700;letter-spacing:.1px}
+.foot-social .fs-arrow{font-size:22px;line-height:1;font-weight:700;color:#c9a227;transition:transform .22s ease}
+.foot-social a.foot-social-card:hover{transform:translateY(-3px);border-color:rgba(201,162,39,.65);box-shadow:0 12px 24px rgba(6,95,91,.16),inset 0 1px 0 #fff;color:#065f5b}
+.foot-social a.foot-social-card:hover .fs-arrow{transform:translateX(3px)}
+.foot-social a.foot-social-card:focus-visible{outline:3px solid #c9a227;outline-offset:2px}
+.foot-social a.fs-fb:hover{background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(219,234,255,.55))}
+.foot-social a.fs-msg:hover{background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(238,225,255,.55))}
+.foot-social a.fs-wa:hover{background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(214,245,226,.6))}
+@media(max-width:800px){.foot-social{max-width:100%}}
+@media(prefers-reduced-motion:reduce){.foot-social a.foot-social-card,.foot-social .fs-arrow{transition:none}.foot-social a.foot-social-card:hover{transform:none}.foot-social a.foot-social-card:hover .fs-arrow{transform:none}}
+
+/* ===== Footer social: horizontal glass pills side by side (1 Jan 2027) ===== */
+.foot-grid{grid-template-columns:.85fr .85fr 1.05fr 1.95fr}
+.foot-social{flex-direction:row;flex-wrap:wrap;gap:10px;align-items:center;max-width:none}
+.foot-social a.foot-social-card{flex:1 1 0;min-width:138px;gap:9px;padding:8px 12px 8px 8px;white-space:nowrap}
+.foot-social .fs-ico{width:34px;height:34px;flex-basis:34px}
+.foot-social .fs-ico img{width:23px;height:23px}
+.foot-social .fs-name{font-size:14.5px}
+.foot-social .fs-arrow{font-size:19px}
+@media(max-width:800px){.foot-grid{grid-template-columns:repeat(2,1fr)}.foot-col:last-child{grid-column:1/-1}.foot-social a.foot-social-card{flex:1 1 30%;min-width:132px}}
+@media(max-width:480px){.foot-social{gap:8px}.foot-social a.foot-social-card{flex:1 1 100%;min-width:0}}
