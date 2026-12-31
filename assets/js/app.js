@@ -172,6 +172,7 @@ const _i18nNodes=[];
     });
   });
 })();
+let _cartReady=false; /* cart const is declared below; initial applyLang() must not call renderCart() before that (TDZ ReferenceError killed all bindings) */
 function applyLang(lang){
   SITE_LANG = lang==='en' ? 'en' : 'bn';
   try{ localStorage.setItem('kco-lang-v2',SITE_LANG); }catch(e){}
@@ -185,7 +186,7 @@ function applyLang(lang){
     b.classList.toggle('active', b.dataset.lang===SITE_LANG);
     b.setAttribute('aria-pressed', b.dataset.lang===SITE_LANG ? 'true' : 'false');
   });
-  if(typeof renderCart==='function') renderCart();
+  if(_cartReady && typeof renderCart==='function') renderCart();
   if(window.__renderBrandFilter) window.__renderBrandFilter();
 }
 document.querySelectorAll('.lang-toggle button').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.lang)));
@@ -207,6 +208,7 @@ document.querySelectorAll('.nav-dropdown').forEach(dd=>{
 const cart=[];
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const fmt=n=>'৳'+n.toLocaleString('en-US');
+_cartReady=true;
 function deliveryCharge(){const r=document.querySelector('input[name="deliveryArea"]:checked');return r?+r.value:80;}
 function cartTotals(){
   const regular=cart.reduce((a,c)=>a+c.regular*c.qty,0);
