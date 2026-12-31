@@ -6,7 +6,7 @@ const I18N_EN = { "পেমেন্ট মাধ্যম":"Payment Methods","
  "|  প্রোমো কোড:": "|  Promo code:",
  "|  অর্ডার করতে": "|  To order, message us on",
  "Facebook ইনবক্স করুন": "Facebook inbox",
- "অরিজিনাল কোরিয়ান স্কিনকেয়ার • ঢাকা": "Original Korean Skincare • Dhaka",
+ "অরিজিনাল কোরিয়ান স্কিনকেয়ার": "Original Korean Skincare",
  "Facebook ইনবক্স": "Facebook Inbox",
  "🛒 কার্ট": "🛒 Cart",
  "সব প্রোডাক্ট": "All Products",
@@ -147,7 +147,7 @@ function T(s){
   let m=s.match(/^সাশ্রয় (৳[\d,]+) • অফার ১–৩ জানুয়ারি$/); if(m) return 'Save '+m[1]+' • Offer 1–3 January';
   m=s.match(/^(.+) ক্যাটাগরি$/); if(m) return m[1]+' categories';
   m=s.match(/^(\d+)টি প্রোডাক্ট$/); if(m) return m[1]+' products';
-  m=s.match(/^(.+) — (\d+)টি প্রোডাক্ট দেখানো হচ্ছে$/); if(m){const cm={'ক্লিনজার':'Cleansers','সিরাম':'Serums','ময়েশ্চারাইজার':'Moisturizers','সানস্ক্রিন':'Sunscreens'};let head=m[1];Object.keys(cm).forEach(k=>{head=head.replace(' · '+k,' · '+cm[k]);});return head+' — showing '+m[2]+' products';}
+  m=s.match(/^(.+) — (\d+)টি প্রোডাক্ট দেখানো হচ্ছে$/); if(m){const cm={'ক্লিনজার':'Cleansers','সিরাম':'Serums','ময়েশ্চারাইজার':'Moisturizers','সানস্ক্রিন':'Sunscreens'};let head=m[1];Object.keys(cm).forEach(k=>{head=head.replace(' · '+k,' · '+cm[k]);if(head===k)head=cm[k];});head=head.replace('নতুন বছর অফার','New Year Offer');return head+' — showing '+m[2]+' products';}
   return s;
 }
 const _i18nNodes=[];
@@ -268,29 +268,36 @@ $('#copyOrder').onclick=async()=>{
   catch(e){$('#copyOrder').textContent=T('কপি হয়নি — ইনবক্সে প্রোডাক্টের নাম লিখুন');}
 };
 /* ===== Brand filter (nav dropdown + brand row) combined with search ===== */
-let activeBrand='', activeBrandName='', activeCat='';
+let activeBrand='', activeBrandName='', activeCat='', offerOnly=false;
 const CAT_LABEL={cleanser:'ক্লিনজার',serum:'সিরাম',moisturizer:'ময়েশ্চারাইজার',sunscreen:'সানস্ক্রিন'};
 const brandSlug=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-$$('.card').forEach(c=>{const b=c.querySelector('.brand');c.dataset.brand=b?brandSlug(b.textContent.trim()):'';});
+$$('.card').forEach(c=>{const b=c.querySelector('.brand');c.dataset.brand=b?brandSlug(b.textContent.trim()):'';c.dataset.offer=c.querySelector('.price del')?'1':'';});
 function renderBrandFilter(){
   const bar=$('#brandFilterBar'); if(!bar) return;
-  const n=$$('.card').filter(c=>c.dataset.brand===activeBrand&&(!activeCat||c.dataset.cat===activeCat)).length;
-  bar.hidden=!activeBrand;
-  if(activeBrand) $('#brandFilterText').textContent=T(activeBrandName+(activeCat?' · '+CAT_LABEL[activeCat]:'')+' — '+n+'টি প্রোডাক্ট দেখানো হচ্ছে');
+  const n=$$('.card').filter(c=>(!activeBrand||c.dataset.brand===activeBrand)&&(!activeCat||c.dataset.cat===activeCat)&&(!offerOnly||c.dataset.offer)).length;
+  bar.hidden=!(activeBrand||activeCat||offerOnly);
+  if(activeBrand||activeCat||offerOnly){const head=offerOnly?'নতুন বছর অফার 10% OFF':[activeBrandName,activeCat?CAT_LABEL[activeCat]:''].filter(Boolean).join(' · ');$('#brandFilterText').textContent=T(head+' — '+n+'টি প্রোডাক্ট দেখানো হচ্ছে');}
   const clr=$('#brandFilterClear'); if(clr) clr.textContent=T('ফিল্টার মুছুন ✕');
 }
 window.__renderBrandFilter=renderBrandFilter;
 function applyProductFilter(){
   const q=$('#search').value.trim().toLowerCase();let visible=0;
-  $$('.card').forEach(c=>{const show=(!q||c.dataset.name.includes(q))&&(!activeBrand||c.dataset.brand===activeBrand)&&(!activeCat||c.dataset.cat===activeCat);c.style.display=show?'':'none';if(show)visible++;});
+  $$('.card').forEach(c=>{const show=(!q||c.dataset.name.includes(q))&&(!activeBrand||c.dataset.brand===activeBrand)&&(!activeCat||c.dataset.cat===activeCat)&&(!offerOnly||c.dataset.offer);c.style.display=show?'':'none';if(show)visible++;});
   $$('.cat-section').forEach(s=>{s.style.display=[...s.querySelectorAll('.card')].some(c=>c.style.display!=='none')?'':'none';});
   $('#noResult').hidden=visible>0;
+  document.body.classList.toggle('filtered-view',!!(activeBrand||activeCat||offerOnly));
   renderBrandFilter();
 }
 function setBrandFilter(slug,name,scroll=true,cat=''){
-  activeBrand=slug||''; activeBrandName=name||''; activeCat=activeBrand?(cat||''):'';
+  activeBrand=slug||''; activeBrandName=name||''; activeCat=activeBrand?(cat||''):''; offerOnly=false;
   applyProductFilter();
-  if(scroll) document.getElementById('products').scrollIntoView({behavior:'smooth'});
+  if(scroll){
+    const first=$$('.card').find(c=>c.style.display!=='none');
+    const target=first||document.getElementById('products');
+    const doScroll=()=>{target.scrollIntoView({behavior:'smooth',block:'start'});};
+    if(window.requestAnimationFrame) requestAnimationFrame(()=>setTimeout(doScroll,30)); else setTimeout(doScroll,30);
+    if(first){first.classList.remove('card-flash');void first.offsetWidth;first.classList.add('card-flash');setTimeout(()=>first.classList.remove('card-flash'),1800);}
+  }
 }
 $$('[data-brand-filter]').forEach(el=>{
   const go=e=>{e.preventDefault();setBrandFilter(el.dataset.brandFilter,el.dataset.brandName||'',true,el.dataset.catFilter||'');};
@@ -305,7 +312,9 @@ $$('[data-brand-filter]').forEach(el=>{
       return;
     }
     go(e);
+    $$('.brand-item.sub-open').forEach(o=>{o.classList.remove('sub-open');o.querySelector('.brand-sub-toggle')?.setAttribute('aria-expanded','false');});
     const dd=el.closest('.nav-dropdown'); if(dd){dd.classList.remove('open');dd.querySelector('.nav-drop-btn')?.setAttribute('aria-expanded','false');}
+    if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
   });
   el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){go(e);}});
 });
@@ -320,7 +329,34 @@ $$('.brand-sub-toggle').forEach(btn=>{
     btn.setAttribute('aria-expanded',willOpen?'true':'false');
   });
 });
-const _bfc=$('#brandFilterClear'); if(_bfc)_bfc.addEventListener('click',()=>setBrandFilter('','',false));
+const _bfc=$('#brandFilterClear'); if(_bfc)_bfc.addEventListener('click',()=>{setBrandFilter('','',true);});
+function setCategoryFilter(cat){
+  activeBrand='';activeBrandName='';activeCat=cat||'';offerOnly=false;
+  applyProductFilter();
+  const first=$$('.card').find(c=>c.style.display!=='none');
+  const target=first||document.getElementById('products');
+  const doScroll=()=>target.scrollIntoView({behavior:'smooth',block:'start'});
+  if(window.requestAnimationFrame)requestAnimationFrame(()=>setTimeout(doScroll,30));else setTimeout(doScroll,30);
+  if(first){first.classList.remove('card-flash');void first.offsetWidth;first.classList.add('card-flash');setTimeout(()=>first.classList.remove('card-flash'),1800);}
+}
+$$('[data-cat-nav]').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();setCategoryFilter(a.dataset.catNav);
+  $$('.brand-item.sub-open').forEach(o=>o.classList.remove('sub-open'));
+  const dd=a.closest('.nav-dropdown');if(dd){dd.classList.remove('open');dd.querySelector('.nav-drop-btn')?.setAttribute('aria-expanded','false');}
+  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+}));
+$$('[data-all-products],[data-home]').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();activeBrand='';activeBrandName='';activeCat='';offerOnly=false;applyProductFilter();
+  if(a.hasAttribute('data-home')){window.scrollTo({top:0,behavior:'smooth'});}
+  else{const target=document.getElementById('products');if(target)setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'start'}),30);}
+  const dd=a.closest('.nav-dropdown');if(dd){dd.classList.remove('open');dd.querySelector('.nav-drop-btn')?.setAttribute('aria-expanded','false');}
+}));
+$$('[data-offer-view]').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();activeBrand='';activeBrandName='';activeCat='';offerOnly=true;applyProductFilter();
+  const first=$$('.card').find(c=>c.style.display!=='none');
+  const target=first||document.getElementById('products');
+  setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'start'}),30);
+}));
 $('#search').addEventListener('input',e=>{
   applyProductFilter();
   if(e.target.value.trim())document.getElementById('products').scrollIntoView({behavior:'smooth'});
@@ -430,6 +466,14 @@ $$('[data-slider]').forEach(box=>{
              en:['Privacy Policy','<p>Your name, address and phone number given for an order are used only to confirm the order and arrange delivery.</p><p>Your information is not sold. It may be shared only as needed for delivery and payment.</p>']},
     refund:{bn:['Refund & Return Policy','<p>প্রোডাক্ট ক্ষতিগ্রস্ত অবস্থায় পৌঁছালে অথবা ভুল প্রোডাক্ট পেলে, ছবিসহ Messenger ইনবক্স অথবা WhatsApp-এ যোগাযোগ করুন।</p><p>আমরা বিষয়টি যাচাই করে দেখব এবং ইনবক্সেই সমাধান জানিয়ে দেব।</p>'+actions],
             en:['Refund & Return Policy','<p>If a product arrives damaged or you receive a wrong product, contact us on Messenger or WhatsApp with a photo.</p><p>We will review the case and let you know the solution in inbox.</p>'+actions]},
+    'info-delivery-charge':{bn:['ডেলিভারি চার্জ','<p>🚚 ঢাকার ভেতরে <b>৳80</b><br>ঢাকার বাইরে <b>৳150</b></p><p>ডেলিভারি চার্জ অগ্রিম পরিশোধ করতে হয়।</p>'+actions],
+             en:['Delivery Charge','<p>🚚 Inside Dhaka <b>৳80</b><br>Outside Dhaka <b>৳150</b></p><p>The delivery charge is paid in advance.</p>'+actions]},
+    'info-payment-methods':{bn:['পেমেন্ট মাধ্যম','<p><img class="bkash-logo" src="assets/images/bkash-logo.png?v=20261231w" alt="বিকাশ bKash"> <b>পেমেন্ট</b><br>bKash নম্বর অর্ডারের সময় ইনবক্সে দেওয়া হবে।</p><p><img class="dbbl-logo" src="assets/images/dbbl-logo.png?v=20261231y" alt="Dutch-Bangla Bank"><br>ব্যাংক ট্রান্সফারে পেমেন্ট করা যাবে। অ্যাকাউন্টের তথ্য ইনবক্স / WhatsApp-এ জানা যাবে।</p>'+actions],
+             en:['Payment Methods','<p><img class="bkash-logo" src="assets/images/bkash-logo.png?v=20261231w" alt="bKash"> <b>Payment</b><br>bKash number is given in inbox when you order.</p><p><img class="dbbl-logo" src="assets/images/dbbl-logo.png?v=20261231y" alt="Dutch-Bangla Bank"><br>Bank transfer is available. Account details are given in inbox / WhatsApp.</p>'+actions]},
+    'info-how-to-order':{bn:['অর্ডার যেভাবে করবেন','<ol class="steps"><li>প্রোডাক্ট কার্টে যোগ করুন</li><li>ডেলিভারি এলাকা বেছে হিসাব দেখুন</li><li>WhatsApp অথবা Facebook ইনবক্সে অর্ডার পাঠান</li><li>ডেলিভারি চার্জ অগ্রিম পরিশোধ করে অর্ডার নিশ্চিত করুন</li></ol>'+actions],
+             en:['How to Order','<ol class="steps"><li>Add products to cart</li><li>Choose delivery area and see total</li><li>Send order on WhatsApp or Facebook inbox</li><li>Confirm order by paying delivery charge in advance</li></ol>'+actions]},
+    'info-faq':{bn:['সাধারণ জিজ্ঞাসা','<details open><summary>প্রোডাক্টগুলো কি অরিজিনাল?</summary><p>হ্যাঁ, সব প্রোডাক্ট 100% অরিজিনাল এবং সরাসরি কোরিয়া থেকে আমদানি করা।</p></details><details><summary>অর্ডার করব কীভাবে?</summary><p>কার্টে প্রোডাক্ট যোগ করে WhatsApp অথবা Facebook ইনবক্সে অর্ডার পাঠান। চাইলে সরাসরি প্রোডাক্টের নামও পাঠাতে পারেন।</p></details><details><summary>ডেলিভারি চার্জ কত?</summary><p>ঢাকার ভেতরে ৳80, ঢাকার বাইরে ৳150। ডেলিভারি চার্জ অগ্রিম দিতে হয়।</p></details><details><summary>পেমেন্ট কীভাবে করব?</summary><p>bKash অথবা Dutch-Bangla Bank ট্রান্সফারে পেমেন্ট করা যাবে। নম্বর ও অ্যাকাউন্টের তথ্য অর্ডারের সময় ইনবক্স / WhatsApp-এ দেওয়া হবে।</p></details><details><summary>আমার স্কিনের জন্য কোন প্রোডাক্ট ভালো হবে?</summary><p>ইনবক্সে আপনার স্কিন টাইপ ও সমস্যা জানালে রুটিন অনুযায়ী পরামর্শ দেওয়া হবে।</p></details><details><summary>নতুন বছর অফার কতদিন?</summary><p>১–৩ জানুয়ারি ২০২৭ পর্যন্ত সব প্রোডাক্টে 10% ছাড়, প্রোমো কোড NEWYEAR10।</p></details>'],
+             en:['FAQ','<details open><summary>Are the products original?</summary><p>Yes, all products are 100% original and directly imported from Korea.</p></details><details><summary>How do I order?</summary><p>Add products to cart and send your order on WhatsApp or Facebook inbox, or simply send the product name.</p></details><details><summary>How much is the delivery charge?</summary><p>Inside Dhaka ৳80, outside Dhaka ৳150. The delivery charge is paid in advance.</p></details><details><summary>How can I pay?</summary><p>Pay via bKash or Dutch-Bangla Bank transfer. Number and account details are given in inbox / WhatsApp when you order.</p></details><details><summary>Which product is right for my skin?</summary><p>Message us your skin type and concern for routine advice.</p></details><details><summary>How long is the New Year offer?</summary><p>10% off all products until 1–3 January 2027, promo code NEWYEAR10.</p></details>']},
     delivery:{bn:['Delivery Policy','<ul><li>ঢাকার ভেতরে ডেলিভারি চার্জ ৳80, ঢাকার বাইরে ৳150।</li><li>ডেলিভারি চার্জ অগ্রিম দিতে হয় (bKash; নম্বর ইনবক্সে দেওয়া হবে)।</li><li>কার্ট থেকে WhatsApp / Messenger-এ অর্ডার পাঠান, অথবা সরাসরি প্রোডাক্টের নাম পাঠালেও হবে।</li></ul>'],
               en:['Delivery Policy','<ul><li>Delivery charge: ৳80 inside Dhaka, ৳150 outside Dhaka.</li><li>The delivery charge is paid in advance (bKash; number given in inbox).</li><li>Send your order from the cart via WhatsApp / Messenger, or simply message the product name.</li></ul>']}
   };
@@ -439,7 +483,7 @@ $$('[data-slider]').forEach(box=>{
     lastFocus=document.activeElement; modal.hidden=false; document.body.style.overflow='hidden';
     document.getElementById('policyClose').focus();}
   function close(){modal.hidden=true; document.body.style.overflow=''; if(lastFocus) lastFocus.focus();}
-  document.querySelectorAll('[data-policy]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.policy)));
+  document.querySelectorAll('[data-policy],[data-info]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();open(b.dataset.policy||('info-'+b.dataset.info));const dd=b.closest('.nav-dropdown');if(dd){dd.classList.remove('open');dd.querySelector('.nav-drop-btn')?.setAttribute('aria-expanded','false');}}));
   document.getElementById('policyClose').addEventListener('click',close);
   modal.addEventListener('click',e=>{if(e.target===modal) close();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden) close();});
