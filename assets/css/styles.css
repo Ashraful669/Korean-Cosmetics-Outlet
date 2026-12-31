@@ -225,9 +225,10 @@ body{overflow-x:hidden}
 /* WhatsApp + Dutch-Bangla Bank 31 Dec 2026 */
 .btn-wa{font-family:inherit;font-weight:700;font-size:14.5px;padding:11px 6px;border-radius:12px;text-align:center;cursor:pointer;border:0;background:#25d366;color:#fff;display:block;margin:8px 0}
 .btn-wa:hover{background:#1eb85a}
-.wa-ico{max-width:1.2em}
+.wa-ico{max-width:1.2em;border-radius:22%}
 .float-wa{position:fixed;right:16px;bottom:76px;z-index:60;background:#25d366;color:#fff;font-weight:700;padding:13px 20px;border-radius:999px;box-shadow:0 8px 22px rgba(37,211,102,.45);animation:floaty 2.8s ease-in-out infinite}
-.float-wa .brand-ico{background:#fff;border-radius:50%;padding:1px}
+.float-wa .brand-ico{background:transparent;border-radius:22%;padding:0}
+.brand-ico.msg-ico{background:transparent;border-radius:0;padding:0;max-width:1.2em;object-fit:contain}
 .dbbl-logo{display:inline-block;width:auto;height:2.2em;max-width:100%;vertical-align:middle;object-fit:contain}
 @media(max-width:640px){.float-wa{right:12px;bottom:70px;padding:11px 16px}}
 @media(prefers-reduced-motion:reduce){.float-wa{animation:none!important}}
@@ -293,3 +294,15 @@ body{overflow-x:hidden}
   .brand-menu{display:grid;grid-template-columns:1fr 1fr;min-width:470px;max-height:none}
   .brand-menu>a:first-child{grid-column:1/-1}
 }
+
+
+/* Distinct social icons: Facebook Page / Messenger / WhatsApp */
+.head-actions{align-items:center}.head-social{display:flex;gap:6px;align-items:center}
+.social-ico-btn{width:42px;height:42px;border:2px solid #f3c6cf;border-radius:50%;background:#fff;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;transition:transform .18s ease,box-shadow .18s ease}
+.social-ico-btn:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(122,31,43,.18)}
+.social-ico-btn img{width:26px;height:26px;object-fit:contain;display:block}
+.float-fb{position:fixed;right:16px;bottom:136px;z-index:60;background:#1877f2;color:#fff;font-weight:700;padding:13px 20px;border-radius:999px;box-shadow:0 8px 22px rgba(24,119,242,.4)}
+.float-fb .brand-ico{background:#fff;border-radius:50%;padding:1px}
+.brand-ico.fb-ico{background:transparent;border-radius:50%;padding:0;object-fit:contain}
+@media(max-width:640px){.head-actions{flex-wrap:wrap;justify-content:flex-end}.social-ico-btn{width:38px;height:38px}.social-ico-btn img{width:23px;height:23px}.float-fb{right:12px;bottom:128px;padding:11px 16px}}
+@media(prefers-reduced-motion:reduce){.social-ico-btn{transition:none}.social-ico-btn:hover{transform:none}}
