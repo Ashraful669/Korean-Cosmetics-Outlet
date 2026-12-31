@@ -348,7 +348,6 @@ footer{margin-top:44px;background:#fff;color:#333;border-top:1px solid #eee}
 .foot-social{display:flex;gap:14px;align-items:center}
 .foot-social a{display:inline-flex}
 .foot-social img{width:30px;height:30px;border-radius:50%;object-fit:cover}
-.foot-loc{color:#8a8f98;font-size:14px;margin:16px 0 0}
 footer .copy{color:#8a8f98;border-top:1px solid #eee;font-size:14px}
 .policy-modal{position:fixed;inset:0;background:rgba(43,10,18,.55);z-index:90;display:flex;align-items:center;justify-content:center;padding:16px}
 .policy-modal[hidden]{display:none}
