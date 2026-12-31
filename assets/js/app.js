@@ -17,16 +17,8 @@ const I18N_EN = { "পেমেন্ট মাধ্যম":"Payment Methods","
  "অফার": "Offer",
  "ডেলিভারি ও পেমেন্ট": "Delivery & Payment",
  "জিজ্ঞাসা": "FAQ",
- "অফারের প্রোডাক্ট দেখুন ↓": "See Offer Products ↓",
- "ইনবক্সে অর্ডার করুন": "Order via Inbox",
- "সরাসরি কোরিয়া থেকে আমদানি": "Directly imported from Korea",
- "সারা বাংলাদেশে ডেলিভারি": "Delivery all over Bangladesh",
- "ঢাকার ভেতরে ৳80 • বাইরে ৳150": "Inside Dhaka ৳80 • Outside ৳150",
- "ইনবক্সে অর্ডার": "Order via Inbox",
- "স্কিন টাইপ অনুযায়ী পরামর্শসহ": "With advice for your skin type",
  "bKash পেমেন্ট": "bKash Payment",
  "পেমেন্ট": "Payment",
- "ডেলিভারি চার্জ অগ্রিম": "Delivery charge in advance",
  "ক্যাটাগরি অনুযায়ী কিনুন": "Shop by Category",
  "সিরাম / অ্যাম্পুল": "Serum / Ampoule",
  "ময়েশ্চারাইজার / ক্রিম": "Moisturizer / Cream",
@@ -398,7 +390,7 @@ renderCart();
   const io=new IntersectionObserver(es=>es.forEach(en=>{
     if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
   }),{threshold:0.08,rootMargin:'0px 0px -30px 0px'});
-  $$('.card,.tile,.trust div,.feat,.sec-head').forEach(el=>{
+  $$('.card,.tile,.feat,.sec-head').forEach(el=>{
     el.classList.add('reveal'); io.observe(el);
   });
   // Featured strip: centre card pops in 3D while scrolling
