@@ -198,4 +198,9 @@ body{overflow-x:hidden}
 .trust .brand-ico{width:34px;height:34px;margin:0 auto 4px;display:block}
 .head-btn .brand-ico,.float-inbox .brand-ico{background:#fff;border-radius:50%;padding:1px}
 
-.hero img.brand-ico{width:1.2em;height:1.2em}
+/* Language toggle (Bangla default | English) */
+.lang-toggle{display:flex;align-items:center;gap:2px;border:2px solid #f3c6cf;border-radius:999px;padding:3px;background:#fff;font-weight:700}
+.lang-toggle button{border:0;background:transparent;cursor:pointer;font-family:inherit;font-weight:700;font-size:14px;padding:7px 10px;border-radius:999px;color:#7a1f2b;white-space:nowrap}
+.lang-toggle button.active{background:#7a1f2b;color:#fff}
+.lang-toggle span{color:#d8a7b1}
+@media(max-width:640px){.lang-toggle button{padding:6px 8px;font-size:13px}}
