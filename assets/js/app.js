@@ -29,7 +29,6 @@ const I18N_EN = { "পেমেন্ট মাধ্যম":"Payment Methods","
  "ব্যবহার:": "How to use:",
  "সোয়াইপ করে পোস্টার দেখুন →": "Swipe to see poster →",
  "কোনো প্রোডাক্ট পাওয়া যায়নি। অন্য নামে খুঁজুন অথবা ইনবক্সে জিজ্ঞাসা করুন।": "No product found. Try another name or ask us in inbox.",
- "আমাদের ব্র্যান্ডসমূহ": "Our Brands",
  "🚚 ডেলিভারি চার্জ": "🚚 Delivery Charge",
  "ঢাকার ভেতরে": "Inside Dhaka",
  "• ঢাকার বাইরে": "• Outside Dhaka",
