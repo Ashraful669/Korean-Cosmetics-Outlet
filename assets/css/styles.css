@@ -363,3 +363,14 @@ body.filtered-view .hero,body.filtered-view .featured3d{display:none!important}
 .nav a:focus-visible,.nav-drop-btn:focus-visible{outline:3px solid rgba(201,24,74,.45);outline-offset:2px}
 @media(max-width:640px){.nav-row{gap:6px;padding-top:7px;padding-bottom:7px}.nav-row>a,.nav-row>.nav-dropdown>.nav-drop-btn{padding:8px 12px;font-size:14.5px}}
 @media(prefers-reduced-motion:reduce){.nav-row>a,.nav-row>.nav-dropdown>.nav-drop-btn,.nav-row>a::after,.nav-row>.nav-dropdown>.nav-drop-btn::after{transition:none}.nav-row>a:hover,.nav-row>.nav-dropdown>.nav-drop-btn:hover{transform:none}}
+
+/* card order icon buttons */
+.card-btns{grid-template-columns:1fr auto auto;align-items:stretch}
+.card-ico-btn{display:inline-flex;align-items:center;justify-content:center;width:46px;border-radius:12px;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s}
+.card-ico-btn img{width:26px;height:26px;object-fit:contain;display:block}
+.card-ico-msg{background:#f4ecff;border:0}
+.card-ico-msg:hover{background:#eadcff;transform:translateY(-1px);box-shadow:0 4px 10px rgba(109,40,201,.18)}
+.card-ico-wa{background:#e9f9ef;border:0}
+.card-ico-wa:hover{background:#d7f3e0;transform:translateY(-1px);box-shadow:0 4px 10px rgba(18,140,75,.18)}
+.card-ico-btn:focus-visible{outline:3px solid #ffd7de;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.card-ico-btn{transition:none}.card-ico-btn:hover{transform:none}}
