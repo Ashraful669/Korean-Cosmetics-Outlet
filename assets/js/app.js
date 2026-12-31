@@ -266,6 +266,16 @@ function renderBrandFilter(){
   const clr=$('#brandFilterClear'); if(clr) clr.textContent=T('ফিল্টার মুছুন ✕');
 }
 window.__renderBrandFilter=renderBrandFilter;
+function updateNavActive(){
+  const items=[...document.querySelectorAll('.nav-row>a,.nav-row>.nav-dropdown>.nav-drop-btn')];
+  items.forEach(el=>{el.classList.remove('nav-active');el.removeAttribute('aria-current');});
+  let target=null;
+  if(offerOnly) target=document.querySelector('.nav-row>a[data-offer-view]');
+  else if(activeBrand) target=document.querySelector('#brandDropdown .nav-drop-btn');
+  else if(activeCat) target=document.querySelector('.nav-row>a[data-cat-nav="'+activeCat+'"]');
+  else target=document.querySelector('#productsDropBtn');
+  if(target){target.classList.add('nav-active');target.setAttribute('aria-current','page');}
+}
 function applyProductFilter(){
   const q=$('#search').value.trim().toLowerCase();let visible=0;
   $$('.card').forEach(c=>{const show=(!q||c.dataset.name.includes(q))&&(!activeBrand||c.dataset.brand===activeBrand)&&(!activeCat||c.dataset.cat===activeCat)&&(!offerOnly||c.dataset.offer);c.style.display=show?'':'none';if(show)visible++;});
@@ -273,6 +283,7 @@ function applyProductFilter(){
   $('#noResult').hidden=visible>0;
   document.body.classList.toggle('filtered-view',!!(activeBrand||activeCat||offerOnly));
   renderBrandFilter();
+  updateNavActive();
 }
 function setBrandFilter(slug,name,scroll=true,cat=''){
   activeBrand=slug||''; activeBrandName=name||''; activeCat=activeBrand?(cat||''):''; offerOnly=false;
