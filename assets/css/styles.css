@@ -365,6 +365,13 @@ body.filtered-view .hero,body.filtered-view .featured3d{display:none!important}
 @media(max-width:640px){.nav-row{gap:6px;padding-top:7px;padding-bottom:7px}.nav-row>a,.nav-row>.nav-dropdown>.nav-drop-btn{padding:8px 12px;font-size:14.5px}}
 @media(prefers-reduced-motion:reduce){.nav-row>a,.nav-row>.nav-dropdown>.nav-drop-btn,.nav-row>a::after,.nav-row>.nav-dropdown>.nav-drop-btn::after{transition:none}.nav-row>a:hover,.nav-row>.nav-dropdown>.nav-drop-btn:hover{transform:none}}
 
+/* Offer nav: red product-count badge on the top corner (1 Jan 2027) */
+.nav-row>a.nav-offer{overflow:visible;margin-right:8px;z-index:2}
+.nav-row>a.nav-offer::after{content:none}
+.offer-count-badge{position:absolute;top:-8px;right:-8px;z-index:3;min-width:22px;height:22px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;border:2px solid #fff;border-radius:999px;background:linear-gradient(180deg,#f43f5e 0%,#dc2626 100%);color:#fff;font-size:12px;font-weight:900;line-height:1;letter-spacing:0;text-shadow:none;box-shadow:0 4px 10px rgba(220,38,38,.45);pointer-events:none}
+.offer-count-badge[hidden]{display:none}
+@media(max-width:640px){.nav-row>a.nav-offer{margin-right:7px}.offer-count-badge{top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;font-size:11px}}
+
 
 /* ===== Product card actions: one row in Bangla + English, cart icon (user 31 Dec 2026) ===== */
 .card-btns{display:flex;flex-wrap:nowrap;align-items:stretch;gap:6px;margin-top:10px}

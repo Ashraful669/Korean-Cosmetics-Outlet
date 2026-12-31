@@ -16,7 +16,7 @@ const I18N_EN = { "পেমেন্ট মাধ্যম":"Payment Methods","
  "ময়েশ্চারাইজার": "Moisturizers",
  "সানস্ক্রিন": "Sunscreens",
  "অফার": "Offer",
- "ডেলিভারি ও পেমেন্ট": "Delivery & Payment",
+ "ডেলিভারি, পেমেন্ট ও FAQ": "Delivery, Payment & FAQ",
  "জিজ্ঞাসা": "FAQ",
  "বিকাশ পেমেন্ট": "bKash Payment",
  "পেমেন্ট": "Payment",
@@ -192,6 +192,16 @@ const _i18nNodes=[];
     });
   });
 })();
+function updateOfferCountBadge(){
+  const badge=document.querySelector('.offer-count-badge');
+  const link=document.querySelector('.nav-row>a[data-offer-view]');
+  if(!badge) return;
+  const count=[...document.querySelectorAll('.card')].filter(card=>card.querySelector('.price del')).length;
+  const display=SITE_LANG==='bn' ? String(count).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[Number(d)]) : String(count);
+  badge.textContent=display;
+  badge.hidden=count===0;
+  if(link) link.setAttribute('aria-label', SITE_LANG==='bn' ? 'অফার, '+display+'টি প্রোডাক্টে অফার চলছে' : 'Offer, '+count+' products on offer');
+}
 let _cartReady=false; /* cart const is declared below; initial applyLang() must not call renderCart() before that (TDZ ReferenceError killed all bindings) */
 function applyLang(lang){
   SITE_LANG = lang==='en' ? 'en' : 'bn';
@@ -208,6 +218,7 @@ function applyLang(lang){
   });
   const floatInboxLabel=document.querySelector('.float-inbox-label');
   if(floatInboxLabel) floatInboxLabel.textContent = SITE_LANG==='en' ? 'Messenger Inbox' : 'মেসেঞ্জার ইনবক্স';
+  updateOfferCountBadge();
   if(_cartReady && typeof renderCart==='function') renderCart();
   if(window.__renderBrandFilter) window.__renderBrandFilter();
 }
