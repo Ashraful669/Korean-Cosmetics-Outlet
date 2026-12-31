@@ -169,7 +169,6 @@ const I18N_EN = { "পেমেন্ট মাধ্যম":"Payment Methods","
  "হোয়াটসঅ্যাপে অর্ডার করুন": "Order on WhatsApp",
  "পরিমাণ কমান": "Decrease quantity",
  "পরিমাণ বাড়ান": "Increase quantity",
- "এখনই কিনুন": "Buy Now",
  "জনপ্রিয় প্রোডাক্ট": "Popular Products",
  "জনপ্রিয় পছন্দ": "Popular Choice",
  "ব্যানার": "Banner",
@@ -315,7 +314,7 @@ $$('[data-add]').forEach(b=>b.onclick=()=>{
   const ex=cart.find(c=>c.name===name);
   if(ex)ex.qty++; else cart.push({name,price,regular,qty:1});
   renderCart();
-  const lbl=b.querySelector('.btn-order-label')||b;lbl.textContent=T('✓ যোগ হয়েছে');setTimeout(()=>lbl.textContent=T(b.dataset.buy?'এখনই কিনুন':'কার্টে যুক্ত করুন'),1200);});
+  const lbl=b.querySelector('.btn-order-label')||b;lbl.textContent=T('✓ যোগ হয়েছে');setTimeout(()=>lbl.textContent=T('কার্টে যুক্ত করুন'),1200);});
 $$('input[name="deliveryArea"]').forEach(r=>r.addEventListener('change',renderCart));
 $('#cartBtn').onclick=()=>{$('#drawer').hidden=false;renderCart();};
 $('#drawerClose').onclick=()=>$('#drawer').hidden=true;
