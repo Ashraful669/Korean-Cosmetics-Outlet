@@ -341,3 +341,5 @@ body{overflow-x:hidden}
 .btn-inbox.big:hover{background:#eadcff;color:#5b21b6}
 .btn-wa.big:focus-visible,.btn-inbox.big:focus-visible,.float-fb:focus-visible,.float-wa:focus-visible,.float-inbox:focus-visible{outline:3px solid #ffd7de;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.float-fb,.float-wa,.float-inbox{animation:none!important}}
+
+.foot-contacts{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.foot-contacts a{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.08);padding:7px 14px 7px 8px;border-radius:999px;text-decoration:none}.foot-contacts a:hover{background:rgba(255,255,255,.16)}.foot-contacts .brand-ico{width:26px;height:26px}

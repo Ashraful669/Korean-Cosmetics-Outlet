@@ -75,7 +75,7 @@ const I18N_EN = { "পেমেন্ট মাধ্যম":"Payment Methods","
  "ক্যাটাগরি": "Categories",
  "যোগাযোগ": "Contact",
  "দাম ও অর্ডারের জন্য ইনবক্স করুন": "Inbox us for price and orders",
- "© 2026 Korean Cosmetics Outlet • অরিজিনাল কোরিয়ান স্কিনকেয়ার, বাংলাদেশ": "© 2026 Korean Cosmetics Outlet • Original Korean Skincare, Bangladesh",
+ 
  "🛒 আপনার কার্ট": "🛒 Your Cart",
  "ডেলিভারি চার্জ: ঢাকার ভেতরে ৳80 / বাইরে ৳150 (অগ্রিম)। অফার কোড: NEWYEAR10": "Delivery charge: inside Dhaka ৳80 / outside ৳150 (advance). Offer code: NEWYEAR10",
  "অর্ডারের তালিকা কপি করুন": "Copy Order List",
