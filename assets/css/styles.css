@@ -689,3 +689,98 @@ body.about-view .home-top,body.about-view #products,body.about-view .brand-filte
 .hero-slider img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
 .hero-slider .hero-dot,.hero-slider .slide-cta{cursor:pointer}
 @media(prefers-reduced-motion:reduce){.hero-track{transition:none}}
+
+/* ===== z45: mobile view fix (<=640px) — banner no-crop, 2-col grid, tidy header/nav/floating/footer; desktop z44 untouched ===== */
+@media(max-width:640px){
+  html,body{overflow-x:clip}
+  .wrap{padding-left:12px;padding-right:12px}
+  /* Header: brand + lang/cart on first row, search full-width below */
+  .head-row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand actions" "search search";align-items:center;column-gap:10px;row-gap:9px;padding-top:9px;padding-bottom:10px}
+  .logo{grid-area:brand;min-width:0;gap:8px;font-size:15.5px;white-space:normal}
+  .logo img{width:42px;height:42px;flex:0 0 auto}
+  .logo small{font-size:11px}
+  .head-actions{grid-area:actions;flex-wrap:nowrap;justify-content:flex-end;gap:6px}
+  .head-social{display:none}
+  .lang-toggle{padding:2px}
+  .lang-toggle button{padding:5px 7px;font-size:12px}
+  .head-btn.cart{padding:8px 10px;font-size:13px}
+  .search{grid-area:search;order:initial;flex-basis:auto;width:100%}
+  .search input{padding:10px 14px;font-size:15px}
+  /* Nav: one scrollable row, no wrapping */
+  .nav-row{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:6px;padding-top:12px;padding-bottom:9px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .nav-row::-webkit-scrollbar{display:none}
+  .nav-row>a,.nav-row>.nav-dropdown{flex:0 0 auto}
+  .nav-row>a,.nav-row>.nav-dropdown>.nav-drop-btn{padding:8px 12px;font-size:14px}
+  .nav-dropdown{max-width:none}
+  .nav-drop-menu{position:fixed;left:12px;right:12px;top:172px;min-width:0;max-height:calc(100dvh - 190px);overflow-y:auto;border-radius:14px}
+  .brand-menu{max-height:calc(100dvh - 190px)}
+  /* Banner: mobile image shown whole (contain, exact 1200x975 ratio), text never cropped */
+  .home-top{margin-top:10px}
+  .hero-slider{height:auto;aspect-ratio:1200/975;border-radius:16px}
+  .slide-newyear{background:#fdf2f5}
+  .slide-newyear .slide-full-img{object-fit:contain;object-position:center}
+  .slide-copy{padding:16px 2px 34px 16px;gap:6px;min-width:0}
+  .slide-copy h2{font-size:18px}
+  .slide-img{padding:14px 12px 34px 2px;min-width:0}
+  .slide-img img{height:min(200px,100%);max-height:200px}
+  /* Products: always 2 columns on phones */
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .card{min-width:0}
+  .card h3{font-size:14px;min-height:38px}
+  .sec-head h2{font-size:21px}
+  /* Floating: compact icon-only circles, no overlap with cards/text */
+  .float-fb,.float-wa,.float-inbox{right:10px;width:46px;height:46px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0;line-height:0}
+  .float-fb .brand-ico,.float-wa .brand-ico,.float-inbox .brand-ico{width:26px;height:26px;max-width:26px;margin:0}
+  .float-inbox{bottom:12px}
+  .float-wa{bottom:66px}
+  .float-fb{bottom:120px}
+  /* Footer: 2 columns, social full row below */
+  .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;padding-top:30px;padding-bottom:22px}
+  .foot-col:last-child{grid-column:1/-1}
+  .foot-col h4{margin-bottom:12px}
+  .foot-link{font-size:15px;margin-bottom:12px}
+  .foot-social{flex-direction:row;flex-wrap:nowrap;gap:8px}
+  .foot-social a.foot-social-card{flex:1 1 0;min-width:0;padding:7px 8px 7px 6px;gap:6px}
+  .foot-social .fs-ico{width:30px;height:30px;flex-basis:30px}
+  .foot-social .fs-ico img{width:20px;height:20px}
+  .foot-social .fs-name{font-size:12.5px;overflow:hidden;text-overflow:ellipsis}
+  .foot-social .fs-arrow{display:none}
+  .cat-section{scroll-margin-top:180px}
+  .card{scroll-margin-top:180px}
+}
+@media(max-width:380px){
+  .logo{font-size:14px}
+  .logo img{width:38px;height:38px}
+  .lang-toggle button{padding:5px 6px;font-size:11.5px}
+  .head-btn.cart{padding:8px 8px;font-size:12.5px}
+  .slide-copy h2{font-size:16.5px}
+}
+
+/* z45b: mobile nav strictly one scrollable row (Delivery, Payment & FAQ / About never wrap); footer tidy */
+@media(max-width:640px){
+  .nav-row{flex-wrap:nowrap!important;white-space:nowrap}
+  .nav-row>a,.nav-row>.nav-dropdown>.nav-drop-btn{white-space:nowrap;flex:0 0 auto}
+  .nav-row>a span,.nav-row>.nav-dropdown>.nav-drop-btn span{white-space:nowrap}
+  .foot-grid{align-items:start}
+  .foot-col{min-width:0}
+  .foot-col h4{font-size:15px;letter-spacing:.02em}
+  .foot-social{flex-direction:column;flex-wrap:nowrap;gap:8px;width:100%}
+  .foot-social a.foot-social-card{flex:0 0 auto;width:100%;min-width:0;padding:8px 14px 8px 8px;gap:10px}
+  .foot-social .fs-name{font-size:14.5px;overflow:visible;text-overflow:clip}
+  .foot-social .fs-arrow{display:block}
+}
+
+/* z45c: compact mobile header brand row + footer no empty gap */
+@media(max-width:640px){
+  .logo{gap:7px;font-size:13.5px;line-height:1.18}
+  .logo img{width:38px;height:38px}
+  .logo small{font-size:10.5px;line-height:1.25}
+  .head-actions{gap:5px}
+  .lang-toggle button{padding:5px 6px;font-size:11.5px}
+  .head-btn.cart{padding:7px 8px;font-size:12.5px}
+  .search input{padding:9px 14px}
+  .nav-drop-menu{top:184px;max-height:calc(100dvh - 200px)}
+  .brand-menu{max-height:calc(100dvh - 200px)}
+  .foot-col:nth-child(3){grid-column:1/-1}
+  .foot-col:nth-child(3) .foot-link{display:inline-block;margin:0 22px 4px 0}
+}
