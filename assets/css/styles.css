@@ -466,10 +466,7 @@ body.filtered-view .home-top{display:none!important}
 .slide-copy small{color:#7a5a61;font-weight:700;font-size:13.5px}
 .slide-img{flex:1 1 46%;display:flex;align-items:center;padding:26px 30px 44px 6px}
 .slide-img img{width:100%;height:auto;max-height:82%;object-fit:contain;border-radius:18px;box-shadow:0 16px 36px rgba(43,26,30,.20);background:#fff}
-.hero-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.72);backdrop-filter:blur(6px);color:#065f5b;font-size:27px;line-height:1;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.16);transition:background .16s ease,transform .16s ease}
-.hero-arrow:hover{background:#fff;transform:translateY(-50%) scale(1.07)}
-.hero-prev{left:12px}.hero-next{right:12px}
-.hero-arrow:focus-visible,.hero-dot:focus-visible,.slide-cta:focus-visible,.pop-buy:focus-visible{outline:3px solid #c9a227;outline-offset:2px}
+.hero-dot:focus-visible,.slide-cta:focus-visible,.pop-buy:focus-visible{outline:3px solid #c9a227;outline-offset:2px}
 .hero-dots{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:3;display:flex;gap:7px;background:rgba(255,255,255,.55);backdrop-filter:blur(6px);padding:6px 10px;border-radius:999px}
 .hero-dot{width:10px;height:10px;border-radius:999px;border:0;padding:0;background:rgba(6,95,91,.35);cursor:pointer;transition:width .25s ease,background .25s ease}
 .hero-dot.is-active{width:26px;background:#c9184a}
@@ -501,17 +498,14 @@ body.filtered-view .home-top{display:none!important}
   .slide-price strong{font-size:22px}.slide-price del{font-size:15px}
   .slide-cta{font-size:14px;padding:10px 17px}
   .slide-img{padding:18px 18px 40px 2px}
-  .hero-arrow{width:34px;height:34px;font-size:22px}
-  .hero-prev{left:8px}.hero-next{right:8px}
-  .home-popular{gap:12px}
+      .home-popular{gap:12px}
   .pop-card{padding:10px 10px 12px;border-radius:16px}
   .pop-card h3{font-size:13.5px;min-height:36px}
   .pop-price strong{font-size:17px}
   .pop-buy{font-size:13px;padding:9px 8px}
 }
 @media(prefers-reduced-motion:reduce){
-  .hero-slide,.hero-dot,.pop-card,.pop-img img,.slide-cta,.pop-buy,.hero-arrow{transition:none}
-  .pop-card:hover,.slide-cta:hover,.pop-buy:hover{transform:none}
+  .hero-slide,.hero-dot,.pop-card,.pop-img img,.slide-cta,.pop-buy,  .pop-card:hover,.slide-cta:hover,.pop-buy:hover{transform:none}
 }
 
 /* ===== z33: SALE-style Offer speech bubble + compact home top (1 Jan 2027) ===== */
@@ -684,10 +678,7 @@ body.about-view .home-top,body.about-view #products,body.about-view .brand-filte
 .slide-img img{height:min(300px,100%);max-height:300px;background:transparent;border:0;outline:0;border-radius:0;box-shadow:none;aspect-ratio:auto;object-fit:contain;filter:drop-shadow(0 18px 22px rgba(43,26,30,.22))}
 @media(max-width:640px){.slide-img img{filter:drop-shadow(0 10px 14px rgba(43,26,30,.20))}}
 
-/* ===== z41: keep left slider arrow clear of slide copy/price (slides 2-5) ===== */
-.slide-copy{padding-left:68px}
-@media(max-width:980px){.slide-copy{padding-left:68px}}
-@media(max-width:640px){.slide-copy{padding-left:52px}}
+/* z44: banner arrows removed; slide copy padding restored */
 
 
 /* ===== z42: banner swipe — touch / mouse drag / touchpad horizontal ===== */
@@ -696,5 +687,5 @@ body.about-view .home-top,body.about-view #products,body.about-view .brand-filte
 .hero-track{transition:transform .28s ease;will-change:transform}
 .hero-slider.is-dragging .hero-track{transition:none}
 .hero-slider img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
-.hero-slider .hero-arrow,.hero-slider .hero-dot,.hero-slider .slide-cta{cursor:pointer}
+.hero-slider .hero-dot,.hero-slider .slide-cta{cursor:pointer}
 @media(prefers-reduced-motion:reduce){.hero-track{transition:none}}

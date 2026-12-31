@@ -595,7 +595,7 @@ $$('[data-slider]').forEach(box=>{
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden) close();});
 })();
 
-/* ===== Home banner slider: 5 banners, auto every 15s, arrows/dots,
+/* ===== Home banner slider: 5 banners, auto every 15s, dots,
    swipe by touch, mouse drag and laptop touchpad horizontal wheel ===== */
 (function(){
   const box=document.querySelector('[data-hero-slider]'); if(!box) return;
@@ -615,8 +615,6 @@ $$('[data-slider]').forEach(box=>{
   function stop(){if(timer){clearInterval(timer);timer=null;}}
   function start(){stop();if(reduced||paused()||document.hidden)return;timer=setInterval(()=>show(idx+1),15000);}
   function restart(){start();}
-  box.querySelector('[data-hero-prev]').addEventListener('click',()=>{show(idx-1);restart();});
-  box.querySelector('[data-hero-next]').addEventListener('click',()=>{show(idx+1);restart();});
   dots.forEach(d=>d.addEventListener('click',()=>{show(+d.dataset.heroDot);restart();}));
   box.addEventListener('mouseenter',()=>{hoverPaused=true;stop();});
   box.addEventListener('mouseleave',()=>{hoverPaused=false;start();});
@@ -631,7 +629,7 @@ $$('[data-slider]').forEach(box=>{
 
   box.addEventListener('pointerdown',e=>{
     if(drag||!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0))return;
-    if(e.target.closest('[data-hero-prev],[data-hero-next],[data-hero-dot]'))return;
+    if(e.target.closest('[data-hero-dot]'))return;
     drag={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0,t:performance.now(),locked:false};
     stop();
   });
