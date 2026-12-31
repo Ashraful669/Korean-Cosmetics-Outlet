@@ -193,3 +193,7 @@ body{overflow-x:hidden}
 .slide-dots .dot.active{background:#c9184a;width:22px;border-radius:999px}
 .slide-hint{position:absolute;bottom:8px;right:10px;background:rgba(122,31,43,.88);color:#fff;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;z-index:3;pointer-events:none;transform:translateZ(50px)}
 @media (prefers-reduced-motion:reduce){.card-img.slider .slides{transition:none}}
+
+.brand-ico{width:1.2em;height:1.2em;vertical-align:-.25em;margin-right:.38em;display:inline-block}
+.trust .brand-ico{width:34px;height:34px;margin:0 auto 4px;display:block}
+.head-btn .brand-ico,.float-inbox .brand-ico{background:#fff;border-radius:50%;padding:1px}
