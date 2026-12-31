@@ -4,6 +4,7 @@ const I18N_EN = { "পেমেন্ট মাধ্যম":"Payment Methods","
  "অরিজিনাল কোরিয়ান স্কিনকেয়ার": "Original Korean Skincare",
  "ফেসবুক ইনবক্স": "Facebook Inbox",
  "🛒 কার্ট": "🛒 Cart",
+ "হোম": "Home",
  "সব প্রোডাক্ট": "All Products",
  "ব্র্যান্ড": "Brands",
  "সব ব্র্যান্ড": "All Brands",
@@ -157,7 +158,7 @@ function T(s){
   let m=s.match(/^সাশ্রয় (৳[\d,]+) • অফার ১–৩ জানুয়ারি$/); if(m) return 'Save '+m[1]+' • Offer 1–3 January';
   m=s.match(/^(.+) ক্যাটাগরি$/); if(m) return m[1]+' categories';
   m=s.match(/^(\d+)টি প্রোডাক্ট$/); if(m) return m[1]+' products';
-  m=s.match(/^(.+) — (\d+)টি প্রোডাক্ট দেখানো হচ্ছে$/); if(m){const cm={'ক্লিনজার':'Cleansers','সিরাম':'Serums','ময়েশ্চারাইজার':'Moisturizers','সানস্ক্রিন':'Sunscreens'};let head=m[1];Object.keys(cm).forEach(k=>{head=head.replace(' · '+k,' · '+cm[k]);if(head===k)head=cm[k];});head=head.replace('নতুন বছর অফার','New Year Offer');return head+' — showing '+m[2]+' products';}
+  m=s.match(/^(.+) — (\d+)টি প্রোডাক্ট দেখানো হচ্ছে$/); if(m){const cm={'ক্লিনজার':'Cleansers','সিরাম':'Serums','ময়েশ্চারাইজার':'Moisturizers','সানস্ক্রিন':'Sunscreens'};let head=m[1];Object.keys(cm).forEach(k=>{head=head.replace(' · '+k,' · '+cm[k]);if(head===k)head=cm[k];});head=head.replace('নতুন বছর অফার','New Year Offer');head=head.replace('সব প্রোডাক্ট','All Products');return head+' — showing '+m[2]+' products';}
   return s;
 }
 const _i18nNodes=[];
@@ -202,7 +203,7 @@ document.querySelectorAll('.nav-dropdown').forEach(dd=>{
   const btn=dd.querySelector('.nav-drop-btn'), menu=dd.querySelector('.nav-drop-menu');
   if(!btn||!menu) return;
   const setOpen=open=>{dd.classList.toggle('open',open);btn.setAttribute('aria-expanded',open?'true':'false');};
-  btn.addEventListener('click',e=>{e.stopPropagation();const willOpen=!dd.classList.contains('open');document.querySelectorAll('.nav-dropdown.open').forEach(o=>{o.classList.remove('open');o.querySelector('.nav-drop-btn')?.setAttribute('aria-expanded','false');});setOpen(willOpen);});
+  btn.addEventListener('click',e=>{e.stopPropagation();if(dd.id==='productsDropdown'&&window.__showAllProducts){document.querySelectorAll('.nav-dropdown.open').forEach(o=>{o.classList.remove('open');o.querySelector('.nav-drop-btn')?.setAttribute('aria-expanded','false');});window.__showAllProducts();return;}const willOpen=!dd.classList.contains('open');document.querySelectorAll('.nav-dropdown.open').forEach(o=>{o.classList.remove('open');o.querySelector('.nav-drop-btn')?.setAttribute('aria-expanded','false');});setOpen(willOpen);});
   menu.querySelectorAll('a:not(.brand-main-link)').forEach(a=>a.addEventListener('click',()=>setOpen(false)));
   document.addEventListener('click',e=>{if(!dd.contains(e.target))setOpen(false);});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dd.classList.contains('open')){setOpen(false);btn.focus();}});
@@ -278,15 +279,15 @@ $('#copyOrder').onclick=async()=>{
   catch(e){$('#copyOrder').textContent=T('কপি হয়নি — ইনবক্সে প্রোডাক্টের নাম লিখুন');}
 };
 /* ===== Brand filter (nav dropdown + brand row) combined with search ===== */
-let activeBrand='', activeBrandName='', activeCat='', offerOnly=false;
+let activeBrand='', activeBrandName='', activeCat='', offerOnly=false, allOnly=false; /* allOnly: All Products view (18 products, no banner/popular); default view is Home */
 const CAT_LABEL={cleanser:'ক্লিনজার',serum:'সিরাম',moisturizer:'ময়েশ্চারাইজার',sunscreen:'সানস্ক্রিন'};
 const brandSlug=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 $$('.card').forEach(c=>{const b=c.querySelector('.brand');c.dataset.brand=b?brandSlug(b.textContent.trim()):'';c.dataset.offer=c.querySelector('.price del')?'1':'';});
 function renderBrandFilter(){
   const bar=$('#brandFilterBar'); if(!bar) return;
   const n=$$('.card').filter(c=>(!activeBrand||c.dataset.brand===activeBrand)&&(!activeCat||c.dataset.cat===activeCat)&&(!offerOnly||c.dataset.offer)).length;
-  bar.hidden=!(activeBrand||activeCat||offerOnly);
-  if(activeBrand||activeCat||offerOnly){const head=offerOnly?'নতুন বছর অফার 10% OFF':[activeBrandName,activeCat?CAT_LABEL[activeCat]:''].filter(Boolean).join(' · ');$('#brandFilterText').textContent=T(head+' — '+n+'টি প্রোডাক্ট দেখানো হচ্ছে');}
+  bar.hidden=!(activeBrand||activeCat||offerOnly||allOnly);
+  if(activeBrand||activeCat||offerOnly||allOnly){const head=allOnly?'সব প্রোডাক্ট':offerOnly?'নতুন বছর অফার 10% OFF':[activeBrandName,activeCat?CAT_LABEL[activeCat]:''].filter(Boolean).join(' · ');$('#brandFilterText').textContent=T(head+' — '+n+'টি প্রোডাক্ট দেখানো হচ্ছে');}
   const clr=$('#brandFilterClear'); if(clr) clr.textContent=T('ফিল্টার মুছুন ✕');
 }
 window.__renderBrandFilter=renderBrandFilter;
@@ -294,10 +295,11 @@ function updateNavActive(){
   const items=[...document.querySelectorAll('.nav-row>a,.nav-row>.nav-dropdown>.nav-drop-btn')];
   items.forEach(el=>{el.classList.remove('nav-active');el.removeAttribute('aria-current');});
   let target=null;
-  if(offerOnly) target=document.querySelector('.nav-row>a[data-offer-view]');
+  if(allOnly) target=document.querySelector('#productsDropBtn');
+  else if(offerOnly) target=document.querySelector('.nav-row>a[data-offer-view]');
   else if(activeBrand) target=document.querySelector('#brandDropdown .nav-drop-btn');
   else if(activeCat) target=document.querySelector('.nav-row>a[data-cat-nav="'+activeCat+'"]');
-  else target=document.querySelector('#productsDropBtn');
+  else target=document.querySelector('.nav-row>a[data-home]');
   if(target){target.classList.add('nav-active');target.setAttribute('aria-current','page');}
 }
 function applyProductFilter(){
@@ -305,12 +307,12 @@ function applyProductFilter(){
   $$('.card').forEach(c=>{const show=(!q||c.dataset.name.includes(q))&&(!activeBrand||c.dataset.brand===activeBrand)&&(!activeCat||c.dataset.cat===activeCat)&&(!offerOnly||c.dataset.offer);c.style.display=show?'':'none';if(show)visible++;});
   $$('.cat-section').forEach(s=>{s.style.display=[...s.querySelectorAll('.card')].some(c=>c.style.display!=='none')?'':'none';});
   $('#noResult').hidden=visible>0;
-  document.body.classList.toggle('filtered-view',!!(activeBrand||activeCat||offerOnly));
+  document.body.classList.toggle('filtered-view',!!(activeBrand||activeCat||offerOnly||allOnly));
   renderBrandFilter();
   updateNavActive();
 }
 function setBrandFilter(slug,name,scroll=true,cat=''){
-  activeBrand=slug||''; activeBrandName=name||''; activeCat=activeBrand?(cat||''):''; offerOnly=false;
+  activeBrand=slug||''; activeBrandName=name||''; activeCat=activeBrand?(cat||''):''; offerOnly=false; allOnly=false;
   applyProductFilter();
   if(scroll){
     const first=$$('.card').find(c=>c.style.display!=='none');
@@ -352,7 +354,7 @@ $$('.brand-sub-toggle').forEach(btn=>{
 });
 const _bfc=$('#brandFilterClear'); if(_bfc)_bfc.addEventListener('click',()=>{setBrandFilter('','',true);});
 function setCategoryFilter(cat){
-  activeBrand='';activeBrandName='';activeCat=cat||'';offerOnly=false;
+  activeBrand='';activeBrandName='';activeCat=cat||'';offerOnly=false;allOnly=false;
   applyProductFilter();
   const first=$$('.card').find(c=>c.style.display!=='none');
   const target=first||document.getElementById('products');
@@ -366,14 +368,16 @@ $$('[data-cat-nav]').forEach(a=>a.addEventListener('click',e=>{
   const dd=a.closest('.nav-dropdown');if(dd){dd.classList.remove('open');dd.querySelector('.nav-drop-btn')?.setAttribute('aria-expanded','false');}
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
 }));
-$$('[data-all-products],[data-home]').forEach(a=>a.addEventListener('click',e=>{
-  e.preventDefault();activeBrand='';activeBrandName='';activeCat='';offerOnly=false;applyProductFilter();
-  if(a.hasAttribute('data-home')){window.scrollTo({top:0,behavior:'smooth'});}
-  else{const target=document.getElementById('products');if(target)setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'start'}),30);}
+function showHome(){activeBrand='';activeBrandName='';activeCat='';offerOnly=false;allOnly=false;const s=$('#search');if(s)s.value='';applyProductFilter();window.scrollTo({top:0,behavior:'smooth'});}
+function showAllProducts(){activeBrand='';activeBrandName='';activeCat='';offerOnly=false;allOnly=true;const s=$('#search');if(s)s.value='';applyProductFilter();const target=document.getElementById('products');if(target)setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'start'}),30);}
+window.__showAllProducts=showAllProducts;
+$$('[data-home]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showHome();}));
+$$('[data-all-products]').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();showAllProducts();
   const dd=a.closest('.nav-dropdown');if(dd){dd.classList.remove('open');dd.querySelector('.nav-drop-btn')?.setAttribute('aria-expanded','false');}
 }));
 $$('[data-offer-view]').forEach(a=>a.addEventListener('click',e=>{
-  e.preventDefault();activeBrand='';activeBrandName='';activeCat='';offerOnly=true;applyProductFilter();
+  e.preventDefault();activeBrand='';activeBrandName='';activeCat='';offerOnly=true;allOnly=false;applyProductFilter();
   const first=$$('.card').find(c=>c.style.display!=='none');
   const target=first||document.getElementById('products');
   setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'start'}),30);
@@ -382,6 +386,7 @@ $('#search').addEventListener('input',e=>{
   applyProductFilter();
   if(e.target.value.trim())document.getElementById('products').scrollIntoView({behavior:'smooth'});
 });
+applyProductFilter(); /* default view: Home */
 renderCart();
 
 /* ===== 3D tilt, parallax, reveal (31 Dec 2026) ===== */
