@@ -149,6 +149,22 @@ const I18N_EN = { "পেমেন্ট মাধ্যম":"Payment Methods","
  "হোয়াটসঅ্যাপে অর্ডার করুন": "Order on WhatsApp",
  "পরিমাণ কমান": "Decrease quantity",
  "পরিমাণ বাড়ান": "Increase quantity",
+ "এখনই কিনুন": "Buy Now",
+ "জনপ্রিয় প্রোডাক্ট": "Popular Products",
+ "জনপ্রিয় পছন্দ": "Popular Choice",
+ "ব্যানার": "Banner",
+ "আগের ব্যানার": "Previous banner",
+ "পরের ব্যানার": "Next banner",
+ "১ নম্বর ব্যানার": "Banner 1",
+ "২ নম্বর ব্যানার": "Banner 2",
+ "৩ নম্বর ব্যানার": "Banner 3",
+ "৪ নম্বর ব্যানার": "Banner 4",
+ "৫ নম্বর ব্যানার": "Banner 5",
+ "সংবেদনশীল ত্বকের জন্য হালকা রিলিফ ক্রিম": "Light relief cream for sensitive skin",
+ "প্রতিদিনের রোদ-সুরক্ষা, হালকা সিরাম টেক্সচার": "Daily sun protection, light serum texture",
+ "নিস্তেজ ও অসম টোনের যত্নে ক্যাপসুল ক্রিম": "Capsule cream for dull, uneven tone",
+ "টান টান ভাব ছাড়াই প্রতিদিনের জেল ক্লিনজার": "Daily gel cleanser without a tight feeling",
+ "অফার ১–৩ জানুয়ারি": "Offer 1–3 January",
 };
 let SITE_LANG = 'en';
 try{ const savedLang = localStorage.getItem('kco-lang-v2'); SITE_LANG = savedLang==='bn' ? 'bn' : 'en'; }catch(e){}
@@ -262,12 +278,12 @@ function renderCart(){
 }
 $$('[data-add]').forEach(b=>b.onclick=()=>{
   const name=b.dataset.add, price=+b.dataset.price;
-  const card=b.closest('.card'), del=card?card.querySelector('.price del'):null;
+  const card=b.closest('.card,.pop-card,.hero-slide'), del=card?card.querySelector('.price del,.slide-price del'):null;
   const regular=del?parseInt(del.textContent.replace(/[^0-9]/g,''),10)||price:price;
   const ex=cart.find(c=>c.name===name);
   if(ex)ex.qty++; else cart.push({name,price,regular,qty:1});
   renderCart();
-  const lbl=b.querySelector('.btn-order-label')||b;lbl.textContent=T('✓ যোগ হয়েছে');setTimeout(()=>lbl.textContent=T('কার্টে যুক্ত করুন'),1200);});
+  const lbl=b.querySelector('.btn-order-label')||b;lbl.textContent=T('✓ যোগ হয়েছে');setTimeout(()=>lbl.textContent=T(b.dataset.buy?'এখনই কিনুন':'কার্টে যুক্ত করুন'),1200);});
 $$('input[name="deliveryArea"]').forEach(r=>r.addEventListener('change',renderCart));
 $('#cartBtn').onclick=()=>{$('#drawer').hidden=false;renderCart();};
 $('#drawerClose').onclick=()=>$('#drawer').hidden=true;
@@ -514,4 +530,38 @@ $$('[data-slider]').forEach(box=>{
   document.getElementById('policyClose').addEventListener('click',close);
   modal.addEventListener('click',e=>{if(e.target===modal) close();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden) close();});
+})();
+
+/* ===== Home banner slider: 5 banners, auto every 15s, pause hover/touch/focus ===== */
+(function(){
+  const box=document.querySelector('[data-hero-slider]'); if(!box) return;
+  const slides=[...box.querySelectorAll('.hero-slide')];
+  const dots=[...box.querySelectorAll('[data-hero-dot]')];
+  const total=slides.length; let idx=0, timer=null, paused=false;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(i){
+    idx=(i%total+total)%total;
+    slides.forEach((s,k)=>{const on=k===idx;s.classList.toggle('is-active',on);s.setAttribute('aria-hidden',on?'false':'true');if('inert' in s)s.inert=!on;});
+    dots.forEach((d,k)=>{d.classList.toggle('is-active',k===idx);if(k===idx)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current');});
+  }
+  function stop(){if(timer){clearInterval(timer);timer=null;}}
+  function start(){stop();if(reduced||paused||document.hidden)return;timer=setInterval(()=>show(idx+1),15000);}
+  function restart(){start();}
+  box.querySelector('[data-hero-prev]').addEventListener('click',()=>{show(idx-1);restart();});
+  box.querySelector('[data-hero-next]').addEventListener('click',()=>{show(idx+1);restart();});
+  dots.forEach(d=>d.addEventListener('click',()=>{show(+d.dataset.heroDot);restart();}));
+  box.addEventListener('mouseenter',()=>{paused=true;stop();});
+  box.addEventListener('mouseleave',()=>{paused=false;start();});
+  box.addEventListener('focusin',()=>{paused=true;stop();});
+  box.addEventListener('focusout',e=>{if(!box.contains(e.relatedTarget)){paused=false;start();}});
+  let sx=null,sy=null;
+  box.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;paused=true;stop();});
+  box.addEventListener('pointerup',e=>{
+    if(sx!==null){const dx=e.clientX-sx,dy=e.clientY-sy;
+      if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.4)show(idx+(dx<0?1:-1));}
+    sx=sy=null;paused=false;start();
+  });
+  box.addEventListener('pointercancel',()=>{sx=sy=null;paused=false;start();});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start();});
+  show(0); start();
 })();
