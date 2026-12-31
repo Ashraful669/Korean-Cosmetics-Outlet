@@ -595,36 +595,97 @@ $$('[data-slider]').forEach(box=>{
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden) close();});
 })();
 
-/* ===== Home banner slider: 5 banners, auto every 15s, pause hover/touch/focus ===== */
+/* ===== Home banner slider: 5 banners, auto every 15s, arrows/dots,
+   swipe by touch, mouse drag and laptop touchpad horizontal wheel ===== */
 (function(){
   const box=document.querySelector('[data-hero-slider]'); if(!box) return;
+  const track=box.querySelector('.hero-track');
   const slides=[...box.querySelectorAll('.hero-slide')];
   const dots=[...box.querySelectorAll('[data-hero-dot]')];
-  const total=slides.length; let idx=0, timer=null, paused=false;
+  const total=slides.length; let idx=0, timer=null;
+  let hoverPaused=false, focusPaused=false, drag=null, suppressClickUntil=0;
+  let wheelAcc=0, wheelLockUntil=0, wheelIdleTimer=null;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const paused=()=>hoverPaused||focusPaused||!!drag;
   function show(i){
     idx=(i%total+total)%total;
     slides.forEach((s,k)=>{const on=k===idx;s.classList.toggle('is-active',on);s.setAttribute('aria-hidden',on?'false':'true');if('inert' in s)s.inert=!on;});
     dots.forEach((d,k)=>{d.classList.toggle('is-active',k===idx);if(k===idx)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current');});
   }
   function stop(){if(timer){clearInterval(timer);timer=null;}}
-  function start(){stop();if(reduced||paused||document.hidden)return;timer=setInterval(()=>show(idx+1),15000);}
+  function start(){stop();if(reduced||paused()||document.hidden)return;timer=setInterval(()=>show(idx+1),15000);}
   function restart(){start();}
   box.querySelector('[data-hero-prev]').addEventListener('click',()=>{show(idx-1);restart();});
   box.querySelector('[data-hero-next]').addEventListener('click',()=>{show(idx+1);restart();});
   dots.forEach(d=>d.addEventListener('click',()=>{show(+d.dataset.heroDot);restart();}));
-  box.addEventListener('mouseenter',()=>{paused=true;stop();});
-  box.addEventListener('mouseleave',()=>{paused=false;start();});
-  box.addEventListener('focusin',()=>{paused=true;stop();});
-  box.addEventListener('focusout',e=>{if(!box.contains(e.relatedTarget)){paused=false;start();}});
-  let sx=null,sy=null;
-  box.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;paused=true;stop();});
-  box.addEventListener('pointerup',e=>{
-    if(sx!==null){const dx=e.clientX-sx,dy=e.clientY-sy;
-      if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.4)show(idx+(dx<0?1:-1));}
-    sx=sy=null;paused=false;start();
+  box.addEventListener('mouseenter',()=>{hoverPaused=true;stop();});
+  box.addEventListener('mouseleave',()=>{hoverPaused=false;start();});
+  box.addEventListener('focusin',()=>{focusPaused=true;stop();});
+  box.addEventListener('focusout',e=>{if(!box.contains(e.relatedTarget)){focusPaused=false;start();}});
+
+  /* A real drag must not also fire Add to Cart / any click underneath it. */
+  box.addEventListener('click',e=>{
+    if(Date.now()<suppressClickUntil){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();}
+  },true);
+  box.addEventListener('dragstart',e=>e.preventDefault());
+
+  box.addEventListener('pointerdown',e=>{
+    if(drag||!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0))return;
+    if(e.target.closest('[data-hero-prev],[data-hero-next],[data-hero-dot]'))return;
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0,t:performance.now(),locked:false};
+    stop();
   });
-  box.addEventListener('pointercancel',()=>{sx=sy=null;paused=false;start();});
+  box.addEventListener('pointermove',e=>{
+    if(!drag||e.pointerId!==drag.id)return;
+    drag.dx=e.clientX-drag.x; drag.dy=e.clientY-drag.y;
+    if(!drag.locked&&Math.abs(drag.dx)>8&&Math.abs(drag.dx)>Math.abs(drag.dy)*1.25){
+      drag.locked=true; box.classList.add('is-dragging');
+      try{box.setPointerCapture(e.pointerId);}catch(_){}
+    }
+    if(drag.locked){
+      e.preventDefault();
+      if(track&&!reduced)track.style.transform=`translateX(${drag.dx*0.35}px)`;
+    }
+  },{passive:false});
+  function endDrag(e,cancelled){
+    if(!drag||e.pointerId!==drag.id)return;
+    const d=drag; drag=null;
+    box.classList.remove('is-dragging');
+    if(track)track.style.transform='';
+    if(d.locked){
+      suppressClickUntil=Date.now()+400;
+      const dt=Math.max(1,performance.now()-d.t);
+      const velocity=Math.abs(d.dx)/dt;
+      const threshold=Math.min(70,Math.max(36,box.clientWidth*0.10));
+      if(!cancelled&&(Math.abs(d.dx)>=threshold||(Math.abs(d.dx)>24&&velocity>0.35))){
+        show(idx+(d.dx<0?1:-1));
+      }
+    }
+    start();
+  }
+  box.addEventListener('pointerup',e=>endDrag(e,false));
+  box.addEventListener('pointercancel',e=>endDrag(e,true));
+
+  /* Laptop touchpad: two-finger horizontal swipe arrives as wheel deltaX.
+     Accumulate small deltas, move one banner, then cool down so one
+     gesture cannot skip several banners. Vertical scrolling is untouched. */
+  box.addEventListener('wheel',e=>{
+    let dx=e.deltaX, dy=e.deltaY;
+    if(e.shiftKey&&Math.abs(dx)<Math.abs(dy)){dx=dy;dy=0;}
+    if(Math.abs(dx)<=Math.abs(dy)*1.2||Math.abs(dx)<2)return;
+    e.preventDefault();
+    const now=Date.now();
+    if(now<wheelLockUntil)return;
+    const unit=e.deltaMode===1?16:(e.deltaMode===2?box.clientWidth:1);
+    wheelAcc+=dx*unit;
+    clearTimeout(wheelIdleTimer);
+    wheelIdleTimer=setTimeout(()=>{wheelAcc=0;},180);
+    if(Math.abs(wheelAcc)>=50){
+      show(idx+(wheelAcc>0?1:-1));
+      wheelAcc=0; wheelLockUntil=now+650; restart();
+    }
+  },{passive:false});
+
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start();});
   show(0); start();
 })();

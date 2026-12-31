@@ -688,3 +688,13 @@ body.about-view .home-top,body.about-view #products,body.about-view .brand-filte
 .slide-copy{padding-left:68px}
 @media(max-width:980px){.slide-copy{padding-left:68px}}
 @media(max-width:640px){.slide-copy{padding-left:52px}}
+
+
+/* ===== z42: banner swipe — touch / mouse drag / touchpad horizontal ===== */
+.hero-slider{touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.hero-slider.is-dragging{cursor:grabbing}
+.hero-track{transition:transform .28s ease;will-change:transform}
+.hero-slider.is-dragging .hero-track{transition:none}
+.hero-slider img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
+.hero-slider .hero-arrow,.hero-slider .hero-dot,.hero-slider .slide-cta{cursor:pointer}
+@media(prefers-reduced-motion:reduce){.hero-track{transition:none}}
