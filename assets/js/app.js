@@ -143,6 +143,9 @@ const I18N_EN = { "পেমেন্ট মাধ্যম":"Payment Methods","
  "ঢাকার বাইরে": "Outside Dhaka",
  "ব্যাংক ট্রান্সফারে পেমেন্ট করা যাবে। অ্যাকাউন্টের তথ্য ইনবক্স / WhatsApp-এ জানা যাবে।": "Payment by bank transfer is available. Account details will be given in inbox / WhatsApp.",
  "WhatsApp অর্ডার": "WhatsApp Order",
+ "যোগাযোগ": "Contact",
+ "আমাদের সম্পর্কে": "About Us",
+ "ধানমন্ডি, ঢাকা, বাংলাদেশ।": "Dhanmondi, Dhaka, Bangladesh.",
  "WhatsApp-এ অর্ডার পাঠান": "Send Order on WhatsApp",
 };
 let SITE_LANG = 'en';
@@ -419,3 +422,34 @@ $$('[data-slider]').forEach(box=>{
   },{passive:false});
   go(0);
 });
+
+/* Footer policy modal (BN/EN) */
+(function(){
+  const modal=document.getElementById('policyModal'); if(!modal) return;
+  const title=document.getElementById('policyTitle'), body=document.getElementById('policyBody');
+  const actions='<div class="policy-actions"><a href="https://m.me/koreancosmeticsoutlet.bd" target="_blank" rel="noopener"><img src="assets/images/messenger-logo.png?v=20261231w" alt="">Messenger</a><a href="https://wa.me/8801580504967" target="_blank" rel="noopener"><img src="assets/images/whatsapp-logo.png?v=20261231w" alt="">WhatsApp</a><a href="https://facebook.com/koreancosmeticsoutlet.bd" target="_blank" rel="noopener"><img src="assets/images/facebook-logo.png?v=20261231x" alt="">Facebook Page</a></div>';
+  const P={
+    contact:{bn:['যোগাযোগ','<p>অর্ডার, দাম বা স্কিন রুটিনের পরামর্শের জন্য Messenger ইনবক্স অথবা WhatsApp-এ মেসেজ করুন।</p><p>অবস্থান: ধানমন্ডি, ঢাকা, বাংলাদেশ।</p>'+actions],
+             en:['Contact','<p>For orders, prices or skincare routine advice, message us on Messenger or WhatsApp.</p><p>Location: Dhanmondi, Dhaka, Bangladesh.</p>'+actions]},
+    about:{bn:['আমাদের সম্পর্কে','<p>Korean Cosmetics Outlet-এ 100% অরিজিনাল কোরিয়ান স্কিনকেয়ার পাবেন, সরাসরি কোরিয়া থেকে আমদানি করা।</p><p>আপনার স্কিন টাইপ অনুযায়ী সহজ রুটিন সাজাতে ইনবক্সে পরামর্শ দেওয়া হয়।</p>'],
+           en:['About Us','<p>Korean Cosmetics Outlet offers 100% original Korean skincare, directly imported from Korea.</p><p>Message us in inbox for a simple routine suggestion based on your skin type.</p>']},
+    terms:{bn:['Terms & Condition','<ul><li>ওয়েবসাইটের কার্ট থেকে অথবা সরাসরি Messenger / WhatsApp-এ অর্ডার করা যাবে; অর্ডার ইনবক্সে নিশ্চিত করা হবে।</li><li>ডেলিভারি চার্জ অগ্রিম দিতে হয় — ঢাকার ভেতরে ৳80, বাইরে ৳150। প্রোডাক্টের দাম ডেলিভারির সময় / ইনবক্সে নিশ্চিত করা হবে।</li><li>পেমেন্ট bKash অথবা Dutch-Bangla Bank ট্রান্সফারে করা যাবে; তথ্য অর্ডারের সময় দেওয়া হবে।</li><li>স্কিন পরামর্শ সাধারণ তথ্যের জন্য, চিকিৎসার বিকল্প নয়। নতুন প্রোডাক্টে আগে patch test করুন।</li></ul>'],
+           en:['Terms & Condition','<ul><li>Order from the website cart or directly via Messenger / WhatsApp; orders are confirmed in inbox.</li><li>Delivery charge is paid in advance — ৳80 inside Dhaka, ৳150 outside Dhaka. Product price is confirmed on delivery / in inbox.</li><li>Payment is available via bKash or Dutch-Bangla Bank transfer; details are given at order time.</li><li>Skincare advice is general information, not a substitute for medical treatment. Patch test new products first.</li></ul>']},
+    privacy:{bn:['Privacy Policy','<p>অর্ডারের জন্য দেওয়া নাম, ঠিকানা ও ফোন নম্বর শুধু অর্ডার নিশ্চিত করা ও ডেলিভারির কাজে ব্যবহার করা হয়।</p><p>আপনার তথ্য বিক্রি করা হয় না। ডেলিভারি ও পেমেন্টের প্রয়োজনে যতটুকু দরকার, শুধু ততটুকুই শেয়ার করা হতে পারে।</p>'],
+             en:['Privacy Policy','<p>Your name, address and phone number given for an order are used only to confirm the order and arrange delivery.</p><p>Your information is not sold. It may be shared only as needed for delivery and payment.</p>']},
+    refund:{bn:['Refund & Return Policy','<p>প্রোডাক্ট ক্ষতিগ্রস্ত অবস্থায় পৌঁছালে অথবা ভুল প্রোডাক্ট পেলে, ছবিসহ Messenger ইনবক্স অথবা WhatsApp-এ যোগাযোগ করুন।</p><p>আমরা বিষয়টি যাচাই করে দেখব এবং ইনবক্সেই সমাধান জানিয়ে দেব।</p>'+actions],
+            en:['Refund & Return Policy','<p>If a product arrives damaged or you receive a wrong product, contact us on Messenger or WhatsApp with a photo.</p><p>We will review the case and let you know the solution in inbox.</p>'+actions]},
+    delivery:{bn:['Delivery Policy','<ul><li>ঢাকার ভেতরে ডেলিভারি চার্জ ৳80, ঢাকার বাইরে ৳150।</li><li>ডেলিভারি চার্জ অগ্রিম দিতে হয় (bKash; নম্বর ইনবক্সে দেওয়া হবে)।</li><li>কার্ট থেকে WhatsApp / Messenger-এ অর্ডার পাঠান, অথবা সরাসরি প্রোডাক্টের নাম পাঠালেও হবে।</li></ul>'],
+              en:['Delivery Policy','<ul><li>Delivery charge: ৳80 inside Dhaka, ৳150 outside Dhaka.</li><li>The delivery charge is paid in advance (bKash; number given in inbox).</li><li>Send your order from the cart via WhatsApp / Messenger, or simply message the product name.</li></ul>']}
+  };
+  let lastFocus=null;
+  function open(key){const item=P[key]; if(!item) return; const lang=(typeof SITE_LANG!=='undefined'&&SITE_LANG==='bn')?'bn':'en';
+    title.textContent=item[lang][0]; body.innerHTML=item[lang][1];
+    lastFocus=document.activeElement; modal.hidden=false; document.body.style.overflow='hidden';
+    document.getElementById('policyClose').focus();}
+  function close(){modal.hidden=true; document.body.style.overflow=''; if(lastFocus) lastFocus.focus();}
+  document.querySelectorAll('[data-policy]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.policy)));
+  document.getElementById('policyClose').addEventListener('click',close);
+  modal.addEventListener('click',e=>{if(e.target===modal) close();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden) close();});
+})();
