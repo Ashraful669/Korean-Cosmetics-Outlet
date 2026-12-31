@@ -179,3 +179,17 @@ body{overflow-x:hidden}
 .card-img img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:center;padding:0}
 .tile img{aspect-ratio:4/3;object-fit:cover;object-position:center;padding:0}
 .feat img{aspect-ratio:4/3;object-fit:cover;object-position:center}
+
+/* Product image slider: HD photo + poster (swipe / arrows / dots) */
+.card-img.slider{overflow:hidden;touch-action:pan-y}
+.card-img.slider .slides{display:flex;height:100%;transition:transform .38s ease;will-change:transform}
+.card-img.slider .slides img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;object-position:center;user-select:none;-webkit-user-drag:none}
+.card-img.slider .slides img:last-child{object-fit:contain;background:#fff5f3}
+.slide-btn{position:absolute;top:50%;transform:translateY(-50%) translateZ(50px);width:34px;height:34px;border:none;border-radius:50%;background:rgba(255,255,255,.92);color:#7a1f2b;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.22);z-index:3;display:grid;place-items:center;padding:0 0 3px}
+.slide-btn:hover{background:#7a1f2b;color:#fff}
+.slide-btn.prev{left:8px}.slide-btn.next{right:8px}
+.slide-dots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%) translateZ(50px);display:flex;gap:7px;z-index:3}
+.slide-dots .dot{width:9px;height:9px;border-radius:50%;border:2px solid #fff;background:rgba(122,31,43,.35);cursor:pointer;padding:0;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.slide-dots .dot.active{background:#c9184a;width:22px;border-radius:999px}
+.slide-hint{position:absolute;bottom:8px;right:10px;background:rgba(122,31,43,.88);color:#fff;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;z-index:3;pointer-events:none;transform:translateZ(50px)}
+@media (prefers-reduced-motion:reduce){.card-img.slider .slides{transition:none}}
