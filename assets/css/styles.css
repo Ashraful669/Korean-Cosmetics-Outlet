@@ -363,3 +363,29 @@ body.filtered-view .hero,body.filtered-view .featured3d{display:none!important}
 .nav a:focus-visible,.nav-drop-btn:focus-visible{outline:3px solid #f6d67c;outline-offset:2px}
 @media(max-width:640px){.nav-row{gap:6px;padding-top:7px;padding-bottom:7px}.nav-row>a,.nav-row>.nav-dropdown>.nav-drop-btn{padding:8px 12px;font-size:14.5px}}
 @media(prefers-reduced-motion:reduce){.nav-row>a,.nav-row>.nav-dropdown>.nav-drop-btn,.nav-row>a::after,.nav-row>.nav-dropdown>.nav-drop-btn::after{transition:none}.nav-row>a:hover,.nav-row>.nav-dropdown>.nav-drop-btn:hover{transform:none}}
+
+
+/* ===== Product card actions: one row in Bangla + English, cart icon (user 31 Dec 2026) ===== */
+.card-btns{display:flex;flex-wrap:nowrap;align-items:stretch;gap:6px;margin-top:10px}
+.card-btns .btn-order{flex:1 1 auto;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;padding:11px 8px;font-size:clamp(12.5px,1.15vw,14.5px);line-height:1.15}
+.card-btns .cart-ico{width:18px;height:18px;flex:0 0 auto}
+.card-btns .btn-order-label{white-space:nowrap;min-width:0}
+.card-btns .card-ico-btn{flex:0 0 42px;width:42px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:0;outline:none;border-radius:12px;text-decoration:none;transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+.card-btns .card-ico-msg{background:#f4ecff}
+.card-btns .card-ico-wa{background:#e9f9ef}
+.card-btns .card-ico-btn img{width:26px;height:26px;object-fit:contain;display:block}
+.card-btns .card-ico-btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(122,31,43,.16)}
+.card-btns .card-ico-btn:focus-visible{outline:3px solid #ffd7de;outline-offset:2px}
+@media(max-width:640px){
+  .card-btns{gap:4px}
+  .card-btns .btn-order{gap:3px;padding:10px 3px;font-size:11.5px}
+  .card-btns .cart-ico{width:14px;height:14px}
+  .card-btns .card-ico-btn{flex-basis:34px;width:34px;min-height:40px;border-radius:10px}
+  .card-btns .card-ico-btn img{width:22px;height:22px}
+}
+@media(max-width:380px){
+  .card-btns .btn-order{font-size:10.8px;padding-left:2px;padding-right:2px}
+  .card-btns .card-ico-btn{flex-basis:32px;width:32px}
+  .card-btns .card-ico-btn img{width:20px;height:20px}
+}
+@media(prefers-reduced-motion:reduce){.card-btns .card-ico-btn{transition:none}.card-btns .card-ico-btn:hover{transform:none}}

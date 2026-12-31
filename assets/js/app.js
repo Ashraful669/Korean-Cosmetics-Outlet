@@ -1,6 +1,6 @@
 
 /* ===== Language: English default | বাংলা toggle (product names always English) ===== */
-const I18N_EN = { "পেমেন্ট মাধ্যম":"Payment Methods","প্রোডাক্ট কার্টে যোগ করুন":"Add products to cart","ডেলিভারি এলাকা বেছে হিসাব দেখুন":"Choose delivery area and see total","WhatsApp অথবা Facebook ইনবক্সে অর্ডার পাঠান":"Send order on WhatsApp or Facebook inbox","ডেলিভারি চার্জ অগ্রিম পরিশোধ করে অর্ডার নিশ্চিত করুন":"Confirm order by paying delivery charge in advance","Facebook ইনবক্স":"Facebook Inbox","Messenger ইনবক্স":"Messenger Inbox","Messenger ইনবক্সে পাঠান":"Send to Messenger Inbox","পেমেন্ট কীভাবে করব?":"How can I pay?","bKash অথবা Dutch-Bangla Bank ট্রান্সফারে পেমেন্ট করা যাবে। নম্বর ও অ্যাকাউন্টের তথ্য অর্ডারের সময় ইনবক্স / WhatsApp-এ দেওয়া হবে।":"Pay via bKash or Dutch-Bangla Bank transfer. Number and account details are given in inbox / WhatsApp when you order.","আমার স্কিনের জন্য কোন প্রোডাক্ট ভালো হবে?":"Which product is right for my skin?","ইনবক্সে আপনার স্কিন টাইপ ও সমস্যা জানালে রুটিন অনুযায়ী পরামর্শ দেওয়া হবে।":"Message us your skin type and concern for routine advice.","কার্টে প্রোডাক্ট যোগ করে WhatsApp অথবা Facebook ইনবক্সে অর্ডার পাঠান। চাইলে সরাসরি প্রোডাক্টের নামও পাঠাতে পারেন।":"Add products to cart and send your order on WhatsApp or Facebook inbox, or simply send the product name.",
+const I18N_EN = { "পেমেন্ট মাধ্যম":"Payment Methods","প্রোডাক্ট কার্টে যুক্ত করুন":"Add products to cart","ডেলিভারি এলাকা বেছে হিসাব দেখুন":"Choose delivery area and see total","WhatsApp অথবা Facebook ইনবক্সে অর্ডার পাঠান":"Send order on WhatsApp or Facebook inbox","ডেলিভারি চার্জ অগ্রিম পরিশোধ করে অর্ডার নিশ্চিত করুন":"Confirm order by paying delivery charge in advance","Facebook ইনবক্স":"Facebook Inbox","Messenger ইনবক্স":"Messenger Inbox","Messenger ইনবক্সে পাঠান":"Send to Messenger Inbox","পেমেন্ট কীভাবে করব?":"How can I pay?","bKash অথবা Dutch-Bangla Bank ট্রান্সফারে পেমেন্ট করা যাবে। নম্বর ও অ্যাকাউন্টের তথ্য অর্ডারের সময় ইনবক্স / WhatsApp-এ দেওয়া হবে।":"Pay via bKash or Dutch-Bangla Bank transfer. Number and account details are given in inbox / WhatsApp when you order.","আমার স্কিনের জন্য কোন প্রোডাক্ট ভালো হবে?":"Which product is right for my skin?","ইনবক্সে আপনার স্কিন টাইপ ও সমস্যা জানালে রুটিন অনুযায়ী পরামর্শ দেওয়া হবে।":"Message us your skin type and concern for routine advice.","কার্টে প্রোডাক্ট যোগ করে WhatsApp অথবা Facebook ইনবক্সে অর্ডার পাঠান। চাইলে সরাসরি প্রোডাক্টের নামও পাঠাতে পারেন।":"Add products to cart and send your order on WhatsApp or Facebook inbox, or simply send the product name.",
  "অরিজিনাল কোরিয়ান স্কিনকেয়ার": "Original Korean Skincare",
  "Facebook ইনবক্স": "Facebook Inbox",
  "🛒 কার্ট": "🛒 Cart",
@@ -24,7 +24,7 @@ const I18N_EN = { "পেমেন্ট মাধ্যম":"Payment Methods","
  "ময়েশ্চারাইজার / ক্রিম": "Moisturizer / Cream",
  "⭐ জনপ্রিয় প্রোডাক্ট": "⭐ Popular Products",
  "সোয়াইপ করুন →": "Swipe →",
- "কার্টে যোগ করুন": "Add to Cart",
+ "কার্টে যুক্ত করুন": "Add to Cart",
  "বিস্তারিত ও ব্যবহারবিধি": "Details & How to Use",
  "ব্যবহার:": "How to use:",
  "সোয়াইপ করে পোস্টার দেখুন →": "Swipe to see poster →",
@@ -95,7 +95,7 @@ const I18N_EN = { "পেমেন্ট মাধ্যম":"Payment Methods","
  "সকালে শেষ ধাপে দুই আঙুল পরিমাণ লাগান; বাইরে থাকলে ২–৩ ঘণ্টা পরপর আবার লাগান।": "Apply two-finger amount as the last morning step; reapply every 2–3 hours outdoors.",
  "হায়ালুরোনিক অ্যাসিড ও সেন্টেলাযুক্ত হালকা সিরাম-ধরনের সানস্ক্রিন SPF50+ PA++++; প্রতিদিন ব্যবহারে আরামদায়ক।": "Light serum-type sunscreen SPF50+ PA++++ with hyaluronic acid and centella; comfortable for daily use.",
  "SPF50+ PA+++ টোন-আপ সান ক্রিম; রোদ থেকে সুরক্ষার পাশাপাশি ত্বক তাৎক্ষণিক উজ্জ্বল দেখাতে সাহায্য করে, মেকআপ বেস হিসেবেও ব্যবহারযোগ্য।": "SPF50+ PA+++ tone-up sun cream; sun protection plus instantly brighter-looking skin, usable as makeup base.",
- "কার্ট খালি। প্রোডাক্টে “কার্টে যোগ করুন” চাপুন।": "Cart is empty. Tap “Add to Cart” on a product.",
+ "কার্ট খালি। প্রোডাক্টে “কার্টে যুক্ত করুন” চাপুন।": "Cart is empty. Tap “Add to Cart” on a product.",
  "বাদ দিন": "Remove",
  "মোট: ৳": "Total: ৳",
  "(ডেলিভারি চার্জ ছাড়া)": "(excluding delivery charge)",
@@ -217,7 +217,7 @@ function renderCart(){
   const t=cartTotals();
   $('#cartCount').textContent=t.count; const wa=$('#waOrder'); if(wa) wa.href='https://wa.me/8801580504967'+(cart.length?'?text='+encodeURIComponent(orderText()):'');
   const box=$('#cartItems'), sum=$('#cartSummary');
-  if(!cart.length){box.innerHTML='<p>'+T('কার্ট খালি। প্রোডাক্টে “কার্টে যোগ করুন” চাপুন।')+'</p>';if(sum)sum.innerHTML='';return;}
+  if(!cart.length){box.innerHTML='<p>'+T('কার্ট খালি। প্রোডাক্টে “কার্টে যুক্ত করুন” চাপুন।')+'</p>';if(sum)sum.innerHTML='';return;}
   box.innerHTML=cart.map((c,i)=>`<div class="cart-item">
     <div class="ci-main"><div class="ci-name">${c.name}</div>
     <div class="ci-unit">${fmt(c.price)}${c.regular>c.price?` <del>${fmt(c.regular)}</del>`:''}</div>
@@ -242,7 +242,7 @@ $$('[data-add]').forEach(b=>b.onclick=()=>{
   const ex=cart.find(c=>c.name===name);
   if(ex)ex.qty++; else cart.push({name,price,regular,qty:1});
   renderCart();
-  b.textContent=T('✓ যোগ হয়েছে');setTimeout(()=>b.textContent=T('কার্টে যোগ করুন'),1200);});
+  const lbl=b.querySelector('.btn-order-label')||b;lbl.textContent=T('✓ যোগ হয়েছে');setTimeout(()=>lbl.textContent=T('কার্টে যুক্ত করুন'),1200);});
 $$('input[name="deliveryArea"]').forEach(r=>r.addEventListener('change',renderCart));
 $('#cartBtn').onclick=()=>{$('#drawer').hidden=false;renderCart();};
 $('#drawerClose').onclick=()=>$('#drawer').hidden=true;
@@ -467,7 +467,7 @@ $$('[data-slider]').forEach(box=>{
              en:['Delivery Charge','<p>🚚 Inside Dhaka <b>৳80</b><br>Outside Dhaka <b>৳150</b></p><p>The delivery charge is paid in advance.</p>'+actions]},
     'info-payment-methods':{bn:['পেমেন্ট মাধ্যম','<p><img class="bkash-logo" src="assets/images/bkash-logo.png?v=20261231w" alt="বিকাশ bKash"> <b>পেমেন্ট</b><br>bKash নম্বর অর্ডারের সময় ইনবক্সে দেওয়া হবে।</p><p><img class="dbbl-logo" src="assets/images/dbbl-logo.png?v=20261231y" alt="Dutch-Bangla Bank"><br>ব্যাংক ট্রান্সফারে পেমেন্ট করা যাবে। অ্যাকাউন্টের তথ্য ইনবক্স / WhatsApp-এ জানা যাবে।</p>'+actions],
              en:['Payment Methods','<p><img class="bkash-logo" src="assets/images/bkash-logo.png?v=20261231w" alt="bKash"> <b>Payment</b><br>bKash number is given in inbox when you order.</p><p><img class="dbbl-logo" src="assets/images/dbbl-logo.png?v=20261231y" alt="Dutch-Bangla Bank"><br>Bank transfer is available. Account details are given in inbox / WhatsApp.</p>'+actions]},
-    'info-how-to-order':{bn:['অর্ডার যেভাবে করবেন','<ol class="steps"><li>প্রোডাক্ট কার্টে যোগ করুন</li><li>ডেলিভারি এলাকা বেছে হিসাব দেখুন</li><li>WhatsApp অথবা Facebook ইনবক্সে অর্ডার পাঠান</li><li>ডেলিভারি চার্জ অগ্রিম পরিশোধ করে অর্ডার নিশ্চিত করুন</li></ol>'+actions],
+    'info-how-to-order':{bn:['অর্ডার যেভাবে করবেন','<ol class="steps"><li>প্রোডাক্ট কার্টে যুক্ত করুন</li><li>ডেলিভারি এলাকা বেছে হিসাব দেখুন</li><li>WhatsApp অথবা Facebook ইনবক্সে অর্ডার পাঠান</li><li>ডেলিভারি চার্জ অগ্রিম পরিশোধ করে অর্ডার নিশ্চিত করুন</li></ol>'+actions],
              en:['How to Order','<ol class="steps"><li>Add products to cart</li><li>Choose delivery area and see total</li><li>Send order on WhatsApp or Facebook inbox</li><li>Confirm order by paying delivery charge in advance</li></ol>'+actions]},
     'info-faq':{bn:['সাধারণ জিজ্ঞাসা','<details open><summary>প্রোডাক্টগুলো কি অরিজিনাল?</summary><p>হ্যাঁ, সব প্রোডাক্ট 100% অরিজিনাল এবং সরাসরি কোরিয়া থেকে আমদানি করা।</p></details><details><summary>অর্ডার করব কীভাবে?</summary><p>কার্টে প্রোডাক্ট যোগ করে WhatsApp অথবা Facebook ইনবক্সে অর্ডার পাঠান। চাইলে সরাসরি প্রোডাক্টের নামও পাঠাতে পারেন।</p></details><details><summary>ডেলিভারি চার্জ কত?</summary><p>ঢাকার ভেতরে ৳80, ঢাকার বাইরে ৳150। ডেলিভারি চার্জ অগ্রিম দিতে হয়।</p></details><details><summary>পেমেন্ট কীভাবে করব?</summary><p>bKash অথবা Dutch-Bangla Bank ট্রান্সফারে পেমেন্ট করা যাবে। নম্বর ও অ্যাকাউন্টের তথ্য অর্ডারের সময় ইনবক্স / WhatsApp-এ দেওয়া হবে।</p></details><details><summary>আমার স্কিনের জন্য কোন প্রোডাক্ট ভালো হবে?</summary><p>ইনবক্সে আপনার স্কিন টাইপ ও সমস্যা জানালে রুটিন অনুযায়ী পরামর্শ দেওয়া হবে।</p></details><details><summary>নতুন বছর অফার কতদিন?</summary><p>১–৩ জানুয়ারি ২০২৭ পর্যন্ত সব প্রোডাক্টে 10% ছাড়, প্রোমো কোড NEWYEAR10।</p></details>'],
              en:['FAQ','<details open><summary>Are the products original?</summary><p>Yes, all products are 100% original and directly imported from Korea.</p></details><details><summary>How do I order?</summary><p>Add products to cart and send your order on WhatsApp or Facebook inbox, or simply send the product name.</p></details><details><summary>How much is the delivery charge?</summary><p>Inside Dhaka ৳80, outside Dhaka ৳150. The delivery charge is paid in advance.</p></details><details><summary>How can I pay?</summary><p>Pay via bKash or Dutch-Bangla Bank transfer. Number and account details are given in inbox / WhatsApp when you order.</p></details><details><summary>Which product is right for my skin?</summary><p>Message us your skin type and concern for routine advice.</p></details><details><summary>How long is the New Year offer?</summary><p>10% off all products until 1–3 January 2027, promo code NEWYEAR10.</p></details>']},
