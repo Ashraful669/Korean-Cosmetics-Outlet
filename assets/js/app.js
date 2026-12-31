@@ -186,6 +186,8 @@ function applyLang(lang){
     b.classList.toggle('active', b.dataset.lang===SITE_LANG);
     b.setAttribute('aria-pressed', b.dataset.lang===SITE_LANG ? 'true' : 'false');
   });
+  const floatInboxLabel=document.querySelector('.float-inbox-label');
+  if(floatInboxLabel) floatInboxLabel.textContent = SITE_LANG==='en' ? 'Messenger' : 'Messenger ইনবক্স';
   if(_cartReady && typeof renderCart==='function') renderCart();
   if(window.__renderBrandFilter) window.__renderBrandFilter();
 }

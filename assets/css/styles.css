@@ -317,3 +317,27 @@ body{overflow-x:hidden}
   .nav-dropdown{max-width:100%}
   .cat-section{scroll-margin-top:150px}
 }
+
+/* How to Order buttons: logo + text on white/default bg (user 31 Dec 2026) */
+.order-actions .btn-wa{background:#fff;color:#128c4b;border:0;box-shadow:none;padding:11px 16px;margin:0}
+.order-actions .btn-wa:hover{background:#f2fbf5;color:#0d7a3e}
+.order-actions .btn-inbox{background:#fff;border:0;outline:none;box-shadow:none;padding:11px 16px}
+.order-actions .btn-inbox:hover{background:#f0f6ff}
+.order-actions .btn-wa:focus-visible,.order-actions .btn-inbox:focus-visible{outline:3px solid #ffd7de;outline-offset:2px}
+
+/* Floating corner + cart buttons: light tint bg so logo stands out (user 31 Dec 2026) */
+.float-fb,.float-wa,.float-inbox{border:1.5px solid rgba(122,31,43,.10);backdrop-filter:blur(6px);animation:floatSway 3.4s ease-in-out infinite;transition:box-shadow .2s ease,background .2s ease}
+.float-fb{background:#eaf2fe;color:#0b57b7;box-shadow:0 8px 22px rgba(24,119,242,.22);animation-delay:0s}
+.float-wa{background:#e9f9ef;color:#0d7a3e;box-shadow:0 8px 22px rgba(37,211,102,.25);animation-delay:.45s}
+.float-inbox{background:#f4ecff;color:#6d28c9;box-shadow:0 8px 22px rgba(150,80,220,.24);animation-delay:.9s}
+.float-fb:hover{background:#dceafe;box-shadow:0 12px 26px rgba(24,119,242,.30)}
+.float-wa:hover{background:#d9f5e3;box-shadow:0 12px 26px rgba(37,211,102,.32)}
+.float-inbox:hover{background:#eadcff;box-shadow:0 12px 26px rgba(150,80,220,.32)}
+.float-fb .brand-ico,.float-wa .brand-ico,.float-inbox .brand-ico{background:transparent;padding:0}
+@keyframes floatSway{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -5px;rotate:-.6deg}}
+.btn-wa.big{background:#e9f9ef;color:#0d7a3e;border:1.5px solid #bdeed0;box-shadow:none}
+.btn-wa.big:hover{background:#d9f5e3;color:#0a6a35}
+.btn-inbox.big{background:#f4ecff;color:#6d28c9;border:1.5px solid #e2d0fb;outline:none;box-shadow:none}
+.btn-inbox.big:hover{background:#eadcff;color:#5b21b6}
+.btn-wa.big:focus-visible,.btn-inbox.big:focus-visible,.float-fb:focus-visible,.float-wa:focus-visible,.float-inbox:focus-visible{outline:3px solid #ffd7de;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.float-fb,.float-wa,.float-inbox{animation:none!important}}
