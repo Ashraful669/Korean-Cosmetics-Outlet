@@ -1,6 +1,5 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Hind Siliguri","Plus Jakarta Sans",system-ui,sans-serif;color:#2b1a1e;background:#fff8f6;line-height:1.55}
 a{color:#a4133c;text-decoration:none}img{max-width:100%;display:block}.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
-.topbar{background:linear-gradient(90deg,#7a1f2b,#c9184a);color:#fff;text-align:center;padding:9px 12px;font-size:15px}
 .header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 2px 14px rgba(122,31,43,.12)}
 .head-row{display:flex;align-items:center;gap:18px;padding-top:10px;padding-bottom:10px}
 .logo{display:flex;align-items:center;gap:10px;color:#7a1f2b;font-family:"Plus Jakarta Sans",sans-serif;font-size:20px;line-height:1.15;white-space:nowrap}
@@ -67,12 +66,11 @@ footer{margin-top:44px;background:#590d22;color:#ffd7de}footer h3,footer h4{colo
 @media(max-width:640px){.head-row{flex-wrap:wrap}.search{order:3;flex-basis:100%}.logo{font-size:17px}.logo img{width:44px;height:44px}
 .head-btn{padding:9px 12px;font-size:14px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.tiles{grid-template-columns:repeat(2,1fr)}
 .foot-grid{grid-template-columns:1fr}.card h3{font-size:14.5px}.price strong{font-size:19px}
-.card-btns{grid-template-columns:1fr}.sec-head h2{font-size:22px}.topbar{font-size:13.5px}.float-inbox{padding:11px 16px}}
+.card-btns{grid-template-columns:1fr}.sec-head h2{font-size:22px}.float-inbox{padding:11px 16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 /* v2 polish 31 Dec 2026 */
 body{background:linear-gradient(180deg,#fff8f6,#fff 420px)}
-.topbar{font-weight:600;letter-spacing:.2px}
 .header{backdrop-filter:blur(8px);background:rgba(255,255,255,.96)}
 .hero{border-radius:24px;box-shadow:0 18px 44px rgba(122,31,43,.22)}
 .hero-cta{gap:12px;padding:16px}
