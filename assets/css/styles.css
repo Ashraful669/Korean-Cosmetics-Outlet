@@ -672,3 +672,8 @@ body.about-view .home-top,body.about-view #products,body.about-view .brand-filte
 .about-back a:hover{text-decoration:underline}
 @media(max-width:980px){.about-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.about-page{padding:24px 0 42px}.about-grid,.about-grid-2{grid-template-columns:1fr}.about-intro{font-size:15.5px}}
+
+/* ===== z39: first banner remade to exact slider box (wide/tablet/mobile), full-bleed ===== */
+.slide-newyear{padding:0;background:#fdf2f5}
+.slide-picture{display:block;width:100%;height:100%}
+.slide-newyear .slide-full-img{width:100%;height:100%;object-fit:cover;object-position:center;border-radius:0;box-shadow:none}
