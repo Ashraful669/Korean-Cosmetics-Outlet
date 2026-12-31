@@ -11,7 +11,7 @@ a{color:#a4133c;text-decoration:none}img{max-width:100%;display:block}.wrap{max-
 .head-actions{display:flex;gap:8px}.head-btn{border:0;cursor:pointer;font-family:inherit;font-weight:700;font-size:15px;padding:11px 16px;border-radius:999px;white-space:nowrap}
 .head-btn.fb{background:#1877f2;color:#fff}.head-btn.cart{background:#fff0f3;color:#a4133c;border:2px solid #f3c6cf}
 #cartCount{background:#c9184a;color:#fff;border-radius:999px;padding:0 8px}
-.nav{background:#7a1f2b}.nav-row{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.nav-row::-webkit-scrollbar{display:none}
+.nav{background:#7a1f2b;position:relative;z-index:60}.nav-row{display:flex;gap:4px;overflow:visible;flex-wrap:wrap;align-items:stretch}
 .nav a{color:#fff;padding:11px 14px;font-weight:600;white-space:nowrap}.nav a:hover{background:rgba(255,255,255,.14)}
 .hero{margin-top:18px;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(122,31,43,.18);background:#fff}
 .hero>img{width:100%;height:auto}
@@ -27,11 +27,10 @@ a{color:#a4133c;text-decoration:none}img{max-width:100%;display:block}.wrap{max-
 .tile{background:#fff;border:1px solid #f6dbe1;border-radius:16px;overflow:hidden;text-align:center;font-weight:700;font-size:18px;color:#7a1f2b;transition:transform .15s,box-shadow .15s}
 .tile:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(201,24,74,.16)}
 .tile img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff;padding:10px}.tile span{display:block;padding:10px;background:#fff0f3}
-.offer-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
-.offer-card{border-radius:16px;padding:20px;color:#fff}.offer-card h3{margin:0 0 6px;font-size:22px}.offer-card p{margin:0 0 8px}
-.offer-card a{color:#fff;font-weight:700;text-decoration:underline}
-.offer-card.red{background:linear-gradient(135deg,#7a1f2b,#c9184a)}.offer-card.pink{background:linear-gradient(135deg,#ff758f,#c9184a)}
-.offer-card.cream{background:linear-gradient(135deg,#590d22,#a4133c)}
+
+
+
+
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .card{background:#fff;border:1px solid #f1dde1;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
 .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(201,24,74,.15)}
@@ -69,7 +68,7 @@ footer{margin-top:44px;background:#590d22;color:#ffd7de}footer h3,footer h4{colo
 @media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}.trust{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.head-row{flex-wrap:wrap}.search{order:3;flex-basis:100%}.logo{font-size:17px}.logo img{width:44px;height:44px}
 .head-btn{padding:9px 12px;font-size:14px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.tiles{grid-template-columns:repeat(2,1fr)}
-.offer-strip{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr}.card h3{font-size:14.5px}.price strong{font-size:19px}
+.foot-grid{grid-template-columns:1fr}.card h3{font-size:14.5px}.price strong{font-size:19px}
 .card-btns{grid-template-columns:1fr}.sec-head h2{font-size:22px}.topbar{font-size:13.5px}.float-inbox{padding:11px 16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
@@ -86,7 +85,7 @@ body{background:linear-gradient(180deg,#fff8f6,#fff 420px)}
 .sec-head h2:before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:6px;border-radius:3px;background:linear-gradient(#c9184a,#7a1f2b)}
 .tile{box-shadow:0 6px 18px rgba(122,31,43,.08)}
 .tile img{padding:0}
-.offer-card{box-shadow:0 12px 28px rgba(122,31,43,.20);min-height:132px}
+
 .card{border:0;box-shadow:0 8px 24px rgba(122,31,43,.10);border-radius:20px}
 .card:hover{box-shadow:0 18px 38px rgba(201,24,74,.20)}
 .card-img img{padding:0;transition:transform .25s}
@@ -113,19 +112,19 @@ body{background:linear-gradient(180deg,#fff8f6,#fff 420px)}
 /* ===== 3D layer 31 Dec 2026 ===== */
 :root{--tilt-x:0deg;--tilt-y:0deg}
 body{overflow-x:hidden}
-.hero,.tiles,.grid,.offer-strip,.trust,.why-grid,.brand-row{perspective:1100px}
+.hero,.tiles,.grid,.trust,.why-grid,.brand-row{perspective:1100px}
 .hero{transform-style:preserve-3d;transition:transform .35s ease,box-shadow .35s ease;will-change:transform}
 .hero>img{transform:scale(1.06) translateY(var(--parallax,0px));transition:transform .2s linear}
 .hero-cta{transform:translateZ(34px)}
 .cta-main,.cta-alt{transition:transform .18s ease,box-shadow .18s ease}
 .cta-main:hover,.cta-alt:hover{transform:translateY(-3px) translateZ(10px)}
 .cta-main:active,.cta-alt:active,.btn-order:active,.btn-inbox:active{transform:translateY(1px) scale(.98)}
-.card,.tile,.offer-card,.trust div,.why-grid div{transform-style:preserve-3d;transition:transform .28s ease,box-shadow .28s ease}
+.card,.tile,.trust div,.why-grid div{transform-style:preserve-3d;transition:transform .28s ease,box-shadow .28s ease}
 .card{position:relative}
 .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;
  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.38),rgba(255,255,255,0) 46%)}
 .card.tilting::after,.tile.tilting::after{opacity:1}
-.card.tilting,.tile.tilting,.offer-card.tilting{transition:transform .08s linear,box-shadow .2s ease}
+.card.tilting,.tile.tilting,
 .card-img{transform:translateZ(26px)}
 .card-img img{transform:translateZ(18px)}
 .card:hover .card-img img{transform:translateZ(30px) scale(1.045)}
@@ -137,10 +136,8 @@ body{overflow-x:hidden}
 .tile img{transform:translateZ(22px);transition:transform .3s ease}
 .tile:hover img{transform:translateZ(38px) scale(1.06) rotate(-1deg)}
 .tile span{transform:translateZ(16px)}
-.offer-card{position:relative;overflow:hidden}
-.offer-card::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-70px;top:-90px;
- background:rgba(255,255,255,.16);transform:translateZ(10px)}
-.offer-card h3,.offer-card p,.offer-card b,.offer-card a{position:relative;transform:translateZ(24px)}
+
+
 .trust div:hover,.why-grid div:hover{transform:translateY(-5px) rotateX(4deg);box-shadow:0 16px 30px rgba(122,31,43,.14)}
 .logo img{transition:transform .35s ease;box-shadow:0 6px 16px rgba(122,31,43,.22)}
 .logo:hover img{transform:rotateY(18deg) rotateX(-6deg) scale(1.05)}
@@ -171,7 +168,7 @@ body{overflow-x:hidden}
  .badge,.float-inbox{animation:none!important}
  .reveal{opacity:1;transform:none}
  .hero>img{transform:none}
- .card,.tile,.offer-card,.hero{transition:none!important}
+ .card,.tile,.hero{transition:none!important}
 }
 
 /* card image fix 31 Dec 2026: shorter 4/3 area, product fills, no blank gap */
@@ -211,3 +208,88 @@ body{overflow-x:hidden}
 .bkash-logo{display:inline-block;width:auto;height:1.6em;max-width:6.5em;vertical-align:-.5em;object-fit:contain}
 .trust .bkash-logo{height:38px;max-width:120px;margin:0 auto 2px;display:block}
 .why-grid h3 .bkash-logo{height:1.6em}
+
+.cart-item{align-items:flex-start}.ci-main{flex:1}.ci-name{font-weight:700;line-height:1.35}.ci-unit{color:#8a6d72;font-size:13px}.ci-unit del{margin-left:6px}
+.qty{display:inline-flex;align-items:center;gap:2px;margin-top:8px;border:1.5px solid #f3c6cf;border-radius:999px;overflow:hidden}
+.qty button{width:32px;height:30px;font-size:17px;background:#fff0f3;color:#a4133c}
+.qty b{min-width:30px;text-align:center}
+.ci-right{text-align:right}.ci-total{font-weight:800;color:#a4133c;white-space:nowrap}
+.delivery-select{margin:14px 0;padding:12px 14px;background:#fff7f9;border:1.5px solid #f6dbe1;border-radius:14px}
+.ds-title{margin:0 0 8px;font-weight:800;color:#a4133c}.delivery-select label{display:flex;gap:8px;align-items:center;padding:6px 0;cursor:pointer;font-weight:600}
+.delivery-select input{accent-color:#c9184a;width:18px;height:18px}
+.cart-summary{border-top:2px dashed #f3c6cf;padding-top:10px;margin-top:6px}
+.cs-row{display:flex;justify-content:space-between;padding:5px 0;font-size:15px}
+.cs-row.save{color:#1a7f4b;font-weight:700}.cs-row.grand{font-size:19px;font-weight:800;color:#a4133c;border-top:1.5px solid #f6dbe1;margin-top:6px;padding-top:10px}
+.cs-row.advance{font-weight:700}
+
+/* WhatsApp + Dutch-Bangla Bank 31 Dec 2026 */
+.btn-wa{font-family:inherit;font-weight:700;font-size:14.5px;padding:11px 6px;border-radius:12px;text-align:center;cursor:pointer;border:0;background:#25d366;color:#fff;display:block;margin:8px 0}
+.btn-wa:hover{background:#1eb85a}
+.wa-ico{max-width:1.2em}
+.float-wa{position:fixed;right:16px;bottom:76px;z-index:60;background:#25d366;color:#fff;font-weight:700;padding:13px 20px;border-radius:999px;box-shadow:0 8px 22px rgba(37,211,102,.45);animation:floaty 2.8s ease-in-out infinite}
+.float-wa .brand-ico{background:#fff;border-radius:50%;padding:1px}
+.dbbl-logo{display:inline-block;width:auto;height:2.2em;max-width:100%;vertical-align:middle;object-fit:contain}
+@media(max-width:640px){.float-wa{right:12px;bottom:70px;padding:11px 16px}}
+@media(prefers-reduced-motion:reduce){.float-wa{animation:none!important}}
+
+/* ===== All Products dropdown (hover desktop / click mobile) ===== */
+.nav-dropdown{position:relative;display:flex}
+.nav-drop-btn{appearance:none;border:0;background:transparent;color:#fff;padding:11px 14px;font:inherit;font-weight:700;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.nav-drop-btn:hover,.nav-dropdown.open .nav-drop-btn,.nav-dropdown:focus-within .nav-drop-btn{background:rgba(255,255,255,.14)}
+.nav-caret{font-size:13px;line-height:1;transition:transform .18s ease}
+.nav-dropdown.open .nav-caret{transform:rotate(180deg)}
+.nav-drop-menu{position:absolute;top:100%;left:0;min-width:240px;background:#fff;border:1px solid #f3c6cf;border-top:3px solid #c9184a;border-radius:0 0 14px 14px;box-shadow:0 18px 36px rgba(122,31,43,.22);padding:6px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .16s ease,transform .16s ease,visibility .16s;z-index:70}
+.nav-dropdown.open .nav-drop-menu{opacity:1;visibility:visible;transform:translateY(0)}
+@media(hover:hover) and (pointer:fine){.nav-dropdown:hover .nav-drop-menu,.nav-dropdown:focus-within .nav-drop-menu{opacity:1;visibility:visible;transform:translateY(0)}.nav-dropdown:hover .nav-caret,.nav-dropdown:focus-within .nav-caret{transform:rotate(180deg)}}
+.nav .nav-drop-menu a{color:#7a1f2b;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:11px 12px;border-radius:9px;font-weight:700}
+.nav .nav-drop-menu a:hover,.nav .nav-drop-menu a:focus{background:#fff0f3;color:#a4133c;outline:none}
+.nav-drop-menu small{background:#fff0f3;color:#a4133c;border:1px solid #f3c6cf;border-radius:999px;min-width:30px;text-align:center;padding:1px 7px;font-size:12px}
+@media(max-width:640px){.nav a,.nav-drop-btn{padding:10px 10px;font-size:15px}.nav-drop-menu{min-width:min(260px,86vw)}}
+@media(prefers-reduced-motion:reduce){.nav-drop-menu,.nav-caret{transition:none}}
+
+/* reorganized info sections */
+.trust-points{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.trust-points span{background:#fff;border:1px solid var(--border,#f0d9e2);border-radius:999px;padding:10px 16px}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.info-card{background:#fff;border:1px solid var(--border,#f0d9e2);border-radius:16px;padding:20px;scroll-margin-top:120px}
+.steps{padding-left:20px;line-height:1.9}
+.order-actions{display:flex;gap:10px;flex-wrap:wrap}
+.faq details{background:#fff;border:1px solid var(--border,#f0d9e2);border-radius:12px;padding:14px 18px;margin:10px 0}
+.faq summary{cursor:pointer;font-weight:700}
+
+/* Brand dropdown + filter bar */
+.brand-menu{max-height:min(70vh,520px);overflow-y:auto}
+.brand-filter-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff0f3;border:1.5px solid #f3c6cf;color:#7a1f2b;font-weight:800;border-radius:14px;padding:12px 16px;margin:18px auto 4px}
+.brand-filter-bar[hidden]{display:none}
+.brand-filter-bar button{appearance:none;border:0;background:#c9184a;color:#fff;font:inherit;font-weight:800;padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.brand-filter-bar button:hover{background:#a4133c}
+.brand-row span[data-brand-filter]{cursor:pointer}
+.brand-row span[data-brand-filter]:focus{outline:3px solid #c9184a;outline-offset:2px}
+
+/* Brand dropdown category submenu (flyout desktop / inline expand mobile) */
+.brand-item{position:relative;display:flex;align-items:stretch}
+.brand-item .brand-main-link{flex:1}
+.brand-sub-toggle{appearance:none;border:0;background:transparent;color:#a4133c;font:inherit;font-size:20px;font-weight:800;padding:0 12px;cursor:pointer;border-radius:9px;line-height:1}
+.brand-sub-toggle:hover,.brand-item.sub-open .brand-sub-toggle{background:#fff0f3}
+.brand-sub-toggle span{display:inline-block;transition:transform .18s ease}
+.brand-item.sub-open .brand-sub-toggle span{transform:rotate(90deg)}
+.brand-submenu{position:absolute;left:100%;top:-6px;min-width:210px;background:#fff;border:1px solid #f3c6cf;border-top:3px solid #c9184a;border-radius:0 14px 14px 14px;box-shadow:0 18px 36px rgba(122,31,43,.22);padding:6px;opacity:0;visibility:hidden;transform:translateX(6px);transition:opacity .16s ease,transform .16s ease,visibility .16s;z-index:71}
+.brand-item.sub-open .brand-submenu{opacity:1;visibility:visible;transform:none}
+@media(hover:hover) and (pointer:fine){
+  .brand-item:hover .brand-submenu,.brand-item:focus-within .brand-submenu{opacity:1;visibility:visible;transform:none}
+  .brand-menu{overflow:visible}
+  .brand-item:hover .brand-main-link{background:#fff0f3;color:#a4133c}
+}
+.nav .nav-drop-menu .brand-submenu a{padding:10px 12px}
+.brand-sub-all{border-bottom:1px dashed #f3c6cf;border-radius:9px 9px 0 0!important;margin-bottom:4px}
+@media(hover:none),(max-width:640px){
+  .brand-item{flex-wrap:wrap}
+  .brand-submenu{position:static;flex-basis:100%;min-width:0;border:0;border-top:0;border-radius:0;box-shadow:none;padding:0 0 4px 18px;display:none;opacity:1;visibility:visible;transform:none}
+  .brand-item.sub-open .brand-submenu{display:block}
+  .brand-sub-toggle{padding:0 16px;min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){.brand-submenu,.brand-sub-toggle span{transition:none}}
+@media(hover:hover) and (pointer:fine) and (min-width:641px){
+  .brand-menu{display:grid;grid-template-columns:1fr 1fr;min-width:470px;max-height:none}
+  .brand-menu>a:first-child{grid-column:1/-1}
+}

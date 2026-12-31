@@ -1,6 +1,7 @@
 
-/* ===== Language: Bangla default | English toggle (product names always English) ===== */
-const I18N_EN = {
+/* ===== Language: English default | বাংলা toggle (product names always English) ===== */
+const I18N_EN = { "পেমেন্ট মাধ্যম":"Payment Methods","প্রোডাক্ট কার্টে যোগ করুন":"Add products to cart","ডেলিভারি এলাকা বেছে হিসাব দেখুন":"Choose delivery area and see total","WhatsApp অথবা Facebook ইনবক্সে অর্ডার পাঠান":"Send order on WhatsApp or Facebook inbox","ডেলিভারি চার্জ অগ্রিম পরিশোধ করে অর্ডার নিশ্চিত করুন":"Confirm order by paying delivery charge in advance","Facebook ইনবক্স":"Facebook Inbox","পেমেন্ট কীভাবে করব?":"How can I pay?","bKash অথবা Dutch-Bangla Bank ট্রান্সফারে পেমেন্ট করা যাবে। নম্বর ও অ্যাকাউন্টের তথ্য অর্ডারের সময় ইনবক্স / WhatsApp-এ দেওয়া হবে।":"Pay via bKash or Dutch-Bangla Bank transfer. Number and account details are given in inbox / WhatsApp when you order.","আমার স্কিনের জন্য কোন প্রোডাক্ট ভালো হবে?":"Which product is right for my skin?","ইনবক্সে আপনার স্কিন টাইপ ও সমস্যা জানালে রুটিন অনুযায়ী পরামর্শ দেওয়া হবে।":"Message us your skin type and concern for routine advice.","কার্টে প্রোডাক্ট যোগ করে WhatsApp অথবা Facebook ইনবক্সে অর্ডার পাঠান। চাইলে সরাসরি প্রোডাক্টের নামও পাঠাতে পারেন।":"Add products to cart and send your order on WhatsApp or Facebook inbox, or simply send the product name.","100% অরিজিনাল":"100% Original","সরাসরি কোরিয়া থেকে":"Directly from Korea","রুটিন পরামর্শ":"Routine Advice","স্কিন টাইপ অনুযায়ী":"By skin type","সাশ্রয়ী দাম":"Affordable Prices","ধানমন্ডি, ঢাকা":"Dhanmondi, Dhaka","সারা দেশে ডেলিভারি":"Nationwide delivery",
+
  "🎉 নতুন বছর অফার — ১–৩ জানুয়ারি সব প্রোডাক্টে": "🎉 New Year Offer — 1–3 January on all products",
  "|  প্রোমো কোড:": "|  Promo code:",
  "|  অর্ডার করতে": "|  To order, message us on",
@@ -9,6 +10,11 @@ const I18N_EN = {
  "Facebook ইনবক্স": "Facebook Inbox",
  "🛒 কার্ট": "🛒 Cart",
  "সব প্রোডাক্ট": "All Products",
+ "ব্র্যান্ড": "Brands",
+ "সব ব্র্যান্ড": "All Brands",
+ "ক্যাটাগরি": "categories",
+ "ফিল্টার মুছুন ✕": "Clear filter ✕",
+ "প্রধান মেনু": "Main menu",
  "ক্লিনজার": "Cleansers",
  "সিরাম": "Serums",
  "ময়েশ্চারাইজার": "Moisturizers",
@@ -29,13 +35,6 @@ const I18N_EN = {
  "ক্যাটাগরি অনুযায়ী কিনুন": "Shop by Category",
  "সিরাম / অ্যাম্পুল": "Serum / Ampoule",
  "ময়েশ্চারাইজার / ক্রিম": "Moisturizer / Cream",
- "১–৩ জানুয়ারি • সব প্রোডাক্টে 10% ছাড়": "1–3 January • 10% off all products",
- "কোড: NEWYEAR10": "Code: NEWYEAR10",
- "☀️ সানস্ক্রিন গাইড": "☀️ Sunscreen Guide",
- "SPF50+ সানস্ক্রিন মাত্র ৳490 থেকে": "SPF50+ sunscreen from only ৳490",
- "দেখুন →": "View →",
- "✨ অরিজিনাল কোরিয়ান": "✨ Original Korean",
- "সব প্রোডাক্ট →": "All Products →",
  "⭐ জনপ্রিয় প্রোডাক্ট": "⭐ Popular Products",
  "সোয়াইপ করুন →": "Swipe →",
  "কার্টে যোগ করুন": "Add to Cart",
@@ -127,15 +126,35 @@ const I18N_EN = {
  "আসসালামু আলাইকুম, আমি অর্ডার করতে চাই:": "Hello, I would like to order:",
  "প্রোমো কোড:": "Promo code:",
  "✓ কপি হয়েছে — ইনবক্সে পেস্ট করুন": "✓ Copied — paste it in inbox",
- "কপি হয়নি — ইনবক্সে প্রোডাক্টের নাম লিখুন": "Copy failed — write the product name in inbox"
+ "কপি হয়নি — ইনবক্সে প্রোডাক্টের নাম লিখুন": "Copy failed — write the product name in inbox",
+ "ডেলিভারি এলাকা বেছে নিন": "Choose delivery area",
+ "ঢাকার ভেতরে — ৳80": "Inside Dhaka — ৳80",
+ "ঢাকার বাইরে — ৳150": "Outside Dhaka — ৳150",
+ "ডেলিভারি চার্জ বিকাশে অগ্রিম দিতে হবে (নম্বর ইনবক্সে দেওয়া হবে)। প্রোডাক্টের দাম ডেলিভারির সময় / ইনবক্সে নিশ্চিত করা হবে। অফার কোড: NEWYEAR10": "Delivery charge is paid in advance via bKash (number given in inbox). Product price is confirmed on delivery / in inbox. Offer code: NEWYEAR10",
+ "রেগুলার দাম": "Regular price",
+ "অফার দাম (সাবটোটাল)": "Offer price (subtotal)",
+ "আপনার সাশ্রয়": "You save",
+ "ডেলিভারি চার্জ": "Delivery charge",
+ "সর্বমোট": "Grand total",
+ "বিকাশে অগ্রিম (ডেলিভারি চার্জ)": "Advance via bKash (delivery charge)",
+ "ডেলিভারিতে / ইনবক্সে নিশ্চিত (প্রোডাক্টের দাম)": "On delivery / confirmed in inbox (product price)",
+ "ডেলিভারি এলাকা:": "Delivery area:",
+ "ঢাকার ভেতরে": "Inside Dhaka",
+ "ঢাকার বাইরে": "Outside Dhaka",
+ "ব্যাংক ট্রান্সফারে পেমেন্ট করা যাবে। অ্যাকাউন্টের তথ্য ইনবক্স / WhatsApp-এ জানা যাবে।": "Payment by bank transfer is available. Account details will be given in inbox / WhatsApp.",
+ "WhatsApp অর্ডার": "WhatsApp Order",
+ "WhatsApp-এ অর্ডার করুন: 01580-504967": "Order on WhatsApp: 01580-504967",
+ "WhatsApp-এ অর্ডার পাঠান": "Send Order on WhatsApp",
 };
-let SITE_LANG = 'bn';
-try{ SITE_LANG = localStorage.getItem('kco-lang')==='en' ? 'en' : 'bn'; }catch(e){}
+let SITE_LANG = 'en';
+try{ const savedLang = localStorage.getItem('kco-lang-v2'); SITE_LANG = savedLang==='bn' ? 'bn' : 'en'; }catch(e){}
 function T(s){
   if(SITE_LANG!=='en') return s;
   if(I18N_EN[s]) return I18N_EN[s];
   let m=s.match(/^সাশ্রয় (৳[\d,]+) • অফার ১–৩ জানুয়ারি$/); if(m) return 'Save '+m[1]+' • Offer 1–3 January';
+  m=s.match(/^(.+) ক্যাটাগরি$/); if(m) return m[1]+' categories';
   m=s.match(/^(\d+)টি প্রোডাক্ট$/); if(m) return m[1]+' products';
+  m=s.match(/^(.+) — (\d+)টি প্রোডাক্ট দেখানো হচ্ছে$/); if(m){const cm={'ক্লিনজার':'Cleansers','সিরাম':'Serums','ময়েশ্চারাইজার':'Moisturizers','সানস্ক্রিন':'Sunscreens'};let head=m[1];Object.keys(cm).forEach(k=>{head=head.replace(' · '+k,' · '+cm[k]);});return head+' — showing '+m[2]+' products';}
   return s;
 }
 const _i18nNodes=[];
@@ -155,7 +174,7 @@ const _i18nNodes=[];
 })();
 function applyLang(lang){
   SITE_LANG = lang==='en' ? 'en' : 'bn';
-  try{ localStorage.setItem('kco-lang',SITE_LANG); }catch(e){}
+  try{ localStorage.setItem('kco-lang-v2',SITE_LANG); }catch(e){}
   document.documentElement.lang = SITE_LANG;
   _i18nNodes.forEach(it=>{
     const translated = SITE_LANG==='en' ? T(it.core) : it.core;
@@ -167,39 +186,147 @@ function applyLang(lang){
     b.setAttribute('aria-pressed', b.dataset.lang===SITE_LANG ? 'true' : 'false');
   });
   if(typeof renderCart==='function') renderCart();
+  if(window.__renderBrandFilter) window.__renderBrandFilter();
 }
 document.querySelectorAll('.lang-toggle button').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.lang)));
 applyLang(SITE_LANG);
 
+/* ===== Nav dropdowns: hover desktop (CSS), click/tap toggle, Esc/outside close ===== */
+document.querySelectorAll('.nav-dropdown').forEach(dd=>{
+  const btn=dd.querySelector('.nav-drop-btn'), menu=dd.querySelector('.nav-drop-menu');
+  if(!btn||!menu) return;
+  const setOpen=open=>{dd.classList.toggle('open',open);btn.setAttribute('aria-expanded',open?'true':'false');};
+  btn.addEventListener('click',e=>{e.stopPropagation();const willOpen=!dd.classList.contains('open');document.querySelectorAll('.nav-dropdown.open').forEach(o=>{o.classList.remove('open');o.querySelector('.nav-drop-btn')?.setAttribute('aria-expanded','false');});setOpen(willOpen);});
+  menu.querySelectorAll('a:not(.brand-main-link)').forEach(a=>a.addEventListener('click',()=>setOpen(false)));
+  document.addEventListener('click',e=>{if(!dd.contains(e.target))setOpen(false);});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dd.classList.contains('open')){setOpen(false);btn.focus();}});
+  dd.addEventListener('mouseleave',()=>setOpen(false));
+});
+
 // Korean Cosmetics Outlet — search + cart (order via Facebook inbox)
 const cart=[];
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-function renderCart(){
-  $('#cartCount').textContent=cart.length;
-  const box=$('#cartItems');
-  if(!cart.length){box.innerHTML='<p>'+T('কার্ট খালি। প্রোডাক্টে “কার্টে যোগ করুন” চাপুন।')+'</p>';$('#cartTotal').textContent='';return;}
-  box.innerHTML=cart.map((c,i)=>`<div class="cart-item"><span>${c.name}</span><span><b>৳${c.price.toLocaleString()}</b> <button data-rm="${i}">${T('বাদ দিন')}</button></span></div>`).join('');
-  $('#cartTotal').textContent=T('মোট: ৳')+cart.reduce((a,c)=>a+c.price,0).toLocaleString()+' '+T('(ডেলিভারি চার্জ ছাড়া)');
-  $$('[data-rm]').forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.rm,1);renderCart();});
+const fmt=n=>'৳'+n.toLocaleString('en-US');
+function deliveryCharge(){const r=document.querySelector('input[name="deliveryArea"]:checked');return r?+r.value:80;}
+function cartTotals(){
+  const regular=cart.reduce((a,c)=>a+c.regular*c.qty,0);
+  const subtotal=cart.reduce((a,c)=>a+c.price*c.qty,0);
+  const delivery=cart.length?deliveryCharge():0;
+  return {regular,subtotal,savings:regular-subtotal,delivery,grand:subtotal+delivery,count:cart.reduce((a,c)=>a+c.qty,0)};
 }
-$$('[data-add]').forEach(b=>b.onclick=()=>{cart.push({name:b.dataset.add,price:+b.dataset.price});renderCart();
+function orderText(){
+  const t=cartTotals();
+  const area=deliveryCharge()===150?T('ঢাকার বাইরে'):T('ঢাকার ভেতরে');
+  const lines=[T('আসসালামু আলাইকুম, আমি অর্ডার করতে চাই:')];
+  cart.forEach((c,i)=>lines.push((i+1)+'. '+c.name+' × '+c.qty+' = '+fmt(c.price*c.qty)));
+  lines.push(T('রেগুলার দাম')+': '+fmt(t.regular));
+  lines.push(T('অফার দাম (সাবটোটাল)')+': '+fmt(t.subtotal));
+  if(t.savings>0)lines.push(T('আপনার সাশ্রয়')+': '+fmt(t.savings));
+  lines.push(T('ডেলিভারি এলাকা:')+' '+area);
+  lines.push(T('ডেলিভারি চার্জ')+': '+fmt(t.delivery));
+  lines.push(T('সর্বমোট')+': '+fmt(t.grand));
+  lines.push(T('বিকাশে অগ্রিম (ডেলিভারি চার্জ)')+': '+fmt(t.delivery));
+  lines.push(T('ডেলিভারিতে / ইনবক্সে নিশ্চিত (প্রোডাক্টের দাম)')+': '+fmt(t.subtotal));
+  lines.push(T('প্রোমো কোড:')+' NEWYEAR10');
+  return lines.join('\n');
+}
+function renderCart(){
+  const t=cartTotals();
+  $('#cartCount').textContent=t.count; const wa=$('#waOrder'); if(wa) wa.href='https://wa.me/8801580504967'+(cart.length?'?text='+encodeURIComponent(orderText()):'');
+  const box=$('#cartItems'), sum=$('#cartSummary');
+  if(!cart.length){box.innerHTML='<p>'+T('কার্ট খালি। প্রোডাক্টে “কার্টে যোগ করুন” চাপুন।')+'</p>';if(sum)sum.innerHTML='';return;}
+  box.innerHTML=cart.map((c,i)=>`<div class="cart-item">
+    <div class="ci-main"><div class="ci-name">${c.name}</div>
+    <div class="ci-unit">${fmt(c.price)}${c.regular>c.price?` <del>${fmt(c.regular)}</del>`:''}</div>
+    <div class="qty"><button data-dec="${i}" aria-label="Decrease quantity">−</button><b>${c.qty}</b><button data-inc="${i}" aria-label="Increase quantity">+</button></div></div>
+    <div class="ci-right"><div class="ci-total">${fmt(c.price*c.qty)}</div><button data-rm="${i}">${T('বাদ দিন')}</button></div></div>`).join('');
+  if(sum)sum.innerHTML=
+    `<div class="cs-row"><span>${T('রেগুলার দাম')}</span><span>${fmt(t.regular)}</span></div>`+
+    `<div class="cs-row"><span>${T('অফার দাম (সাবটোটাল)')}</span><b>${fmt(t.subtotal)}</b></div>`+
+    (t.savings>0?`<div class="cs-row save"><span>${T('আপনার সাশ্রয়')}</span><span>−${fmt(t.savings)}</span></div>`:'')+
+    `<div class="cs-row"><span>${T('ডেলিভারি চার্জ')}</span><span>${fmt(t.delivery)}</span></div>`+
+    `<div class="cs-row grand"><span>${T('সর্বমোট')}</span><span>${fmt(t.grand)}</span></div>`+
+    `<div class="cs-row advance"><span>${T('বিকাশে অগ্রিম (ডেলিভারি চার্জ)')}</span><span>${fmt(t.delivery)}</span></div>`+
+    `<div class="cs-row"><span>${T('ডেলিভারিতে / ইনবক্সে নিশ্চিত (প্রোডাক্টের দাম)')}</span><span>${fmt(t.subtotal)}</span></div>`;
+  $$('[data-rm]').forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.rm,1);renderCart();});
+  $$('[data-inc]').forEach(b=>b.onclick=()=>{cart[+b.dataset.inc].qty++;renderCart();});
+  $$('[data-dec]').forEach(b=>b.onclick=()=>{const c=cart[+b.dataset.dec];c.qty--;if(c.qty<1)cart.splice(+b.dataset.dec,1);renderCart();});
+}
+$$('[data-add]').forEach(b=>b.onclick=()=>{
+  const name=b.dataset.add, price=+b.dataset.price;
+  const card=b.closest('.card'), del=card?card.querySelector('.price del'):null;
+  const regular=del?parseInt(del.textContent.replace(/[^0-9]/g,''),10)||price:price;
+  const ex=cart.find(c=>c.name===name);
+  if(ex)ex.qty++; else cart.push({name,price,regular,qty:1});
+  renderCart();
   b.textContent=T('✓ যোগ হয়েছে');setTimeout(()=>b.textContent=T('কার্টে যোগ করুন'),1200);});
+$$('input[name="deliveryArea"]').forEach(r=>r.addEventListener('change',renderCart));
 $('#cartBtn').onclick=()=>{$('#drawer').hidden=false;renderCart();};
 $('#drawerClose').onclick=()=>$('#drawer').hidden=true;
 $('#drawer').addEventListener('click',e=>{if(e.target.id==='drawer')e.target.hidden=true;});
 $('#copyOrder').onclick=async()=>{
   if(!cart.length)return;
-  const text=T('আসসালামু আলাইকুম, আমি অর্ডার করতে চাই:')+'\n'+cart.map(c=>`• ${c.name} — ৳${c.price}`).join('\n')
-     +`\n${T('মোট: ৳')}${cart.reduce((a,c)=>a+c.price,0)} ${T('(ডেলিভারি চার্জ ছাড়া)')}\n${T('প্রোমো কোড:')} NEWYEAR10`;
+  const text=orderText();
   try{await navigator.clipboard.writeText(text);$('#copyOrder').textContent=T('✓ কপি হয়েছে — ইনবক্সে পেস্ট করুন');}
   catch(e){$('#copyOrder').textContent=T('কপি হয়নি — ইনবক্সে প্রোডাক্টের নাম লিখুন');}
 };
-$('#search').addEventListener('input',e=>{
-  const q=e.target.value.trim().toLowerCase();let visible=0;
-  $$('.card').forEach(c=>{const show=!q||c.dataset.name.includes(q);c.style.display=show?'':'none';if(show)visible++;});
+/* ===== Brand filter (nav dropdown + brand row) combined with search ===== */
+let activeBrand='', activeBrandName='', activeCat='';
+const CAT_LABEL={cleanser:'ক্লিনজার',serum:'সিরাম',moisturizer:'ময়েশ্চারাইজার',sunscreen:'সানস্ক্রিন'};
+const brandSlug=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+$$('.card').forEach(c=>{const b=c.querySelector('.brand');c.dataset.brand=b?brandSlug(b.textContent.trim()):'';});
+function renderBrandFilter(){
+  const bar=$('#brandFilterBar'); if(!bar) return;
+  const n=$$('.card').filter(c=>c.dataset.brand===activeBrand&&(!activeCat||c.dataset.cat===activeCat)).length;
+  bar.hidden=!activeBrand;
+  if(activeBrand) $('#brandFilterText').textContent=T(activeBrandName+(activeCat?' · '+CAT_LABEL[activeCat]:'')+' — '+n+'টি প্রোডাক্ট দেখানো হচ্ছে');
+  const clr=$('#brandFilterClear'); if(clr) clr.textContent=T('ফিল্টার মুছুন ✕');
+}
+window.__renderBrandFilter=renderBrandFilter;
+function applyProductFilter(){
+  const q=$('#search').value.trim().toLowerCase();let visible=0;
+  $$('.card').forEach(c=>{const show=(!q||c.dataset.name.includes(q))&&(!activeBrand||c.dataset.brand===activeBrand)&&(!activeCat||c.dataset.cat===activeCat);c.style.display=show?'':'none';if(show)visible++;});
   $$('.cat-section').forEach(s=>{s.style.display=[...s.querySelectorAll('.card')].some(c=>c.style.display!=='none')?'':'none';});
   $('#noResult').hidden=visible>0;
-  if(q)document.getElementById('products').scrollIntoView({behavior:'smooth'});
+  renderBrandFilter();
+}
+function setBrandFilter(slug,name,scroll=true,cat=''){
+  activeBrand=slug||''; activeBrandName=name||''; activeCat=activeBrand?(cat||''):'';
+  applyProductFilter();
+  if(scroll) document.getElementById('products').scrollIntoView({behavior:'smooth'});
+}
+$$('[data-brand-filter]').forEach(el=>{
+  const go=e=>{e.preventDefault();setBrandFilter(el.dataset.brandFilter,el.dataset.brandName||'',true,el.dataset.catFilter||'');};
+  el.addEventListener('click',e=>{
+    // Mobile/touch: first tap on a brand row expands its category submenu; second tap shows all its products
+    const item=el.closest('.brand-item');
+    if(item&&el.classList.contains('brand-main-link')&&matchMedia('(hover: none)').matches&&!item.classList.contains('sub-open')){
+      e.preventDefault();e.stopPropagation();
+      $$('.brand-item.sub-open').forEach(o=>{o.classList.remove('sub-open');o.querySelector('.brand-sub-toggle')?.setAttribute('aria-expanded','false');});
+      item.classList.add('sub-open');
+      item.querySelector('.brand-sub-toggle')?.setAttribute('aria-expanded','true');
+      return;
+    }
+    go(e);
+    const dd=el.closest('.nav-dropdown'); if(dd){dd.classList.remove('open');dd.querySelector('.nav-drop-btn')?.setAttribute('aria-expanded','false');}
+  });
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){go(e);}});
+});
+/* Brand category submenu toggles (chevron): tap/click expands inline (mobile), hover flies out (desktop CSS) */
+$$('.brand-sub-toggle').forEach(btn=>{
+  btn.addEventListener('click',e=>{
+    e.preventDefault();e.stopPropagation();
+    const item=btn.closest('.brand-item'); if(!item) return;
+    const willOpen=!item.classList.contains('sub-open');
+    $$('.brand-item.sub-open').forEach(o=>{o.classList.remove('sub-open');o.querySelector('.brand-sub-toggle')?.setAttribute('aria-expanded','false');});
+    item.classList.toggle('sub-open',willOpen);
+    btn.setAttribute('aria-expanded',willOpen?'true':'false');
+  });
+});
+const _bfc=$('#brandFilterClear'); if(_bfc)_bfc.addEventListener('click',()=>setBrandFilter('','',false));
+$('#search').addEventListener('input',e=>{
+  applyProductFilter();
+  if(e.target.value.trim())document.getElementById('products').scrollIntoView({behavior:'smooth'});
 });
 renderCart();
 
@@ -226,7 +353,7 @@ renderCart();
   }
   if(fine){
     $$('.card').forEach(el=>addTilt(el,9));
-    $$('.tile,.offer-card').forEach(el=>addTilt(el,8));
+    $$('.tile').forEach(el=>addTilt(el,8));
     const hero=$('.hero'); if(hero) addTilt(hero,3.5);
   }
   // Hero parallax on scroll (throttled)
@@ -243,7 +370,7 @@ renderCart();
   const io=new IntersectionObserver(es=>es.forEach(en=>{
     if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
   }),{threshold:0.08,rootMargin:'0px 0px -30px 0px'});
-  $$('.card,.tile,.offer-card,.trust div,.why-grid div,.feat,.sec-head').forEach(el=>{
+  $$('.card,.tile,.trust div,.why-grid div,.feat,.sec-head').forEach(el=>{
     el.classList.add('reveal'); io.observe(el);
   });
   // Featured strip: centre card pops in 3D while scrolling
