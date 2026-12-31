@@ -54,7 +54,7 @@ a{color:#a4133c;text-decoration:none}img{max-width:100%;display:block}.wrap{max-
 .faq details{background:#fff;border:1px solid #f6dbe1;border-radius:12px;padding:14px 18px;margin-bottom:10px}
 .faq summary{cursor:pointer;font-weight:700;font-size:17px;color:#7a1f2b}
 footer{margin-top:44px;background:#590d22;color:#ffd7de}footer h3,footer h4{color:#fff}
-.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px;padding-top:30px;padding-bottom:10px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr;gap:24px;padding-top:30px;padding-bottom:10px}
 .foot-grid a{display:block;color:#ffd7de;padding:3px 0}.copy{text-align:center;padding:14px;border-top:1px solid rgba(255,255,255,.18);margin:0}
 .float-inbox{position:fixed;right:16px;bottom:16px;z-index:60;background:#1877f2;color:#fff;font-weight:700;padding:13px 20px;border-radius:999px;box-shadow:0 8px 22px rgba(24,119,242,.4)}
 .drawer{position:fixed;inset:0;background:rgba(43,10,18,.55);z-index:80;display:flex;align-items:flex-end;justify-content:center}
