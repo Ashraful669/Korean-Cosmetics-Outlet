@@ -197,3 +197,5 @@ body{overflow-x:hidden}
 .brand-ico{width:1.2em;height:1.2em;vertical-align:-.25em;margin-right:.38em;display:inline-block}
 .trust .brand-ico{width:34px;height:34px;margin:0 auto 4px;display:block}
 .head-btn .brand-ico,.float-inbox .brand-ico{background:#fff;border-radius:50%;padding:1px}
+
+.hero img.brand-ico{width:1.2em;height:1.2em}
