@@ -29,3 +29,64 @@ $('#search').addEventListener('input',e=>{
   if(q)document.getElementById('products').scrollIntoView({behavior:'smooth'});
 });
 renderCart();
+
+/* ===== 3D tilt, parallax, reveal (31 Dec 2026) ===== */
+(function(){
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced) return;
+  const fine=matchMedia('(pointer: fine)').matches;
+  // Tilt with shine tracking
+  function addTilt(el,max){
+    let raf=0;
+    el.addEventListener('pointermove',e=>{
+      if(e.pointerType==='touch') return;
+      const r=el.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+      cancelAnimationFrame(raf);
+      raf=requestAnimationFrame(()=>{
+        el.classList.add('tilting');
+        el.style.transform=`rotateX(${((0.5-y)*max).toFixed(2)}deg) rotateY(${((x-0.5)*max).toFixed(2)}deg) translateY(-4px)`;
+        el.style.setProperty('--mx',(x*100)+'%'); el.style.setProperty('--my',(y*100)+'%');
+      });
+    });
+    el.addEventListener('pointerleave',()=>{cancelAnimationFrame(raf);el.classList.remove('tilting');el.style.transform='';});
+  }
+  if(fine){
+    $$('.card').forEach(el=>addTilt(el,9));
+    $$('.tile,.offer-card').forEach(el=>addTilt(el,8));
+    const hero=$('.hero'); if(hero) addTilt(hero,3.5);
+  }
+  // Hero parallax on scroll (throttled)
+  const heroImg=document.querySelector('.hero img'); let ticking=false;
+  addEventListener('scroll',()=>{
+    if(ticking||!heroImg) return; ticking=true;
+    requestAnimationFrame(()=>{
+      const y=Math.min(scrollY,600);
+      heroImg.style.setProperty('--parallax',(y*0.06)+'px');
+      ticking=false;
+    });
+  },{passive:true});
+  // Scroll reveal
+  const io=new IntersectionObserver(es=>es.forEach(en=>{
+    if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+  }),{threshold:0.08,rootMargin:'0px 0px -30px 0px'});
+  $$('.card,.tile,.offer-card,.trust div,.why-grid div,.feat,.sec-head').forEach(el=>{
+    el.classList.add('reveal'); io.observe(el);
+  });
+  // Featured strip: centre card pops in 3D while scrolling
+  const strip=$('.strip3d');
+  if(strip){
+    const update=()=>{
+      const mid=strip.getBoundingClientRect().left+strip.clientWidth/2;
+      $$('.feat').forEach(f=>{
+        const r=f.getBoundingClientRect();
+        const d=Math.max(-1,Math.min(1,(r.left+r.width/2-mid)/(strip.clientWidth/2)));
+        f.style.transform=`rotateY(${(-d*26).toFixed(1)}deg) scale(${(1-Math.abs(d)*0.10).toFixed(3)}) translateZ(${(1-Math.abs(d))*26}px)`;
+        f.style.opacity=(1-Math.abs(d)*0.25).toFixed(2);
+      });
+    };
+    let sraf=0;
+    strip.addEventListener('scroll',()=>{cancelAnimationFrame(sraf);sraf=requestAnimationFrame(update);},{passive:true});
+    addEventListener('resize',update); update();
+  }
+})();
