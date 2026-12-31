@@ -72,3 +72,40 @@ footer{margin-top:44px;background:#590d22;color:#ffd7de}footer h3,footer h4{colo
 .offer-strip{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr}.card h3{font-size:14.5px}.price strong{font-size:19px}
 .card-btns{grid-template-columns:1fr}.sec-head h2{font-size:22px}.topbar{font-size:13.5px}.float-inbox{padding:11px 16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* v2 polish 31 Dec 2026 */
+body{background:linear-gradient(180deg,#fff8f6,#fff 420px)}
+.topbar{font-weight:600;letter-spacing:.2px}
+.header{backdrop-filter:blur(8px);background:rgba(255,255,255,.96)}
+.hero{border-radius:24px;box-shadow:0 18px 44px rgba(122,31,43,.22)}
+.hero-cta{gap:12px;padding:16px}
+.cta-main{box-shadow:0 8px 20px rgba(201,24,74,.35)}
+.trust div{box-shadow:0 6px 18px rgba(122,31,43,.07)}
+.sec-head{border-bottom:0;align-items:center}
+.sec-head h2{position:relative;padding-left:16px}
+.sec-head h2:before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:6px;border-radius:3px;background:linear-gradient(#c9184a,#7a1f2b)}
+.tile{box-shadow:0 6px 18px rgba(122,31,43,.08)}
+.tile img{padding:0}
+.offer-card{box-shadow:0 12px 28px rgba(122,31,43,.20);min-height:132px}
+.card{border:0;box-shadow:0 8px 24px rgba(122,31,43,.10);border-radius:20px}
+.card:hover{box-shadow:0 18px 38px rgba(201,24,74,.20)}
+.card-img img{padding:0;transition:transform .25s}
+.card:hover .card-img img{transform:scale(1.035)}
+.badge{font-size:15px;padding:5px 12px;box-shadow:0 6px 14px rgba(201,24,74,.4)}
+.stock{box-shadow:0 4px 10px rgba(23,114,69,.18)}
+.card-body{padding:14px 16px 16px}
+.card h3{min-height:44px}
+.price strong{font-size:25px}
+.btn-order,.btn-inbox{border-radius:12px;padding:12px 6px}
+.btn-order{box-shadow:0 6px 16px rgba(201,24,74,.30)}
+.brand-row span{box-shadow:0 6px 16px rgba(122,31,43,.08)}
+.why-grid div,.faq details{box-shadow:0 6px 18px rgba(122,31,43,.07);border:0}
+@media(max-width:640px){
+ .wrap{padding:0 10px}.hero{margin-top:10px;border-radius:16px}
+ .hero-cta{padding:12px}.cta-main,.cta-alt{flex:1;text-align:center;font-size:15px;padding:12px 8px}
+ .trust{gap:8px}.trust div{padding:10px 6px;font-size:19px}.trust b{font-size:14px}
+ .grid{gap:10px}.card{border-radius:16px}.card-body{padding:10px 11px 12px}
+ .card h3{min-height:40px}.badge{font-size:13px;top:8px;left:8px}.stock{top:8px;right:8px;font-size:11px;padding:2px 7px}
+ .price strong{font-size:20px}.sec-head{margin:24px 0 10px}
+ .float-inbox{right:12px;bottom:12px}
+}
