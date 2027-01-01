@@ -687,3 +687,77 @@ $$('[data-slider]').forEach(box=>{
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start();});
   show(0); start();
 })();
+
+/* ===== Dashboard integration: site-config.json + visitor tracking =====
+   Dashboard "Publish to Website" writes site-config.json into this repo.
+   If the file is missing/invalid, the built-in HTML data stays as fallback. */
+(function(){
+  var fmt=function(n){return '৳'+Number(n).toLocaleString('en-US');};
+  function applyProduct(card,p){
+    var sale=(p.salePrice!=null)?+p.salePrice:Math.round(p.regularPrice*(1-(p.discountPercent||0)/100));
+    var reg=+p.regularPrice||sale, disc=reg>sale?Math.round((1-sale/reg)*100):0;
+    var btn=card.querySelector('[data-add]'); if(btn)btn.dataset.price=sale;
+    var strong=card.querySelector('.price strong'); if(strong)strong.textContent=fmt(sale);
+    var del=card.querySelector('.price del');
+    if(del){ if(disc>0){del.textContent=fmt(reg);del.hidden=false;} else del.hidden=true; }
+    var badge=card.querySelector('.badge');
+    if(badge){ if(disc>0){badge.textContent='-'+disc+'%';badge.hidden=false;} else badge.hidden=true; }
+    var save=card.querySelector('.save');
+    if(save){ if(disc>0){var suffix=(save.textContent.split('•')[1]||'').trim();
+      save.textContent='সাশ্রয় '+fmt(reg-sale)+(suffix?' • '+suffix:'');save.hidden=false;}
+      else save.hidden=true; }
+  }
+  function applyConfig(cfg){
+    if(!cfg||!Array.isArray(cfg.products)||!cfg.products.length)return;
+    var byName={}; cfg.products.forEach(function(p){byName[p.name]=p;});
+    document.querySelectorAll('.card').forEach(function(card){
+      var btn=card.querySelector('[data-add]'); if(!btn)return;
+      var p=byName[btn.dataset.add];
+      if(!p){card.hidden=true;return;} /* inactive/removed in dashboard */
+      card.hidden=false; applyProduct(card,p);
+    });
+    /* hero slide prices follow the same products */
+    document.querySelectorAll('.slide-cta[data-add]').forEach(function(btn){
+      var p=byName[btn.dataset.add]; if(!p)return;
+      var sale=(p.salePrice!=null)?+p.salePrice:Math.round(p.regularPrice*(1-(p.discountPercent||0)/100));
+      btn.dataset.price=sale;
+      var price=btn.closest('.slide-copy')&&btn.closest('.slide-copy').querySelector('.slide-price');
+      if(price){var s=price.querySelector('strong'),d=price.querySelector('del'),o=price.querySelector('.slide-off');
+        if(s)s.textContent=fmt(sale);
+        var disc=p.regularPrice>sale?Math.round((1-sale/p.regularPrice)*100):0;
+        if(d){d.textContent=fmt(p.regularPrice);d.hidden=!disc;}
+        if(o){o.textContent='-'+disc+'%';o.hidden=!disc;}}
+    });
+    var s=cfg.settings||{};
+    /* delivery charges */
+    var radios=document.querySelectorAll('input[name="deliveryArea"]');
+    if(radios.length>=2&&s.deliveryInsideDhaka&&s.deliveryOutsideDhaka){
+      [[radios[0],s.deliveryInsideDhaka],[radios[1],s.deliveryOutsideDhaka]].forEach(function(pair){
+        pair[0].value=pair[1];
+        var label=pair[0].closest('label');
+        if(label)label.childNodes.forEach(function(n){if(n.nodeType===3)n.nodeValue=n.nodeValue.replace(/৳[\d,]+/,fmt(pair[1]));});
+      });
+      if(typeof renderCart==='function')renderCart();
+    }
+    /* social links (click-through targets only) */
+    [['facebook.com/',s.facebookUrl],['m.me/',s.messengerUrl],['wa.me/',s.whatsappUrl]].forEach(function(pair){
+      if(!pair[1])return;
+      document.querySelectorAll('a[href*="'+pair[0]+'"]').forEach(function(a){
+        if(pair[0]==='wa.me/'&&a.id==='waOrder')return; /* cart order link built by renderCart */
+        a.href=pair[1];
+      });
+    });
+    if(typeof updateOfferCountBadge==='function')updateOfferCountBadge();
+  }
+  fetch('site-config.json',{cache:'no-cache'}).then(function(r){
+    if(!r.ok)throw new Error(r.status); return r.json();
+  }).then(applyConfig).catch(function(){/* fallback: built-in data */});
+  /* visitor tracking: once per browser session, no personal data */
+  try{
+    if(!sessionStorage.getItem('kco-visit-tracked')){
+      sessionStorage.setItem('kco-visit-tracked','1');
+      fetch('https://kco-admin.koreancosmeticsoutlet.workers.dev/api/track',
+        {method:'POST',keepalive:true}).catch(function(){});
+    }
+  }catch(e){}
+})();
