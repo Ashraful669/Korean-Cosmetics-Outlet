@@ -184,6 +184,19 @@ const I18N_EN = { "পেমেন্ট মাধ্যম":"Payment Methods","
  "নিস্তেজ ও অসম টোনের যত্নে ক্যাপসুল ক্রিম": "Capsule cream for dull, uneven tone",
  "টান টান ভাব ছাড়াই প্রতিদিনের জেল ক্লিনজার": "Daily gel cleanser without a tight feeling",
  "অফার ১–৩ জানুয়ারি": "Offer 1–3 January",
+ "📝 অর্ডার করতে তথ্য দিন":"📝 Your details to place the order",
+ "আপনার নাম":"Your name","মোবাইল নম্বর":"Mobile number","সম্পূর্ণ ঠিকানা":"Full address",
+ "বাসা/হোল্ডিং, রোড, এলাকা, জেলা":"House/holding, road, area, district",
+ "পেমেন্ট মাধ্যম":"Payment method",
+ "বিকাশ (ডেলিভারি চার্জ অগ্রিম, নম্বর ইনবক্সে দেওয়া হবে)":"bKash (delivery charge in advance, number given in inbox)",
+ "ক্যাশ অন ডেলিভারি (COD)":"Cash on Delivery (COD)",
+ "নোট (ঐচ্ছিক)":"Note (optional)","বিশেষ কোনো নির্দেশনা থাকলে লিখুন":"Any special instruction",
+ "✅ অর্ডার প্লেস করুন":"✅ Place Order","— অথবা —":"— or —",
+ "কার্ট খালি। আগে প্রোডাক্ট যোগ করুন।":"Cart is empty. Add a product first.",
+ "নাম ও সম্পূর্ণ ঠিকানা দিন।":"Please enter your name and full address.",
+ "সঠিক মোবাইল নম্বর দিন (01XXXXXXXXX)।":"Please enter a valid mobile number (01XXXXXXXXX).",
+ "অর্ডার পাঠানো হচ্ছে...":"Placing your order...",
+ "অর্ডার পাঠানো যায়নি। আবার চেষ্টা করুন অথবা মেসেঞ্জার / হোয়াটসঅ্যাপে অর্ডার পাঠান।":"Order could not be sent. Try again or order via Messenger / WhatsApp.",
 };
 let SITE_LANG = 'en';
 try{ const savedLang = localStorage.getItem('kco-lang-v2'); SITE_LANG = savedLang==='bn' ? 'bn' : 'en'; }catch(e){}
@@ -271,7 +284,7 @@ function cartTotals(){
 }
 function orderText(){
   const t=cartTotals();
-  const area=deliveryCharge()===150?T('ঢাকার বাইরে'):T('ঢাকার ভেতরে');
+  const _radios=[...document.querySelectorAll('input[name="deliveryArea"]')];const area=(_radios.findIndex(r=>r.checked)===1)?T('ঢাকার বাইরে'):T('ঢাকার ভেতরে');
   const lines=[T('আসসালামু আলাইকুম, আমি অর্ডার করতে চাই:')];
   cart.forEach((c,i)=>lines.push((i+1)+'. '+c.name+' × '+c.qty+' = '+fmt(c.price*c.qty)));
   lines.push(T('রেগুলার দাম')+': '+fmt(t.regular));
@@ -325,6 +338,36 @@ $('#copyOrder').onclick=async()=>{
   try{await navigator.clipboard.writeText(text);$('#copyOrder').textContent=T('✓ কপি হয়েছে — ইনবক্সে পেস্ট করুন');}
   catch(e){$('#copyOrder').textContent=T('কপি হয়নি — ইনবক্সে প্রোডাক্টের নাম লিখুন');}
 };
+/* ===== Website checkout: place order to dashboard (Pending Review) ===== */
+const _coForm=$('#checkoutForm');
+if(_coForm)_coForm.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const msg=$('#checkoutMsg'), btn=$('#placeOrder');
+  const show=t=>{if(msg)msg.textContent=t;};
+  if(!cart.length){show(T('কার্ট খালি। আগে প্রোডাক্ট যোগ করুন।'));return;}
+  const name=$('#coName').value.trim(), phone=$('#coPhone').value.trim(),
+        address=$('#coAddress').value.trim(), note=$('#coNote').value.trim();
+  if(name.length<2||address.length<8){show(T('নাম ও সম্পূর্ণ ঠিকানা দিন।'));return;}
+  if(!/^(?:\+?880|0)1[3-9]\d{8}$/.test(phone.replace(/[\s-]/g,''))){show(T('সঠিক মোবাইল নম্বর দিন (01XXXXXXXXX)।'));return;}
+  const radios=[...document.querySelectorAll('input[name="deliveryArea"]')];
+  const area=radios.findIndex(r=>r.checked)===1?'outside':'inside';
+  const pay=document.querySelector('input[name="coPayment"]:checked');
+  btn.disabled=true; show(T('অর্ডার পাঠানো হচ্ছে...'));
+  try{
+    const r=await fetch('https://kco-admin.koreancosmeticsoutlet.workers.dev/api/order',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({name,phone,address,area,note,
+        paymentMethod:pay?pay.value:'bkash',website:$('#coWebsite').value,
+        items:cart.map(c=>({name:c.name,qty:c.qty}))})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok||!d.ok)throw new Error(d.error||r.status);
+    cart.length=0; renderCart(); _coForm.reset();
+    show(SITE_LANG==='bn'
+      ? '✅ ধন্যবাদ! আপনার অর্ডার পেয়েছি (Order ID: '+d.orderId+')। যাচাই করে ইনবক্স/ফোনে নিশ্চিত করা হবে। সর্বমোট: '+fmt(d.grandTotal)
+      : '✅ Thank you! We received your order (Order ID: '+d.orderId+'). We will review and confirm by inbox/phone. Total: '+fmt(d.grandTotal));
+  }catch(err){ show(T('অর্ডার পাঠানো যায়নি। আবার চেষ্টা করুন অথবা মেসেঞ্জার / হোয়াটসঅ্যাপে অর্ডার পাঠান।')); }
+  btn.disabled=false;
+});
 /* ===== Brand filter (nav dropdown + brand row) combined with search ===== */
 let activeBrand='', activeBrandName='', activeCat='', offerOnly=false, allOnly=false; let aboutView=false; /* About full-page view replaces main content */ /* allOnly: All Products view (18 products, no banner/popular); default view is Home */
 const CAT_LABEL={cleanser:'ক্লিনজার',serum:'সিরাম',moisturizer:'ময়েশ্চারাইজার',sunscreen:'সানস্ক্রিন'};
