@@ -271,6 +271,5 @@
     "paymentMethods": "bKash (delivery charge advance), Dutch-Bangla Bank (details via inbox)",
     "whatsappUrl": "https://wa.me/8801580504967"
   },
-  "publishedAt": "2027-01-01T00:00:00.000Z",
-  "note": "Initial config matching current live prices; dashboard Publish overwrites this file."
+  "publishedAt": "2027-01-01T05:46:37.084Z"
 }
