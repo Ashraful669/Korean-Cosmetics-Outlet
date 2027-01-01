@@ -702,6 +702,8 @@ $$('[data-slider]').forEach(box=>{
     if(del){ if(disc>0){del.textContent=fmt(reg);del.hidden=false;} else del.hidden=true; }
     var badge=card.querySelector('.badge');
     if(badge){ if(disc>0){badge.textContent='-'+disc+'%';badge.hidden=false;} else badge.hidden=true; }
+    if(p.image&&/^https?:\/\//.test(p.image)){var im=card.querySelector('.slides img')||card.querySelector('.card-img img');
+      if(im&&im.getAttribute('src')!==p.image)im.src=p.image;}
     var save=card.querySelector('.save');
     if(save){ if(disc>0){var suffix=(save.textContent.split('•')[1]||'').trim();
       save.textContent='সাশ্রয় '+fmt(reg-sale)+(suffix?' • '+suffix:'');save.hidden=false;}
@@ -728,6 +730,11 @@ $$('[data-slider]').forEach(box=>{
         if(d){d.textContent=fmt(p.regularPrice);d.hidden=!disc;}
         if(o){o.textContent='-'+disc+'%';o.hidden=!disc;}}
     });
+    if(Array.isArray(cfg.banners)){var slides=document.querySelectorAll('.hero-slide');
+      cfg.banners.forEach(function(b,i){if(!b||!b.image||!/^https?:\/\//.test(b.image)||!slides[i])return;
+        var full=slides[i].querySelector('.slide-full-img');
+        if(full){slides[i].querySelectorAll('source').forEach(function(x){x.remove();});full.src=b.image;}
+        else{var bi=slides[i].querySelector('.slide-img img');if(bi)bi.src=b.image;}});}
     var s=cfg.settings||{};
     /* delivery charges */
     var radios=document.querySelectorAll('input[name="deliveryArea"]');
