@@ -784,3 +784,45 @@ body.about-view .home-top,body.about-view #products,body.about-view .brand-filte
   .foot-col:nth-child(3){grid-column:1/-1}
   .foot-col:nth-child(3) .foot-link{display:inline-block;margin:0 22px 4px 0}
 }
+
+/* ===== z50: mobile Add to Cart text stays inside coloured button (user 1 Jan 2027; computer was fine, phone overflowed) =====
+   One row kept: cart icon + Add to Cart / কার্টে যুক্ত করুন + Messenger + WhatsApp logos, both languages.
+   Card inner width on phones is ~127-162px, so icon buttons, gaps, card padding and label size all scale down together. */
+@media(max-width:640px){
+  .card-body{padding-left:8px;padding-right:8px}
+  .card-btns{gap:3px}
+  .card-btns .btn-order{gap:2px;padding:10px 2px;font-size:clamp(8.6px,2.75vw,11.5px);letter-spacing:-.2px;overflow:hidden}
+  .card-btns .btn-order-label{overflow:hidden;text-overflow:clip}
+  .card-btns .cart-ico{width:12px;height:12px}
+  .card-btns .card-ico-btn{flex-basis:28px;width:28px;min-height:38px;border-radius:9px}
+  .card-btns .card-ico-btn img{width:20px;height:20px}
+  .slide-cta{max-width:100%;gap:5px;padding:9px 12px;font-size:clamp(11px,3.4vw,13.5px);white-space:nowrap;overflow:hidden}
+  .slide-cta .cart-ico{width:15px;height:15px;flex:0 0 auto}
+  .slide-cta .btn-order-label{white-space:nowrap;overflow:hidden}
+}
+@media(max-width:380px){
+  .card-btns .btn-order{font-size:clamp(8.4px,2.7vw,10.5px)}
+  .card-btns .card-ico-btn{flex-basis:27px;width:27px}
+  .card-btns .card-ico-btn img{width:19px;height:19px}
+}
+/* z50b: narrow phones (<=380px, incl. Bangla label) — reclaim width so label is not clipped */
+@media(max-width:380px){
+  .card-body{padding-left:6px;padding-right:6px}
+  .card-btns{gap:2px}
+  .card-btns .card-ico-btn{flex-basis:24px;width:24px}
+  .card-btns .card-ico-btn img{width:18px;height:18px}
+}
+
+/* ===== z51: mobile hamburger (three lines) holds Delivery/Payment/FAQ + About (user 1 Jan 2027) =====
+   Desktop unchanged: help dropdown + About stay in nav, hamburger hidden.
+   Phone (<=640px): those two leave the row (no second row); tapping ☰ opens them. */
+.nav-hamburger{display:none}
+@media(max-width:640px){
+  #helpDropdown,.nav-row>a.nav-about-direct{display:none!important}
+  .nav-hamburger{display:flex;flex:0 0 auto}
+  .nav-row>.nav-hamburger>.nav-hamburger-btn{padding:8px 13px}
+  .hamburger-lines{display:inline-flex;flex-direction:column;gap:4px}
+  .hamburger-lines span{display:block;width:20px;height:2.5px;border-radius:2px;background:#054f4b}
+  .nav-hamburger.open .hamburger-lines span{background:#032f2e}
+  .hamburger-menu .hamburger-heading{margin:4px 12px 2px;font-size:12.5px;font-weight:800;letter-spacing:.04em;color:#7a5c00;text-transform:uppercase}
+}
